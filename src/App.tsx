@@ -65,9 +65,12 @@ const apiRequest = async (path, options: any = {}) => {
     headers
   });
 
-  const data = await response.json().catch(() => ({}));
+  const data = await response.json().catch(async () => {
+    const text = await response.text().catch(() => '');
+    return { message: text?.slice(0, 180) };
+  });
   if (!response.ok) {
-    throw new Error(data.message || 'Khong the ket noi server.');
+    throw new Error(data.message || `Khong the ket noi server. HTTP ${response.status}`);
   }
   return data;
 };
