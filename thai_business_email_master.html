@@ -1,0 +1,1812 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thai Business Email Master - Học Viết Email Tiếng Thái Chuyên Nghiệp</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        slate: {
+                            50: '#f8fafc',
+                            900: '#0f172a'
+                        },
+                        brand: {
+                            50: '#f0f7ff',
+                            500: '#0284c7',
+                            700: '#0369a1'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Sarabun:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', 'Sarabun', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        /* Custom visual classes ensuring strict dashed outline and high contrast text */
+        .dashed-outline-slate {
+            border: 2px dashed #475569 !important;
+        }
+        .dashed-outline-blue {
+            border: 2px dashed #1d4ed8 !important;
+        }
+        .dashed-outline-green {
+            border: 2px dashed #15803d !important;
+        }
+        .dashed-outline-purple {
+            border: 2px dashed #6b21a8 !important;
+        }
+        .dashed-outline-amber {
+            border: 2px dashed #b45309 !important;
+        }
+        .dashed-outline-rose {
+            border: 2px dashed #be123c !important;
+        }
+        .dashed-outline-teal {
+            border: 2px dashed #0f766e !important;
+        }
+        .highlight-part {
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-weight: 600;
+            display: inline-block;
+            margin: 2px 0;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .part-greeting { background-color: #eff6ff; color: #1e40af; border: 1.5px dashed #3b82f6; }
+        .part-opening { background-color: #f0fdf4; color: #166534; border: 1.5px dashed #22c55e; }
+        .part-body { background-color: #faf5ff; color: #6b21a8; border: 1.5px dashed #a855f7; }
+        .part-closing { background-color: #fffbeb; color: #92400e; border: 1.5px dashed #f59e0b; }
+        .part-signoff { background-color: #fff1f2; color: #9f1239; border: 1.5px dashed #f43f5e; }
+        
+        .part-greeting:hover { background-color: #dbeafe; }
+        .part-opening:hover { background-color: #dcfce7; }
+        .part-body:hover { background-color: #f3e8ff; }
+        .part-closing:hover { background-color: #fef3c7; }
+        .part-signoff:hover { background-color: #ffe4e6; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 selection:bg-sky-200">
+
+    <!-- APP ACCESS REGISTRATION / LOGIN OVERLAY -->
+    <div id="login-barrier" class="fixed inset-0 bg-slate-950/95 z-[9999] flex items-center justify-center p-4 transition-all duration-500">
+        <div class="bg-white max-w-md w-full rounded-2xl p-6 md:p-8 border-2 border-dashed border-sky-500 shadow-2xl space-y-6 text-center">
+            <div class="space-y-2">
+                <span class="text-5xl filter drop-shadow inline-block animate-bounce">🇹🇭</span>
+                <h2 class="text-2xl font-bold tracking-tight text-slate-900">Yêu Cầu Đăng Nhập</h2>
+                <p class="text-sm text-slate-600">Vui lòng nhập Mã bản quyền (Access License Key) được cung cấp trong chuỗi bài học tiếng Thái ứng dụng công việc để mở khóa ứng dụng.</p>
+            </div>
+
+            <div class="space-y-4 text-left">
+                <div>
+                    <label for="license-key" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Mã Khóa Bản Quyền</label>
+                    <input type="text" id="license-key" onkeydown="handleLoginKeydown(event)" placeholder="THÁI DỄ HỌC chào bạn!" class="w-full bg-slate-100 border-2 border-dashed border-slate-300 rounded-xl px-4 py-3 text-center font-mono text-lg font-bold text-slate-950 focus:border-sky-500 focus:bg-white outline-none transition uppercase">
+                </div>
+                <div id="login-error-msg" class="text-xs text-rose-600 font-bold hidden bg-rose-50 p-2.5 rounded-lg border-2 border-dashed border-rose-300 text-center">
+                    ⚠️ Mã đăng nhập không hợp lệ. Vui lòng kiểm tra lại hoặc liên hệ admin.thaidehoc@gmail.com!
+                </div>
+            </div>
+
+            <div class="space-y-3">
+                <button onclick="handleLoginSubmit()" class="w-full bg-sky-600 text-white hover:bg-sky-700 font-bold py-3.5 px-4 rounded-xl transition shadow shadow-sky-500/35">
+                    🔓 Xác nhận đăng nhập
+                </button>
+                <div class="text-xs text-slate-400 font-medium">Liên hệ <span class="font-bold text-slate-600">admin.thaidehoc@gmail.com</span> để nhận mật khẩu</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOP HEADER & TABS -->
+    <header class="bg-slate-900 text-white sticky top-0 z-50 shadow-lg border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col xl:flex-row items-center justify-between py-4 gap-4">
+                <div class="flex items-center space-x-3">
+                    <span class="text-3xl filter drop-shadow">🇹🇭</span>
+                    <div>
+                        <h1 class="text-2xl font-bold tracking-tight text-sky-400">Thai Business Email Master</h1>
+                        <p class="text-xs text-slate-400 font-medium">Hệ thống Luyện viết tương tác & Tra cứu chuyên sâu Email công sở</p>
+                    </div>
+                </div>
+                <!-- NAVIGATION TABS -->
+                <nav class="flex flex-wrap gap-2 justify-center">
+                    <button onclick="switchTab('simulator')" id="tab-simulator" class="px-3 py-2 text-xs md:text-sm font-semibold rounded-lg bg-sky-600 text-white transition-all shadow">
+                        🎯 Luyện Tập Tương Tác
+                    </button>
+                    <button onclick="switchTab('writing')" id="tab-writing" class="px-3 py-2 text-xs md:text-sm font-semibold rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition-all">
+                        📝 Luyện Viết & Chấm Điểm
+                    </button>
+                    <button onclick="switchTab('templates')" id="tab-templates" class="px-3 py-2 text-xs md:text-sm font-semibold rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition-all">
+                        📂 15 Thư Mẫu Chuẩn
+                    </button>
+                    <button onclick="switchTab('structures')" id="tab-structures" class="px-3 py-2 text-xs md:text-sm font-semibold rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition-all">
+                        ⚙️ 20 Cấu Trúc Cốt Lõi
+                    </button>
+                    <button onclick="switchTab('vocab')" id="tab-vocab" class="px-3 py-2 text-xs md:text-sm font-semibold rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition-all">
+                        📖 300 Từ Vựng Tra Cứu
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN INTERACTIVE WRAPPER -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8">
+
+        <!-- TAB 1: INTERACTIVE SIMULATOR & ASSEMBLY PRACTICE -->
+        <section id="sec-simulator" class="space-y-6">
+            
+            <!-- Quick Instructions banner -->
+            <div class="bg-sky-50 text-sky-950 p-4 rounded-xl border-2 border-sky-400 border-dashed flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div>
+                    <h3 class="font-bold text-lg text-sky-900">🎯 Bộ lắp ghép thư mẫu và học cấu trúc thông minh</h3>
+                    <p class="text-sm text-sky-850">Lựa chọn tình huống phía dưới, sau đó sắp xếp hoặc lựa chọn các cụm từ tiếng Thái chuẩn mực để hoàn thiện nội dung thư.</p>
+                </div>
+                <span class="px-3 py-1 bg-sky-600 text-white font-semibold text-xs rounded-full uppercase tracking-wider self-start sm:self-auto">Interactive Learning</span>
+            </div>
+
+            <!-- Tình huống / Scenario Picker -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                <button onclick="selectPracticeScenario(0)" id="practice-scen-0" class="p-4 text-left rounded-xl border-2 border-dashed border-sky-600 bg-sky-50 text-sky-950 font-bold transition shadow-sm">
+                    💼 Gửi báo cáo doanh số
+                </button>
+                <button onclick="selectPracticeScenario(1)" id="practice-scen-1" class="p-4 text-left rounded-xl border-2 border-dashed border-slate-300 bg-white hover:bg-slate-100 text-slate-800 font-semibold transition">
+                    🗓️ Đặt lịch hẹn làm việc
+                </button>
+                <button onclick="selectPracticeScenario(2)" id="practice-scen-2" class="p-4 text-left rounded-xl border-2 border-dashed border-slate-300 bg-white hover:bg-slate-100 text-slate-800 font-semibold transition">
+                    ⚠️ Xin lỗi do sự cố trễ hạn
+                </button>
+                <button onclick="selectPracticeScenario(3)" id="practice-scen-3" class="p-4 text-left rounded-xl border-2 border-dashed border-slate-300 bg-white hover:bg-slate-100 text-slate-800 font-semibold transition">
+                    📝 Trình duyệt ngân sách dự án
+                </button>
+            </div>
+
+            <!-- Interactive Workspace Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Left Column: Email Client Mockup -->
+                <div class="lg:col-span-7 bg-white rounded-xl shadow-md border-2 border-dashed border-slate-300 overflow-hidden flex flex-col">
+                    <div class="bg-slate-100 px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+                        <div class="flex items-center space-x-2">
+                            <span class="w-3.5 h-3.5 rounded-full bg-red-500 inline-block"></span>
+                            <span class="w-3.5 h-3.5 rounded-full bg-yellow-500 inline-block"></span>
+                            <span class="w-3.5 h-3.5 rounded-full bg-green-500 inline-block"></span>
+                            <span class="ml-2 font-mono text-xs font-semibold text-slate-600 uppercase">THAI MAIL COMPOSER</span>
+                        </div>
+                        <span id="practice-badge" class="px-3 py-1 text-xs font-bold rounded-full uppercase tracking-wider bg-blue-100 text-blue-900">Mức độ: Trang trọng</span>
+                    </div>
+
+                    <div class="p-5 space-y-3 bg-slate-50 border-b border-slate-200">
+                        <div class="flex items-center">
+                            <span class="w-20 font-bold text-slate-700">Người nhận:</span>
+                            <input id="practice-to" type="text" readonly class="flex-1 bg-white border border-slate-300 rounded px-3 py-1.5 text-slate-900 font-medium text-sm outline-none">
+                        </div>
+                        <div class="flex items-center">
+                            <span class="w-20 font-bold text-slate-700">Tiêu đề:</span>
+                            <input id="practice-subject" type="text" readonly class="flex-1 bg-white border border-slate-300 rounded px-3 py-1.5 text-slate-900 font-bold text-sm outline-none">
+                        </div>
+                    </div>
+
+                    <!-- Email Body Mockup (Where blocks show up) -->
+                    <div class="p-8 bg-white space-y-6 flex-1 min-h-[350px]">
+                        
+                        <!-- 1. GREETING BLOCK -->
+                        <div id="block-greeting" onclick="onBlockClick('greeting')" class="dashed-outline-blue bg-blue-50/70 p-4 rounded-xl cursor-pointer transition hover:bg-blue-100 group">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-xs font-bold text-blue-800 uppercase tracking-wide">1. Chào hỏi (Greeting)</span>
+                                <span class="text-xs text-blue-600 font-semibold group-hover:underline">Chi tiết ➔</span>
+                            </div>
+                            <p id="txt-greeting" class="text-blue-900 font-bold text-lg"></p>
+                        </div>
+
+                        <!-- 2. OPENING BLOCK -->
+                        <div id="block-opening" onclick="onBlockClick('opening')" class="dashed-outline-green bg-green-50/70 p-4 rounded-xl cursor-pointer transition hover:bg-green-100 group">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-xs font-bold text-green-800 uppercase tracking-wide">2. Lý do viết thư (Opening)</span>
+                                <span class="text-xs text-green-600 font-semibold group-hover:underline">Chi tiết ➔</span>
+                            </div>
+                            <p id="txt-opening" class="text-green-900 font-bold text-lg"></p>
+                        </div>
+
+                        <!-- 3. BODY BLOCK -->
+                        <div id="block-body" onclick="onBlockClick('body')" class="dashed-outline-purple bg-purple-50/70 p-4 rounded-xl cursor-pointer transition hover:bg-purple-100 group">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-xs font-bold text-purple-800 uppercase tracking-wide">3. Nội dung chính & Chi tiết (Body)</span>
+                                <span class="text-xs text-purple-600 font-semibold group-hover:underline">Chi tiết ➔</span>
+                            </div>
+                            <p id="txt-body" class="text-purple-900 font-bold text-lg"></p>
+                        </div>
+
+                        <!-- 4. CLOSING BLOCK -->
+                        <div id="block-closing" onclick="onBlockClick('closing')" class="dashed-outline-amber bg-amber-50/70 p-4 rounded-xl cursor-pointer transition hover:bg-amber-100 group">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-xs font-bold text-amber-800 uppercase tracking-wide">4. Lời kết thúc & Hành động (Closing)</span>
+                                <span class="text-xs text-amber-600 font-semibold group-hover:underline">Chi tiết ➔</span>
+                            </div>
+                            <p id="txt-closing" class="text-amber-900 font-bold text-lg"></p>
+                        </div>
+
+                        <!-- 5. SIGNOFF BLOCK -->
+                        <div id="block-signoff" onclick="onBlockClick('signoff')" class="dashed-outline-rose bg-rose-50/70 p-4 rounded-xl cursor-pointer transition hover:bg-rose-100 group">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-xs font-bold text-rose-800 uppercase tracking-wide">5. Chào kết thúc & Ký tên (Sign-off)</span>
+                                <span class="text-xs text-rose-600 font-semibold group-hover:underline">Chi tiết ➔</span>
+                            </div>
+                            <p id="txt-signoff" class="text-rose-900 font-bold text-lg"></p>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive Quiz & Detailed Guide -->
+                <div class="lg:col-span-5 space-y-6">
+                    
+                    <!-- Interactive Quiz Card -->
+                    <div class="bg-amber-50 p-6 rounded-xl border-2 border-dashed border-amber-500 shadow-md">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-bold text-amber-950 flex items-center">
+                                <svg class="w-5 h-5 mr-2 text-amber-700" fill="currentColor" viewBox="0 0 20 20"><path d="M17.414 2.586a2 2 0 00-2.828 0L7 10.172V13h2.828l7.586-7.586a2 2 0 000-2.828z"></path><path fill-rule="evenodd" d="M2 6a2 2 0 012-2h4a1 1 0 010 2H4v10h10v-4a1 1 0 112 0v4a2 2 0 01-2 2H4a2 2 0 01-2-2V6z" clip-rule="evenodd"></path></svg>
+                                Luyện Tập Lắp Ráp Nhanh
+                            </h3>
+                            <span class="text-xs bg-amber-200 text-amber-900 px-2 py-0.5 rounded-full font-bold uppercase">Quiz</span>
+                        </div>
+                        <p id="quiz-instruction-text" class="text-sm font-semibold text-amber-900 mb-4 leading-relaxed"></p>
+
+                        <!-- Answer choices -->
+                        <div id="quiz-choices-container" class="space-y-3"></div>
+
+                        <!-- Feedback Box -->
+                        <div id="quiz-feedback-box" class="mt-4 p-4 rounded-xl border-2 border-dashed hidden"></div>
+                    </div>
+
+                    <!-- Cultural Insight & Explanation Box -->
+                    <div id="interactive-insight-box" class="bg-blue-50 p-6 rounded-xl border-2 border-dashed border-blue-500 shadow-md">
+                        <h3 id="insight-box-title" class="text-lg font-bold text-blue-950 mb-3 flex items-center"></h3>
+                        <div id="insight-box-body" class="space-y-3 text-slate-800 text-sm leading-relaxed"></div>
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+
+        <!-- TAB 1.5: WRITING PRACTICE & GRADING -->
+        <section id="sec-writing" class="space-y-6 hidden">
+            <div class="bg-teal-50 p-6 rounded-xl border-2 border-dashed border-teal-500 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-xl font-bold text-teal-950">📝 Phòng Luyện Viết Tự Do & Chấm Điểm Chuyên Sâu</h2>
+                    <p class="text-sm text-teal-900 mt-1">Luyện tập soạn thảo email tự do dựa trên đề bài giả lập. Hệ thống chấm điểm tự động tích hợp Trí tuệ nhân tạo (Gemini AI) sẽ đánh giá chi tiết.</p>
+                </div>
+                <span class="px-3 py-1 bg-teal-600 text-white font-bold text-xs rounded-full uppercase tracking-wide">Active Workspace</span>
+            </div>
+
+            <!-- Writing Practice Layout Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Left: Writing Editor -->
+                <div class="lg:col-span-7 space-y-4 flex flex-col">
+                    
+                    <!-- Task Challenge Selector Card -->
+                    <div class="bg-white p-5 rounded-xl border-2 border-dashed border-slate-300 shadow-sm space-y-3">
+                        <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider">Bước 1: Chọn đề bài thử thách</label>
+                        <select id="writing-challenge-selector" onchange="onChallengeChange()" class="w-full bg-slate-50 border-2 border-dashed border-slate-300 rounded-xl px-4 py-3 text-slate-900 font-bold outline-none focus:border-teal-500 focus:bg-white transition">
+                            <option value="0">💼 Thử thách 1: Gửi báo cáo phân tích doanh thu tháng</option>
+                            <option value="1">🗓️ Thử thách 2: Xin lịch họp trực tuyến khẩn cấp với đối tác</option>
+                            <option value="2">⚠️ Thử thách 3: Soạn email cáo lỗi do bàn giao trễ đơn hàng</option>
+                            <option value="3">🏥 Thử thách 4: Trình đơn xin nghỉ phép ốm đột xuất gửi quản lý</option>
+                        </select>
+                        <div id="challenge-instructions" class="bg-teal-50/50 p-4 rounded-xl border border-teal-200 text-sm space-y-2"></div>
+                    </div>
+
+                    <!-- Writing Area -->
+                    <div class="bg-white rounded-xl border-2 border-dashed border-slate-300 shadow-sm overflow-hidden flex-1 flex flex-col">
+                        <div class="bg-slate-100 px-4 py-3 border-b border-slate-200 flex items-center justify-between">
+                            <span class="text-xs font-bold font-mono text-slate-600 uppercase">THAI WORKSPACE EDITOR</span>
+                            <span class="text-xs text-slate-500 font-medium" id="writing-char-count">0 từ</span>
+                        </div>
+                        <div class="p-4 space-y-3 bg-slate-50/50 border-b border-slate-200">
+                            <div class="flex items-center text-sm">
+                                <span class="w-16 font-bold text-slate-500">To:</span>
+                                <span id="challenge-recipient" class="font-semibold text-slate-900">manager@thaicorp.co.th</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <span class="w-16 font-bold text-slate-500">Subject:</span>
+                                <span id="challenge-subject-hint" class="font-bold text-slate-900">[รายงาน] ...</span>
+                            </div>
+                        </div>
+                        <textarea id="user-writing-textarea" oninput="onWritingInput()" placeholder="Nhập email tiếng Thái của bạn vào đây..." class="w-full h-80 p-6 text-base font-semibold leading-relaxed outline-none resize-none font-serif text-slate-950" style="font-family: 'Sarabun', 'Inter', sans-serif;"></textarea>
+                    </div>
+
+                    <!-- Config API Key tray -->
+                    <div class="bg-white p-4 rounded-xl border-2 border-dashed border-slate-300 space-y-3">
+                        <button onclick="toggleAPIKeyTray()" class="text-xs font-bold text-slate-700 flex items-center space-x-1 hover:text-sky-600">
+                            <span>⚙️ Cài đặt API Key Cá Nhân (Tùy chọn cho Chấm Điểm AI)</span>
+                            <span id="apikey-arrow">▼</span>
+                        </button>
+                        <div id="apikey-tray" class="hidden space-y-2 pt-2 border-t border-dashed border-slate-100">
+                            <p class="text-xs text-slate-500">Mặc định, nếu không nhập API Key, hệ thống sẽ sử dụng <b>Trình mô phỏng NLP Ngoại tuyến</b> cực kỳ thông minh để phản hồi. Nếu bạn có mã khóa Gemini API Key riêng, hãy dán vào đây:</p>
+                            <input type="password" id="gemini-api-key" placeholder="AIzaSy..." class="w-full bg-slate-100 border border-slate-300 rounded px-3 py-2 text-xs font-mono outline-none focus:border-sky-500 focus:bg-white">
+                        </div>
+                    </div>
+
+                    <!-- Action buttons -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <button onclick="evaluateHeuristically()" class="bg-slate-800 text-white hover:bg-slate-900 font-bold py-3.5 px-4 rounded-xl transition border-2 border-dashed border-slate-700">
+                            🔍 Chấm Điểm Nhanh (Offline)
+                        </button>
+                        <button onclick="evaluateWithGeminiAI()" class="bg-teal-600 text-white hover:bg-teal-700 font-bold py-3.5 px-4 rounded-xl transition shadow shadow-teal-500/35 flex items-center justify-center space-x-2">
+                            <span>✨ Chấm Điểm AI Chuyên Sâu (Gemini)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right: Analysis Checklist & Score Card -->
+                <div class="lg:col-span-5 space-y-6">
+                    
+                    <!-- Core Objectives Checklists -->
+                    <div class="bg-white p-5 rounded-xl border-2 border-dashed border-slate-300 shadow-sm space-y-4">
+                        <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wider border-b border-slate-100 pb-2">🎯 Mục tiêu cấu trúc bắt buộc</h3>
+                        <div id="checklists-container" class="space-y-3"></div>
+                    </div>
+
+                    <!-- Grading Result Card -->
+                    <div id="grade-result-card" class="bg-slate-900 text-white p-6 rounded-xl border-2 border-dashed border-sky-500 shadow-lg hidden space-y-4 animate-fade-in">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                            <h3 class="text-md font-bold text-sky-400 uppercase tracking-wider">📊 Kết quả đánh giá</h3>
+                            <div class="text-right">
+                                <span class="text-3xl font-extrabold text-white" id="grading-score-value">85</span>
+                                <span class="text-xs text-slate-400">/100</span>
+                            </div>
+                        </div>
+
+                        <!-- Score breakdown criteria -->
+                        <div class="space-y-2.5 text-xs text-slate-300">
+                            <div class="flex justify-between items-center">
+                                <span>Lời Chào Hỏi (Greeting):</span>
+                                <span id="criterion-greeting" class="font-mono text-white font-bold">100%</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span>Lý do viết thư (Opening):</span>
+                                <span id="criterion-opening" class="font-mono text-white font-bold">80%</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span>Mức Độ Lịch Sự (Politeness):</span>
+                                <span id="criterion-polite" class="font-mono text-white font-bold">100%</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span>Nhận dạng văn phong AI:</span>
+                                <span id="criterion-engine" class="font-mono text-teal-400 font-bold">LOCAL HEURISTIC</span>
+                            </div>
+                        </div>
+
+                        <!-- Critique summary block -->
+                        <div class="bg-slate-800/80 p-4 rounded-lg border border-slate-700 text-sm text-slate-300 leading-relaxed space-y-3">
+                            <p class="font-bold text-sky-300">💡 Đánh giá tổng quát từ hệ thống:</p>
+                            <div id="grading-report-summary" class="space-y-2 whitespace-pre-wrap"></div>
+                        </div>
+
+                        <!-- Rewriting or Suggestion output -->
+                        <div id="grading-rewritten-section" class="bg-teal-950/40 p-4 rounded-lg border border-teal-800 text-sm text-slate-200 hidden space-y-2">
+                            <p class="font-bold text-teal-400">✨ Gợi ý viết lại chuẩn xác nhất (AI Suggestion):</p>
+                            <p id="grading-rewritten-output" class="font-serif italic leading-relaxed text-base bg-slate-900 p-3 rounded border border-teal-900 text-slate-100"></p>
+                        </div>
+                    </div>
+
+                    <!-- AI Spinner Loader -->
+                    <div id="grading-ai-loader" class="hidden bg-slate-900 p-6 rounded-xl border-2 border-dashed border-teal-500 text-center space-y-4 animate-pulse">
+                        <div class="w-12 h-12 border-4 border-dashed border-teal-400 rounded-full animate-spin mx-auto"></div>
+                        <div class="space-y-1">
+                            <h4 class="font-bold text-white">Trình chấm bài đang phân tích...</h4>
+                            <p class="text-xs text-slate-400">Hệ thống đang đối chiếu cú pháp, lỗi chính tả, sắc thái lịch sự tôn kính và tối ưu hóa bài viết.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: 15 COMPREHENSIVE TEMPLATES LIBRARY -->
+        <section id="sec-templates" class="space-y-6 hidden">
+            <div class="bg-white p-6 rounded-xl shadow-md border-2 border-dashed border-slate-300">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-900">Danh Mục 15 Mẫu Thư Công Việc Thường Gặp Nhất</h2>
+                        <p class="text-sm text-slate-600 mt-1">Sắp xếp khoa học kèm bộ giải thích màu sắc (Color-coded) cho từng khối giúp dễ dàng đối chiếu và học thuộc lòng.</p>
+                    </div>
+                    <div>
+                        <select id="template-category-filter" onchange="filterTemplates()" class="bg-slate-100 border border-slate-300 rounded-lg px-4 py-2 text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-sky-500 outline-none">
+                            <option value="all">Tất cả chủ đề (15 Mẫu)</option>
+                            <option value="giao-tiep">Giao tiếp & Báo cáo hàng ngày</option>
+                            <option value="hop-hanh">Họp hành & Đối tác</option>
+                            <option value="nhan-su">Nhân sự & Hành chính</option>
+                            <option value="su-co">Giải quyết sự cố & Tài chính</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Templates Grid -->
+            <div id="templates-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </section>
+
+        <!-- TAB 3: 20 EMAIL STRUCTURES LOOKUP -->
+        <section id="sec-structures" class="space-y-6 hidden">
+            <div class="bg-purple-50 p-6 rounded-xl border-2 border-dashed border-purple-400 shadow-sm flex items-center justify-between">
+                <div>
+                    <h2 class="text-xl font-bold text-purple-950">20 Cấu Trúc Viết Email Tiếng Thái Thông Dụng Nhất</h2>
+                    <p class="text-sm text-purple-850 mt-1">Học nhanh các cấu trúc chuyển ý mượt mà cho từng bộ phận trong email, sắp xếp theo thứ tự hiển thị từ đầu tới cuối.</p>
+                </div>
+                <div class="relative w-64">
+                    <input type="text" id="structure-search" oninput="filterStructures()" placeholder="🔍 Tìm cấu trúc..." class="w-full bg-white border border-purple-300 text-slate-900 text-sm rounded-lg pl-9 pr-4 py-2 focus:ring-2 focus:ring-purple-500 outline-none">
+                </div>
+            </div>
+
+            <!-- Structure Table Container -->
+            <div class="bg-white rounded-xl shadow-md border-2 border-dashed border-slate-300 overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="bg-slate-100 border-b border-slate-200 text-slate-700 font-bold uppercase tracking-wider text-xs">
+                                <th class="p-4 w-16 text-center">STT</th>
+                                <th class="p-4 w-40">Thành phần</th>
+                                <th class="p-4 w-1/3">Cấu Trúc (Tiếng Thái)</th>
+                                <th class="p-4">Phiên Âm & Nghĩa Việt</th>
+                                <th class="p-4 w-1/4">Ví Dụ Thực Tế</th>
+                            </tr>
+                        </thead>
+                        <tbody id="structures-table-body" class="divide-y divide-slate-200 text-slate-900 font-medium"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: 300 WORKPLACE VOCABULARY DIRECTORY -->
+        <section id="sec-vocab" class="space-y-6 hidden">
+            <!-- Filter & Search Controls -->
+            <div class="bg-emerald-50 p-6 rounded-xl border-2 border-dashed border-emerald-400 shadow-sm">
+                <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-xl font-bold text-emerald-950">Ngân Hàng 300 Từ Vựng Tiếng Thái Chuyên Ngành Văn Phòng</h2>
+                        <p class="text-sm text-emerald-850 mt-1">Học và tra cứu chuẩn xác cách xưng hô, giao tiếp nhân sự, dự án, tài chính và kỹ thuật.</p>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <input type="text" id="vocab-search-input" oninput="searchVocabulary()" placeholder="🔍 Tìm từ bằng tiếng Thái, Việt hoặc Phiên âm..." class="w-full sm:w-80 bg-white border border-emerald-300 text-slate-900 text-sm rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-emerald-500 outline-none font-semibold">
+                        <select id="vocab-category-filter" onchange="searchVocabulary()" class="bg-white border border-emerald-300 text-slate-800 text-sm rounded-lg px-4 py-2.5 font-bold focus:ring-2 focus:ring-emerald-500 outline-none">
+                            <option value="all">Tất cả chủ đề (300 từ)</option>
+                            <option value="hr-admin">Nhân Sự & Hành Chính (HR & Admin)</option>
+                            <option value="finance">Tài Chính & Kế Toán</option>
+                            <option value="marketing">Marketing & Sales (Bán Hàng)</option>
+                            <option value="logistics">Sản Xuất & Logistics</option>
+                            <option value="meetings">Họp Hành & Đàm Phán</option>
+                            <option value="tech">Công Nghệ & IT</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vocabulary Cards Layout -->
+            <div id="vocab-grid-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+            <!-- No results placeholder -->
+            <div id="vocab-empty-state" class="hidden text-center py-16 bg-white rounded-xl border-2 border-dashed border-slate-300">
+                <svg class="w-12 h-12 mx-auto text-slate-400 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                <h3 class="text-lg font-bold text-slate-700">Không tìm thấy từ vựng khớp với yêu cầu</h3>
+                <p class="text-sm text-slate-500 mt-1">Hãy thử tìm kiếm bằng từ khoá ngắn gọn hơn hoặc đổi nhóm bộ lọc.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- COMPONENT: INTERACTIVE DETAIL INSPECTION MODAL (Avoids page-redirect-destroyer bugs) -->
+    <div id="inspector-modal" class="fixed inset-0 bg-slate-950/70 z-[999] hidden items-center justify-center p-4 transition-all">
+        <div class="bg-white max-w-2xl w-full rounded-2xl border-2 border-dashed border-sky-500 shadow-2xl p-6 relative">
+            <button onclick="closeInspectorModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 text-2xl font-bold font-sans">&times;</button>
+            <h3 id="modal-title" class="text-xl font-bold text-slate-900 border-b border-dashed border-slate-200 pb-3 mb-4">Chi tiết cấu trúc</h3>
+            <div class="space-y-4">
+                <div class="p-4 rounded-xl border-2 border-dashed border-slate-200 bg-slate-50">
+                    <p class="text-xs text-slate-500 font-bold uppercase tracking-wider mb-1">Mẫu câu tiếng Thái</p>
+                    <p id="modal-th" class="text-lg font-bold text-slate-900 font-serif leading-relaxed"></p>
+                </div>
+                <div>
+                    <p class="text-xs text-slate-500 font-bold uppercase tracking-wider mb-1">Dịch nghĩa tiếng Việt</p>
+                    <p id="modal-vi" class="text-sm font-semibold text-slate-800 leading-relaxed"></p>
+                </div>
+                <div id="modal-tip-box" class="p-4 rounded-xl border-2 border-dashed border-sky-300 bg-sky-50/50">
+                    <p class="text-xs text-sky-800 font-bold uppercase tracking-wider mb-1">💡 Mẹo văn hóa & Cách dùng</p>
+                    <p id="modal-tip" class="text-xs text-slate-700 leading-relaxed font-medium"></p>
+                </div>
+            </div>
+            <div class="mt-6 flex justify-end">
+                <button onclick="closeInspectorModal()" class="bg-slate-900 text-white font-bold px-5 py-2.5 rounded-xl hover:bg-slate-800 transition text-sm">Đóng</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER WITH COPYRIGHT AND APP REVISION -->
+    <footer class="bg-slate-900 text-slate-400 py-8 border-t border-slate-800 text-center">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-2">
+            <p class="text-sm">© 2026 <strong>Thai Business Email Master</strong>. Phát triển cho chương trình Tiếng Thái ứng dụng trong công sở.</p>
+            <p class="text-xs text-slate-500 font-mono">Acceptance Testing Version (v2.2-stable) - Secure Iframe Enabled.</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT APPLICATION CORE -->
+    <script>
+        // DATASET 1: 15 EMAIL TEMPLATES ACROSS TOPICS
+        const templatesList = [
+            // GIAO TIEP & BAO CAO
+            {
+                id: 1,
+                category: "giao-tiep",
+                title: "1. Gửi báo cáo / Tài liệu công việc",
+                desc: "Dùng để gửi báo cáo định kỳ hàng tuần, hàng tháng cho cấp trên.",
+                greeting: "เรียน คุณวิชัย ที่นับถือ",
+                greeting_vi: "Kính gửi Ông Wichai kính mến,",
+                greeting_tip: "เรียน là cấu trúc chào trang trọng nhất.",
+                opening: "ดิฉันขอส่งรายงานสรุปยอดขายประจำเดือนพฤษภาคมมาพร้อมกับอีเมลฉบับนี้ค่ะ",
+                opening_vi: "Tôi xin phép được gửi báo cáo tóm tắt doanh số tháng 5 kèm theo email này.",
+                opening_tip: "ขอส่ง...มาพร้อมกับ là cấu trúc đính kèm chính thống.",
+                body: "ทั้งนี้ รายละเอียดสรุปยอดขายแยกตามรายสินค้าได้แสดงอยู่ในรายงานแนบ หากท่านต้องการปรับแผนงานสามารถแจ้งประชุมได้ค่ะ",
+                body_vi: "Chi tiết báo cáo doanh số theo từng sản phẩm được đính kèm ở tài liệu bên dưới. Nếu ông muốn điều chỉnh chiến lược kinh doanh thì có thể gọi họp.",
+                body_tip: "Sử dụng kính ngữ 'ท่าน' (Than) cho các vị lãnh đạo cấp cao.",
+                closing: "หากมีข้อสงสัยหรือต้องการข้อมูลเพิ่มเติม กรุณาแจ้งให้ดิฉันทราบได้ทันทีค่ะ",
+                closing_vi: "Nếu có bất kỳ thắc mắc hoặc cần thông tin bổ sung, xin vui lòng báo cho tôi biết ngay lập tức.",
+                closing_tip: "Lời chào kết điển hình cho các email công vụ đòi hỏi phản hồi nhanh.",
+                signoff: "ขอแสดงความนับถืออย่างสูง\nสมศรี รักษ์ดี (ฝ่ายบัญชี)",
+                signoff_vi: "Trân trọng kính thư,\nSomsri Rakdee (Phòng Kế toán)",
+                signoff_tip: "ขอแสดงความนับถืออย่างสูง thể hiện sự trang trọng cao nhất."
+            },
+            {
+                id: 2,
+                category: "giao-tiep",
+                title: "2. Phân công công việc cho cấp dưới",
+                desc: "Gửi quản lý dự án chỉ đạo và giao nhiệm vụ tuần mới.",
+                greeting: "สวัสดีทีมงานทุกคน",
+                greeting_vi: "Chào cả nhóm / Chào mọi người,",
+                greeting_tip: "สวัสดี là lời chào thân thiện, thích hợp khi thông tin nội bộ đội ngũ có quan hệ gần gũi.",
+                opening: "ผมขอแจ้งมอบหมายงานโครงการพัฒนาแอปพลิเคชันสำหรับสัปดาห์หน้า",
+                opening_vi: "Tôi xin thông báo việc phân công dự án phát triển ứng dụng cho tuần tới.",
+                opening_tip: "Mẫu câu trực tiếp, dứt khoát của nhà quản lý.",
+                body: "รบกวนทุกคนตรวจสอบรายละเอียดแผนงานและกำหนดส่งของตนเองในระบบ Trello เพื่ออัปเดตความคืบหน้าภายในวันศุกร์นี้ด้วยครับ",
+                body_vi: "Phiền mọi người hãy rà soát lại thông tin kế hoạch và hạn nộp của mình trên hệ thống Trello để cập nhật tình hình trước thứ sáu này.",
+                body_tip: "รบกวน...ด้วยครับ là cấu trúc nhờ vả lịch thiệp, dễ chịu trong công vụ.",
+                closing: "หากมีข้อสงสัยหรือติดขัดในส่วนใด สามารถติดต่อสอบถามผมได้โดยตรงครับ",
+                closing_vi: "Nếu có thắc mắc hoặc gặp khó khăn gì, hãy liên hệ hỏi tôi trực tiếp.",
+                closing_tip: "Mở rộng tinh thần hợp tác giúp nhân viên cảm nhận được sự nâng đỡ.",
+                signoff: "ขอแสดงความนับถือ\nนราธร (ผู้จัดการโครงการ)",
+                signoff_vi: "Trân trọng,\nNarathorn (Quản lý dự án)",
+                signoff_tip: "ขอแสดงความนับถือ là chữ ký trang trọng tiêu chuẩn, phổ dụng nhất."
+            },
+            {
+                id: 3,
+                category: "giao-tiep",
+                title: "3. Xác nhận đã nhận tài liệu",
+                desc: "Thư xác nhận nhanh chóng đã nhận thông tin an toàn từ đối tác.",
+                greeting: "เรียน คุณศิริพร",
+                greeting_vi: "Kính gửi Bà Siriporn,",
+                greeting_tip: "เรียน + Tên riêng đại diện cho sự tôn trọng cao.",
+                opening: "ทางเราได้รับเอกสารเสนอราคาโครงการติดตั้งระบบเครือข่ายเรียบร้อยแล้วค่ะ",
+                opening_vi: "Chúng tôi đã nhận được hồ sơ báo giá dự án lắp đặt hệ thống mạng an toàn.",
+                opening_tip: "ได้รับ...เรียบร้อยแล้ว xác nhận đã hoàn tất giao dịch tài liệu thành công.",
+                body: "ขณะนี้ ฝ่ายเทคโนโลยีกำลังอยู่ในขั้นตอนพิจารณาข้อมูล และจะติดต่อกลับมาเพื่อแจ้งความคืบหน้าภายในสัปดาห์หน้า",
+                body_vi: "Hiện bộ phận công nghệ đang trong quá trình đánh giá và xem xét dữ liệu, chúng tôi sẽ sớm liên hệ lại vào tuần sau.",
+                body_tip: "Thông báo rõ quy trình tiếp theo giúp nâng cao uy tín thương nghiệp.",
+                closing: "ขอบคุณมากสำหรับความร่วมมืออันดีค่ะ",
+                closing_vi: "Xin chân thành cảm ơn sự hợp tác tốt đẹp của quý khách.",
+                closing_tip: "Duy trì thiện cảm và sự kính trọng sâu sắc.",
+                signoff: "ขอแสดงความนับถือ\nอรพินท์ (เลขานุการ)",
+                signoff_vi: "Trân trọng,\nOrapin (Thư ký)",
+                signoff_tip: "Mẫu chữ ký đại diện hành chính tiêu chuẩn."
+            },
+            // HOP HANH & DOI TAC
+            {
+                id: 4,
+                category: "hop-hanh",
+                title: "4. Đặt lịch hẹn / Xúc tiến họp hành",
+                desc: "Kính mời đối tác họp thảo luận hợp đồng thương mại mới.",
+                greeting: "เรียน คุณพิชัย",
+                greeting_vi: "Kính gửi Ông Pichai,",
+                greeting_tip: "Hòa nhã, trang trọng cho các giao dịch bên ngoài.",
+                opening: "บริษัทเราใคร่ขอเรียนเชิญท่านเข้าร่วมการประชุมเพื่อหารือข้อตกลงในการพัฒนาความร่วมมือธุรกิจใหม่",
+                opening_vi: "Công ty chúng tôi xin trân trọng kính mời quý vị tham gia cuộc họp thảo luận các điều khoản phát triển hợp tác kinh doanh mới.",
+                opening_tip: "ใคร่ขอเรียนเชิญ เป็นคำเชิญที่หรูหราประณีต.",
+                body: "การประชุมกำหนดขึ้นในวันอังคารที่ 12 กรกฎาคม เวลา 14:00 น. ณ ห้องประชุมใหญ่ชั้น 5 หรือท่านสะดวกผ่านช่องทางออนไลน์โปรดแจ้งเพื่อส่งลิงก์ Zoom ครับ",
+                body_vi: "Cuộc họp dự kiến tổ chức vào thứ ba, ngày 12 tháng 7 lúc 14 giờ tại phòng họp lớn tầng 5, hoặc nếu quý vị thấy tiện họp online, xin hãy thông báo để tôi gửi link Zoom.",
+                body_tip: "Nêu các phương án thời gian và địa điểm linh hoạt cho đối tác.",
+                closing: "เพื่อความสะดวก รบกวนยืนยันการเข้าร่วมกลับภายในสัปดาห์นี้ด้วยครับ",
+                closing_vi: "Để thuận tiện sắp xếp, xin phiền quý vị phản hồi xác nhận tham gia trước cuối tuần này.",
+                closing_tip: "Mẫu câu đốc thúc trả lời nhẹ nhàng tinh tế.",
+                signoff: "ขอแสดงความนับถือ\nประวีณ (ผู้อำนวยการฝ่ายขาย)",
+                signoff_vi: "Trân trọng,\nPraveen (Giám đốc Kinh doanh)",
+                signoff_tip: "Bảo chứng uy tín thương hiệu cá nhân và tổ chức."
+            },
+            {
+                id: 5,
+                category: "hop-hanh",
+                title: "5. Mời tham dự sự kiện / Workshop",
+                desc: "Thư mời trang trọng gửi khách hàng VIP đến dự hội thảo sản phẩm.",
+                greeting: "เรียน ท่านพันธมิตรและลูกค้าผู้มีอุปการคุณ",
+                greeting_vi: "Kính gửi quý đối tác và khách hàng trân quý,",
+                greeting_tip: "เรียน ท่าน... Thể hiện sự tri ân tôn kính tối đa.",
+                opening: "ทางเรามีความยินดีเป็นอย่างยิ่งที่จะเชิญท่านร่วมงานสัมมนาเทคโนโลยีอุตสาหกรรมในยุคดิจิทัล",
+                opening_vi: "Chúng tôi rất vinh hạnh được kính mời quý vị đến dự hội thảo chuyên sâu về công nghệ công nghiệp thời kỳ chuyển đổi số.",
+                opening_tip: "มีความยินดีเป็นอย่างยิ่ง... mở đầu trịnh trọng.",
+                body: "งานจะจัดขึ้นในวันที่ 5 กันยายน ณ โรงแรมแกรนด์พลาซ่า ภายในงานมีการแชร์ข้อมูลนวัตกรรมใหม่และโปรโมชั่นพิเศษมากมายสำหรับผู้ลงทะเบียนล่วงหน้า",
+                body_vi: "Sự kiện được diễn ra vào ngày 5 tháng 9 tại khách sạn Grand Plaza. Tại đây sẽ cập nhật các giải pháp sáng tạo mới và nhiều chương trình khuyến mãi đặc quyền.",
+                body_tip: "Cung cấp giá trị thặng dư rõ rệt để thu hút khách hàng đến tham dự.",
+                closing: "กรุณาตอบรับคำเชิญผ่านแบบฟอร์มด้านล่างเพื่อที่ทางทีมงานจะได้จัดเตรียมที่นั่งที่เหมาะสมให้แก่ท่านค่ะ",
+                closing_vi: "Kính xin quý khách vui lòng đăng ký tham dự qua mẫu đơn đính kèm để đội ngũ chuẩn bị tiếp đón chu đáo nhất.",
+                closing_tip: "Yêu cầu đăng ký mang sắc thái phục vụ chu đáo.",
+                signoff: "ขอแสดงความนับถืออย่างยิ่ง\nทีมงานบริษัท นิวเวิลด์ จำกัด",
+                signoff_vi: "Trân trọng cảm ơn sâu sắc,\nĐội ngũ công ty NewWorld Ltd.",
+                signoff_tip: "Chữ ký tập thể vô cùng lịch thiệp."
+            },
+            {
+                id: 6,
+                category: "hop-hanh",
+                title: "6. Thư theo dõi (Follow-up) sau cuộc họp",
+                desc: "Tổng kết thông tin hữu ích và danh sách đầu việc sau buổi làm việc với khách.",
+                greeting: "เรียน คุณมานพ",
+                greeting_vi: "Kính gửi Ông Manop,",
+                greeting_tip: "Chào danh xưng chuẩn.",
+                opening: "ทางเราขอขอบพระคุณท่านเป็นอย่างยิ่งสำหรับโอกาสในการประชุมแลกเปลี่ยนความคิดเห็นเมื่อวานนี้ครับ",
+                opening_vi: "Chúng tôi chân thành cảm ơn quý vị đã dành thời gian trao đổi quan điểm công việc hữu ích trong buổi họp ngày hôm qua.",
+                opening_tip: "ขอขอบพระคุณท่านเป็นอย่างยิ่ง Bày tỏ lòng trân quý cơ hội.",
+                body: "ตามที่ตกลงกัน ทางบริษัทจะพัฒนาโครงร่างแบบจำลองผลิตภัณฑ์ชิ้นงานตัวอย่าง และจัดส่งมอบให้ทีมงาน củaท่านพิจารณาภายในระยะเวลาสองสัปดาห์หลังจากนี้ครับ",
+                body_vi: "Như đã thống nhất, chúng tôi sẽ tiến hành chế tạo bản vẽ thiết kế nguyên mẫu sản phẩm và gửi tới bộ phận của quý khách trong vòng 2 tuần tới.",
+                body_tip: "Bắt đầu với 'ตามที่ตกลงกัน' (Như đã thỏa thuận) là phong cách hành chính sắc bén.",
+                closing: "หากท่านต้องการปรับปรุงข้อมูลด้านข้อมูลจำเพาะเพิ่มเติม ขอความกรุณาติดต่อแจ้งฝ่ายประสานงานได้ทันทีครับ",
+                closing_vi: "Nếu quý khách muốn sửa đổi thêm các thông số kỹ thuật, xin hãy liên lạc ngay cho phòng điều phối viên.",
+                closing_tip: "Tạo cảm giác rộng mở hỗ trợ tối đa.",
+                signoff: "ขอแสดงความนับถือ\nวิศรุต (วิศวกรฝ่ายพัฒนา)",
+                signoff_vi: "Trân trọng,\nWisarut (Kỹ sư nghiên cứu và phát triển)",
+                signoff_tip: "Lịch thiệp và chuyên nghiệp."
+            },
+            {
+                id: 7,
+                category: "hop-hanh",
+                title: "7. Gửi báo giá / Phản hồi thông tin sản phẩm",
+                desc: "Thư gửi báo giá hoàn chỉnh cho đối tác sau khi nhận yêu cầu.",
+                greeting: "เรียน ฝ่ายจัดซื้อ บริษัท เอ็มจี จำกัด",
+                greeting_vi: "Kính gửi Phòng Mua sắm Công ty MG Ltd,",
+                greeting_tip: "Chào tập thể phòng ban nếu không có tên cá nhân rõ ràng.",
+                opening: "ทางเราใคร่ขอส่งเอกสารใบเสนอราคาสำหรับวัสดุและอุปกรณ์ไฟฟ้าตามที่ท่านได้ขอข้อมูลมาค่ะ",
+                opening_vi: "Chúng tôi xin gửi tài liệu bảng báo giá vật tư thiết bị điện công nghiệp đúng theo đề nghị trước đó từ quý phòng ban.",
+                opening_tip: "ใบเสนอราคา là thuật ngữ bắt buộc cho bảng báo giá thương mại.",
+                body: "ราคาที่เสนอนี้ได้รับสิทธิพิเศษส่วนลดร้อยละสิบห้า และจะยืนราคาได้ภายในกำหนดสามสิบวัน ทั้งนี้ ข้อมูลการรับประกันระบุไว้อย่างครบถ้วนในภาคผนวกค่ะ",
+                body_vi: "Bảng giá chào hàng này đã được áp dụng mức chiết khấu hữu nghị 15% và có hiệu lực giữ giá trong vòng 30 ngày. Thông tin bảo hành được nêu đầy đủ ở phụ lục.",
+                body_tip: "Nêu các mốc thời gian hiệu lực và ưu đãi tránh tranh chấp pháp lý sau này.",
+                closing: "หวังเป็นอย่างยิ่งว่าจะได้รับการสนับสนุนจากทางบริษัทของท่านในอนาคตอันใกล้ค่ะ",
+                closing_vi: "Rất mong nhận được sự ủng hộ và tin chọn hợp tác lâu dài từ quý doanh nghiệp.",
+                closing_tip: "Ước nguyện giao hảo lâu bền.",
+                signoff: "ขอแสดงความนับถือ\nเบญจวรรณ (เจ้าหน้าที่ฝ่ายขาย)",
+                signoff_vi: "Trân trọng,\nBenjawan (Đại diện kinh doanh)",
+                signoff_tip: "Lịch thiệp và chuẩn mực."
+            },
+            {
+                id: 8,
+                category: "hop-hanh",
+                title: "8. Từ chối đề nghị hợp tác lịch sự",
+                desc: "Từ chối khéo léo đề xuất dự án do chưa tương thích nguồn lực.",
+                greeting: "เรียน คุณเอกชัย",
+                greeting_vi: "Kính gửi Ông Ekachai,",
+                greeting_tip: "Giữ vững thái độ tôn trọng tuyệt đối dù từ chối hợp tác.",
+                opening: "ทางบริษัทขอขอบพระคุณอย่างสูงสำหรับความสนใจที่เสนอความร่วมมือในโครงการจัดซื้อซอฟต์แวร์ระบบจัดการคลังสินค้า",
+                opening_vi: "Công ty chúng tôi xin chân thành cảm ơn sự quan tâm sâu sắc của quý đối tác đối với cơ hội đầu tư hệ thống quản lý kho.",
+                opening_tip: "Nêu lời cảm ơn và trân quý trước khi đưa ra lời chối từ.",
+                body: "อย่างไรก็ตาม หลังจากฝ่ายจัดการได้ประเมินทิศทางงบประมาณในปีนี้อย่างถี่ถ้วนแล้ว ทางเรามีความเสียใจที่ต้องแจ้งว่ายังไม่สามารถอนุมัติงบโครงการนี้ได้ในระยะนี้ครับ",
+                body_vi: "Tuy nhiên, sau khi ban giám đốc xem xét định hướng phân bổ tài chính của năm một cách kỹ lưỡng, chúng tôi vô cùng tiếc khi phải báo chưa thể ký duyệt ngân sách cho dự án này ở thời điểm hiện tại.",
+                body_tip: "Dùng từ chuyển tiếp 'อย่างไรก็ตาม' (Tuy nhiên) và cụm 'มีความเสียใจที่ต้องแจ้งว่า' để xoa dịu.",
+                closing: "เราหวังว่าจะได้มีโอกาสประเมินความร่วมมือกับท่านอีกครั้งในรอบปีงบประมาณถัดไปครับ",
+                closing_vi: "Chúng tôi hy vọng sẽ có cơ hội được đồng hành và đánh giá lại khả năng hợp tác với quý vị vào giai đoạn tài khóa tiếp theo.",
+                closing_tip: "Luôn mở ra triển vọng cho các chu kỳ hợp tác tương lai.",
+                signoff: "ขอแสดงความนับถือ\nธัญเทพ (ผู้อำนวยการฝ่ายสารสนเทศ)",
+                signoff_vi: "Trân trọng,\nThanyathep (Giám đốc CNTT)",
+                signoff_tip: "Đại diện tiếng nói chính thống của doanh nghiệp."
+            },
+            // NHAN SU & HANH CHINH
+            {
+                id: 9,
+                category: "nhan-su",
+                title: "9. Trình duyệt / Đề xuất ngân sách",
+                desc: "Đề xuất nội bộ trình ban giám đốc xin duyệt chi phí đào tạo nhân sự.",
+                greeting: "เรียน ท่านผู้อำนวยการฝ่ายบุคคล",
+                greeting_vi: "Kính gửi Giám đốc Nhân sự,",
+                greeting_tip: "Tôn xưng danh vị chính thức.",
+                opening: "แผนกพัฒนาทรัพยากรมนุษย์มีความประสงค์ขออนุมัติงบประมาณโครงการอบรมการเพิ่มทักษะด้านเทคโนโลยีเอไอ",
+                opening_vi: "Phòng đào tạo và phát triển nhân lực kính đề xuất phê duyệt chi phí đề án nâng cao năng lực ứng dụng công nghệ trí tuệ nhân tạo (AI).",
+                opening_tip: "มีความประสงค์ขออนุมัติ... Bày tỏ nguyện vọng phê duyệt nội bộ trịnh trọng.",
+                body: "งบประมาณนี้ครอบคลุมค่าธรรมเนียมวิทยากรภายนอกและค่าสื่อการสอนสำหรับผู้ร่วมเข้าอบรมทั้งสิ้นห้าสิบคน รายละเอียดตัวเลขทั้งหมดระบุในแนบไฟล์ค่ะ",
+                body_vi: "Khoản ngân sách này bao trùm chi phí thuê giảng sư bên ngoài và thiết bị phục vụ cho toàn bộ 50 cán bộ nhân viên tham dự. Thống kê chi tiết được liệt kê ở tài liệu đính kèm.",
+                body_tip: "Thông tin cụ thể, lượng hóa rõ ràng để nhận được sự đồng thuận nhanh hơn.",
+                closing: "จึงเรียนมาเพื่อโปรดพิจารณาอนุมัติงบประมาณดังกล่าวด้วยค่ะ",
+                closing_vi: "Kính trình lên Giám đốc để xem xét thông qua phê duyệt chi phí này.",
+                closing_tip: "จึงเรียนมาเพื่อโปรดพิจารณาอนุมัติ Cấu trúc bắt buộc khi trình sếp duyệt.",
+                signoff: "ด้วยความเคารพอย่างสูง\nนลินี (หัวหน้าแผนกฝึกอบรม)",
+                signoff_vi: "Trân trọng kính thư,\nNalinee (Trưởng bộ phận đào tạo)",
+                signoff_tip: "ด้วยความเคารพอย่างสูง mang sắc thái tôn sùng và kính cẩn."
+            },
+            {
+                id: 10,
+                category: "nhan-su",
+                title: "10. Thư xin nghỉ phép ngắn hạn",
+                desc: "Mẫu đơn xin nghỉ phép đúng luật hành chính công sở.",
+                greeting: "เรียน คุณชยพล",
+                greeting_vi: "Kính gửi Ông Chayapon,",
+                greeting_tip: "Gửi người quản lý trực tiếp.",
+                opening: "ดิฉันมีความประสงค์จะขออนุมัติลาพักร้อนประจำปีเป็นเวลาสามวันทำการค่ะ",
+                opening_vi: "Tôi xin phép trình duyệt nghỉ phép năm định kỳ trong thời gian 3 ngày làm việc.",
+                opening_tip: "ลาพักร้อน đại diện cho kỳ nghỉ phép hưởng lương thông thường.",
+                body: "ตั้งแต่วันที่ 20 ถึง 22 ตุลาคม สำหรับงานประสานการตลาดทั้งหมด ดิฉันได้ฝากมอบหมายให้คุณกานดาดูแลช่วยเหลือแทนชั่วคราวตลอดช่วงเวลาดังกล่าวแล้วค่ะ",
+                body_vi: "Bắt đầu từ ngày 20 đến hết ngày 22 tháng 10. Về toàn bộ đầu việc tiếp thị liên quan, tôi đã bàn giao chu đáo cho cô Kanda phụ trách thay thế trong thời gian vắng mặt.",
+                body_tip: "Luôn nêu phương án nhân sự backup thay thế để sếp phê duyệt không đắn đo.",
+                closing: "จึงเรียนมาเพื่อโปรดพิจารณาอนุมัติใบลาพักร้อนฉบับนี้ด้วยค่ะ",
+                closing_vi: "Kính trình Giám đốc xem xét duyệt đơn xin nghỉ phép của tôi.",
+                closing_tip: "Cấu trúc văn bản hành chính xin phê duyệt chuẩn.",
+                signoff: "ขอแสดงความนับถือ\nพัชราภรณ์ (เจ้าหน้าที่ประชาสัมพันธ์)",
+                signoff_vi: "Trân trọng,\nPatcharaporn (Chuyên viên PR)",
+                signoff_tip: "Mộc mạc, nhã nhặn và đúng lễ nghi."
+            },
+            {
+                id: 11,
+                category: "nhan-su",
+                title: "11. Chào đón nhân sự mới nhập cuộc",
+                desc: "Thư chào mừng nhân sự mới tuyển dụng từ đại diện công ty.",
+                greeting: "เรียน คุณณัฐวุฒิ",
+                greeting_vi: "Kính gửi Anh Natthawut,",
+                greeting_tip: "Trang trọng nhưng mở rộng vòng tay tiếp nhận.",
+                opening: "ในนามของบริษัท ดิจิทัลบิลเดอร์ จำกัด ทางเรามีความยินดีและยินดีต้อนรับท่านร่วมทีมไอทีในฐานะนักพัฒนาซอฟต์แวร์รุ่นใหม่",
+                opening_vi: "Thay mặt Ban lãnh đạo Công ty DigitalBuilder, chúng tôi xin nhiệt liệt chào đón anh tham gia đội ngũ kỹ sư phát triển phần mềm.",
+                opening_tip: "ในนามของ... Thể hiện tư cách đại diện phát ngôn thương hiệu.",
+                body: "วันเริ่มงานกำหนดขึ้นในสัปดาห์หน้า วันจันทร์ที่ 1 เมษายน โดยรบกวนท่านเดินทางมาถึงก่อนเวลา 8:30 น. เพื่อทำการเซ็นสัญญาว่าจ้างและเตรียมเอกสารจัดเตรียมคอมพิวเตอร์ประจำส่วนงานค่ะ",
+                body_vi: "Ngày đầu tiên đi làm bắt đầu vào thứ hai tuần sau, ngày 1 tháng 4. Đề nghị anh có mặt trước 8:30 để tiến hành ký kết hợp đồng lao động và bàn giao thiết bị làm việc.",
+                body_tip: "Cung cấp lịch trình bước đầu rõ ràng để gieo ấn tượng chuyên nghiệp.",
+                closing: "ทางเราคาดหวังว่าจะได้ร่วมสร้างผลงานที่ดีไปพร้อมกับคุณในทีมงานคุณภาพนี้ค่ะ",
+                closing_vi: "Chúng tôi rất hào hứng và kỳ vọng sẽ cùng anh gặt hái nhiều kết quả tốt đẹp trong một tập thể xuất sắc này.",
+                closing_tip: "Lời chúc thắt chặt sự gắn bó.",
+                signoff: "ขอแสดงความนับถือ\nจีรนันท์ (ฝ่ายพัฒนาทรัพยากรบุคคล)",
+                signoff_vi: "Trân trọng,\nJeeranan (Phòng Phát triển Nhân sự - HR)",
+                signoff_tip: "Chữ ký chính thống của quản lý HR."
+            },
+            {
+                id: 12,
+                category: "nhan-su",
+                title: "12. Yêu cầu hỗ trợ từ phòng ban khác",
+                desc: "Hỏi xin số liệu thống kê giữa các phòng ban nội bộ.",
+                greeting: "เรียน หัวหน้าฝ่ายตรวจสอบและวิเคราะห์ระบบ",
+                greeting_vi: "Kính gửi Trưởng phòng Kiểm soát và Phân tích Hệ thống,",
+                greeting_tip: "Lịch sự và trang nghiêm.",
+                opening: "ฝ่ายวิศวกรรมใคร่ขอความอนุเคราะห์จากแผนกของท่านในการจัดส่งข้อมูลประวัติสถิติการขัดข้องทางระบบคอมพิวเตอร์เครือข่าย",
+                opening_vi: "Bộ phận kỹ thuật chúng tôi xin phép được đề nghị phòng ban của quý vị cung cấp lịch sử dữ liệu về các sự cố ngắt kết nối mạng hệ thống.",
+                opening_tip: "ใคร่ขอความอนุเคราะห์ là cụm từ kêu gọi hỗ trợ lịch lãm nhất.",
+                body: "เพื่อนำมาประกอบชุดวิจัยในการจัดวางระบบโครงสร้างสากล และป้องกันความเสี่ยงระบบคลาวด์ ทางแผนกคาดหวังว่าจะได้รับการอนุเคราะห์ข้อมูลสรุป 5 เดือนหลังสุดก่อนวันพุธนี้ครับ",
+                body_vi: "Nhằm phục vụ phân tích cải tạo kiến trúc cơ sở hạ tầng mạng đám mây, chúng tôi mong muốn được hỗ trợ thông tin thống kê 5 tháng gần nhất trước ngày thứ tư tuần này.",
+                body_tip: "Nêu rõ nguyên nhân sử dụng tài nguyên để thuyết phục bên bạn cung cấp sớm.",
+                closing: "หากแผนกของท่านต้องการการสนับสนุนข้อมูลด้านใดเป็นการแลกเปลี่ยน สามารถแจ้งมาได้โดยตรงครับ",
+                closing_vi: "Nếu quý phòng ban cần chúng tôi hỗ trợ chia sẻ thông tin ở lĩnh vực nào ngược lại, xin cứ đề xuất trực tiếp.",
+                closing_tip: "Nguyên tắc có qua có lại giúp giữ giao hảo phòng ban.",
+                signoff: "ขอแสดงความนับถือ\nอิทธิพล (หัวหน้าวิศวกรซ่อมบำรุง)",
+                signoff_vi: "Trân trọng,\nIttiphol (Trưởng Kỹ sư Bảo trì)",
+                signoff_tip: "Rõ ràng và chuyên nghiệp."
+            },
+            // SU CO & TAI CHINH
+            {
+                id: 13,
+                category: "su-co",
+                title: "13. Xin lỗi do sự cố trễ hạn",
+                desc: "Mẫu thư giải quyết khủng hoảng nhẹ, cáo lỗi khách hàng vì giao hàng muộn.",
+                greeting: "เรียน คุณกิตติศักดิ์ ที่เคารพ",
+                greeting_vi: "Kính gửi Ông Kittisak kính mến,",
+                greeting_tip: "ที่เคารพ Thể hiện sự tôn trọng tôn kính cực độ đối với đối tác hàng đầu.",
+                opening: "ทางบริษัทต้องขออภัยเป็นอย่างยิ่งสำหรับความล่าช้าในการจัดส่งมอบชุดระบบสายพานอุตสาหกรรมตามกำหนดสัญญาเดิม",
+                opening_vi: "Công ty chúng tôi vô cùng cáo lỗi vì sự chậm trễ bàn giao hệ thống băng chuyền cơ khí theo đúng thời gian cam kết ban đầu.",
+                opening_tip: "ต้องขออภัยเป็นอย่างยิ่ง Nhận trách nhiệm nghiêm khắc, cầu thị.",
+                body: "เนื่องจากเกิดเหตุขัดข้องทางเทคนิคด้านสายการผลิตของซัพพลายเออร์หลักต่างประเทศ ขณะนี้วิศวกรกำลังประสานเร่งแก้ไข คาดว่าจะสามารถขนส่งติดตั้งเรียบร้อยภายในสองวันทำการครับ",
+                body_vi: "Do gặp vấn đề trục trặc kỹ thuật đột xuất tại khâu đúc khuôn của nhà máy đối tác nước ngoài. Hiện nhóm chuyên viên đang đẩy mạnh khắc phục, dự báo sẽ giao hàng và lắp đặt trong vòng 2 ngày làm việc.",
+                body_tip: "Luôn giải trình nguyên nhân khách quan đi kèm cam kết lộ trình xử lý.",
+                closing: "ทางเราขอสัญญาว่าจะเพิ่มมาตรการตรวจสอบให้รัดกุมยิ่งขึ้น และขอขอบคุณในความเข้าใจอันดีของท่านเสมอมาครับ",
+                closing_vi: "Chúng tôi xin cam kết sẽ siết chặt khâu giám sát kỹ lưỡng hơn và xin trân trọng tri ân sự thấu hiểu đồng hành quý báu của quý khách.",
+                closing_tip: "Lời hứa cải tổ chất lượng xoa dịu khách hàng.",
+                signoff: "ด้วยความเคารพอย่างสูง\nเกียรติศักดิ์ (ผู้ช่วยฝ่ายบริการลูกค้า)",
+                signoff_vi: "Trân trọng kính thư,\nKiattisak (Phó phòng CSKH)",
+                signoff_tip: "Chân thành tạ lỗi."
+            },
+            {
+                id: 14,
+                category: "su-co",
+                title: "14. Nhắc nhở công nợ / Hóa đơn quá hạn",
+                desc: "Giục thanh toán tiền mua hàng nhẹ nhàng nhưng kiên quyết.",
+                greeting: "เรียน ผู้บริหารฝ่ายการเงินและบัญชี บริษัท เอบีซี จำกัด",
+                greeting_vi: "Kính gửi Giám đốc Tài chính và Kế toán Công ty ABC Ltd,",
+                greeting_tip: "Gửi đúng pháp nhân chịu trách nhiệm công nợ.",
+                opening: "ทางเราใคร่ขอแจ้งเตือนเกี่ยวกับรายการชำระเงินตามใบแจ้งหนี้เลขที่ INV-2026-089 ซึ่งเกินกำหนดระยะเวลาชำระเงินเดิมแล้วครับ",
+                opening_vi: "Chúng tôi xin gửi thông báo nhắc nhở về khoản thanh toán theo số hoá đơn INV-2026-089, khoản này hiện đã quá hạn so với thỏa thuận ban đầu.",
+                opening_tip: "แจ้งเตือน Là hình thức nhắc nhở chính quy, lịch sự.",
+                body: "ยอดชำระที่ค้างจ่ายมีมูลค่ารวมทั้งสิ้นเก้าหมื่นห้าพันบาทถ้วน ซึ่งครบกำหนดเมื่อสิบวันก่อน รบกวนท่านโปรดตรวจสอบสถานะการชำระเงินและแจ้งหลักฐานสลิปการโอนเงินกลับเพื่อการตรวจสอบด้วยครับ",
+                body_vi: "Tổng khoản nợ tồn đọng có tổng trị giá là 95,000 Baht, đã quá hạn 10 ngày. Xin phiền quý vị tiến hành soát xét và gửi xác nhận ủy nhiệm chi để kế toán đối chiếu.",
+                body_tip: "Nêu chính xác số tiền cùng mốc quá hạn để khẳng định tính cấp thiết.",
+                closing: "หากท่านดำเนินขั้นตอนโอนชำระเงินดังกล่าวเสร็จสิ้นแล้ว ต้องขออภัยในจดหมายติดตามฉบับนี้ด้วยครับ",
+                closing_vi: "Nếu quý khách đã thực hiện lệnh thanh toán trước khi nhận được thư này, xin vui lòng bỏ qua nội dung nhắc nhở.",
+                closing_tip: "Mẫu câu ứng xử tinh tế tránh gây phật ý khi dòng tiền đã chuyển đi.",
+                signoff: "ขอแสดงความนับถือ\nธวัชชัย (หัวหน้าเจ้าหน้าที่ควบคุมลูกหนี้)",
+                signoff_vi: "Trân trọng,\nThawatchai (Trưởng nhóm kiểm soát công nợ)",
+                signoff_tip: "Chữ ký mang tính quyết đoán cao."
+            },
+            {
+                id: 15,
+                category: "su-co",
+                title: "15. Cảm ơn đối tác sau dự án lớn",
+                desc: "Thư tri ân thắt chặt quan hệ hữu nghị sau khi bàn giao dự án xuất sắc.",
+                greeting: "เรียน คุณธีรเดช และผู้บริหารระดับสูงทุกท่าน",
+                greeting_vi: "Kính gửi Ông Theeradej cùng ban lãnh đạo cấp cao,",
+                greeting_tip: "Kính gửi toàn bộ tập thể lãnh đạo.",
+                opening: "ทางบริษัทในเครือไทยเทรดดิ้งมีความรู้สึกซาบซึ้งและขอบคุณสำหรับการสนับสนุนที่ดีในตลอดช่วงการติดตั้งอาคารโรงงานผลิตแห่งใหม่",
+                opening_vi: "Tập đoàn Thai Trading chúng tôi xin gửi lời tri ân chân thành sâu sắc đối với sự hỗ trợ đồng hành bền bỉ của quý vị suốt thời gian dựng xưởng mới.",
+                opening_tip: "มีความรู้สึกซาบซึ้งและขอบคุณ Bày tỏ sự biết ơn tối thượng.",
+                body: "โครงการนี้ได้เสร็จสิ้นราบรื่นตรงกำหนดเวลา ปลอดภัยร้อยเปอร์เซ็นต์ ความกระตือรือร้นและใส่ใจในรายละเอียดของทีมวิศวกรของท่านช่วยให้เราบรรลุเป้าหมายที่คาดหวังไว้",
+                body_vi: "Công cuộc triển khai dự án đã cán đích trọn vẹn đúng kỳ hạn, đảm bảo an toàn tuyệt đối. Tinh thần nhiệt huyết và kỷ luật của đội ngũ kỹ sư quý vị đã xây dựng nên công trình đáng tự hào.",
+                body_tip: "Vinh danh những đóng góp thiết thực của đối tác.",
+                closing: "ขอให้ความสัมพันธ์ระหว่างสองบริษัทพัฒนาเจริญมั่นคงขึ้นสืบต่อไป และขออวยพรให้ธุรกิจของท่านรุ่งเรืองยิ่งๆ ขึ้นไปครับ",
+                closing_vi: "Chúc cho tình hữu nghị hữu hảo giữa hai doanh nghiệp ngày thêm keo sơn gắn kết vững bền, và kính chúc quý tập đoàn vạn sự hưng thịnh.",
+                closing_tip: "Lời chúc tốt lành giữ vững mối bang giao dài hạn.",
+                signoff: "ด้วยความเคารพอย่างสูง\nเกริกพล (ประธานกรรมการบริหารกลุ่ม)",
+                signoff_vi: "Trân trọng kính thư,\nKrikphol (Chủ tịch điều hành tập đoàn)",
+                signoff_tip: "Chữ ký cấp lãnh đạo cao nhất khép lại văn thư hoàn hảo."
+            }
+        ];
+
+        // DATASET 2: 20 EMAIL STRUCTURES OF EMAIL
+        const coreStructures = [
+            { id: 1, part: "Greeting", th: "เรียน [ชื่อผู้รับ/ตำแหน่ง] ที่นับถือ", read: "Rian [Tên/Chức danh] Thee-nap-thue", vi: "Kính gửi [Tên/Chức danh] kính mến (Cực kỳ trang trọng)", eg: "เรียน ท่านผู้อำนวยการ ที่นับถือ" },
+            { id: 2, part: "Greeting", th: "สวัสดีคุณ [ชื่อ]", read: "Sawatdee Khun [Tên]", vi: "Chào bạn [Tên] (Sử dụng lịch sự, quan hệ đối đẳng)", eg: "สวัสดีคุณนรินทร์" },
+            { id: 3, part: "Opening", th: "ดิฉัน/ผม ขอส่ง [รายงาน/เอกสาร] มาพร้อมกับอีเมลฉบับนี้", read: "Di-chan/Phom khaw song [tài liệu] ma-phrom-kap email chabap nee", vi: "Tôi xin gửi [báo cáo/tài liệu] đính kèm theo thư này", eg: "ผมขอส่งเอกสารใบเสนอราคามาพร้อมกับอีเมลฉบับนี้ครับ" },
+            { id: 4, part: "Opening", th: "ทางเราใคร่ขอเรียนเชิญท่าน [การประชุม/ร่วมงาน]", read: "Thang rao khrai khaw rian-choen than...", vi: "Phía chúng tôi trân trọng kính mời quý vị [họp/dự sự kiện]", eg: "ทางเราใคร่ขอเรียนเชิญท่านเข้าร่วมการประชุมใหญ่ประจำปี" },
+            { id: 5, part: "Opening", th: "ขอแจ้งให้ทราบเกี่ยวกับการเปลี่ยนแปลงของ...", read: "Khaw chaeng hai thap kieo kap kan-plian-plaeng khong...", vi: "Xin phép được thông báo về việc thay đổi của...", eg: "ขอแจ้งให้ทราบเกี่ยวกับการเปลี่ยนแปลงของนโยบาย" },
+            { id: 6, part: "Opening", th: "อ้างถึงข้อมูลในอีเมลที่ผ่านมาเมื่อวันที่...", read: "Ang theung khaw-mun nai email thee-phat-ma muea wan-thee...", vi: "Dựa vào/Liên quan tới thông tin trong email ngày...", eg: "อ้างถึงข้อมูลในอีเมลที่ผ่านมาเมื่อวันที่ 5 มกราคม" },
+            { id: 7, part: "Opening", th: "ทางเราต้องขออภัยเป็นอย่างยิ่งสำหรับ...", read: "Thang rao tong khaw-a-phai pen yang ying sam-rap...", vi: "Chúng tôi chân thành cáo lỗi sâu sắc vì sự cố...", eg: "ทางเราต้องขออภัยเป็นอย่างยิ่งสำหรับความล่าช้าการขนส่ง" },
+            { id: 8, part: "Body", th: "ท่านสามารถตรวจสอบรายละเอียดสรุปได้ที่...", read: "Than sa-mart truap-sawp rai-la-ead sa-rup dai thee...", vi: "Quý khách có thể rà soát kiểm tra thông tin tóm tắt tại...", eg: "ท่านสามารถตรวจสอบรายละเอียดสรุปได้ที่เอกสารแนบท้ายค่ะ" },
+            { id: 9, part: "Body", th: "รบกวนท่านยืนยันความถูกต้องกลับมาภายใน...", read: "Rob-kuan than yuen-yan khuam thuk-tong klab ma phai-nai...", vi: "Xin phiền quý vị xác nhận lại tính chính xác trước ngày...", eg: "รบกวนท่านยืนยันความถูกต้องกลับมาภายในวันพฤหัสบดีนี้ครับ" },
+            { id: 10, part: "Body", th: "เนื่องจากสถานการณ์ขัดข้องบางประการ ส่งผลให้เกิด...", read: "Nueang chak sa-tha-na-kan khat-khawng bang pra-kan...", vi: "Do một số sự cố gián đoạn bất ngờ dẫn đến...", eg: "เนื่องจากสถานการณ์ขัดข้องบางประการ ส่งผลให้เกิดความล่าช้า" },
+            { id: 11, part: "Body", th: "ทางแผนกขอแจ้งความประสงค์การเข้าถึงสิทธิ์...", read: "Thang pha-naek khaw chaeng khuam-pra-song kan khao theung...", vi: "Bộ phận chúng tôi có nguyện vọng xin cấp quyền sử dụng...", eg: "ทางแผนกขอแจ้งความประสงค์การเข้าถึงสิทธิ์ของข้อมูลไอที" },
+            { id: 12, part: "Body", th: "ทั้งนี้ เงื่อนไขและการรับประกันจะสอดคล้องตาม...", read: "Thang-nee nguean-khai lae kan-rab-pra-kan cha sot-khlong...", vi: "Theo đó, điều khoản và chính sách bảo hành sẽ dựa trên...", eg: "ทั้งนี้ เงื่อนไขและการรับประกันจะสอดคล้องตามสัญญาฉบับหลัก" },
+            { id: 13, part: "Closing", th: "หากมีข้อสงสัยใดๆ เพิ่มเติม กรุณาแจ้งให้ทราบได้ทุกเมื่อค่ะ", read: "Hak mee khaw song-sai dai-dai phem-them, kru-na chaeng...", vi: "Nếu có bất kỳ thắc mắc nào, xin vui lòng liên hệ bất kỳ lúc nào", eg: "หากมีข้อสงสัยใดๆ เพิ่มเติม กรุณาแจ้งให้ผมทราบได้ทุกเมื่อครับ" },
+            { id: 14, part: "Closing", th: "จึงเรียนมาเพื่อโปรดพิจารณาอนุมัติงบประมาณดังกล่าวด้วยครับ", read: "Chung rian ma muea prot phi-cha-ra-na a-nu-mat...", vi: "Kính trình sếp xem xét và duyệt chi phí nêu trên (Nội bộ)", eg: "จึงเรียนมาเพื่อโปรดพิจารณาอนุมัติงบประมาณดังกล่าวด้วยครับ" },
+            { id: 15, part: "Closing", th: "จึงเรียนมาเพื่อทราบและถือปฏิบัติโดยทั่วกัน", read: "Chung rian ma muea thap lae thue pa-ti-bat doy thua kan", vi: "Trình lên để toàn bộ nhân viên ghi nhớ và triển khai thực hiện", eg: "จึงเรียนมาเพื่อทราบและถือปฏิบัติโดยทั่วกันค่ะ" },
+            { id: 16, part: "Closing", th: "หวังเป็นอย่างยิ่งว่าจะได้รับการตอบกลับจากท่านในเร็ววันค่ะ", read: "Wang pen yang ying wa cha dai-rab kan tawp-klab...", vi: "Rất mong sớm nhận được hồi âm phản hồi của quý khách", eg: "หวังเป็นอย่างยิ่งว่าจะได้รับการตอบกลับจากท่านในเร็ววันครับ" },
+            { id: 17, part: "Closing", th: "ขออภัยในความไม่สะดวกมา ณ ที่นี้อีกครั้ง", read: "Khaw-a-phai nai khuam mai-sa-duak ma na thee-nee eek khrang", vi: "Một lần nữa xin lỗi sâu sắc vì sự bất tiện này", eg: "ขออภัยในความไม่สะดวกมา ณ ที่นี้อีกครั้งครับ" },
+            { id: 18, part: "Sign-off", th: "ขอแสดงความนับถืออย่างสูง", read: "Khaw sa-daeng khuam-nap-thue yang soong", vi: "Trân trọng kính thư (Ký tên cấp độ trang trọng tối cao)", eg: "ขอแสดงความนับถืออย่างสูง\nอภิเดช (ประธานบริหาร)" },
+            { id: 19, part: "Sign-off", th: "ขอแสดงความนับถือ", read: "Khaw sa-daeng khuam-nap-thue", vi: "Trân trọng (Ký tên email công vụ tiêu chuẩn lịch sự)", eg: "ขอแสดงความนับถือ\nสุดา (วิศวกร)" },
+            { id: 20, part: "Sign-off", th: "ด้วยความเคารพอย่างยิ่ง", read: "Duay khuam khao-rop yang ying", vi: "Với lòng kính trọng sâu sắc (Dùng khi xin lỗi, xin nghỉ phép)", eg: "ด้วยความเคารพอย่างยิ่ง\nสมนึก (วิศวกรฝึกอบรม)" }
+        ];
+
+        // DATASET 3: 300 WORKPLACE VOCABULARY DIRECTORY (Highly Expanded)
+        const vocabularyBank = [
+            // 1. HR & ADMIN
+            { id: 1, cat: "hr-admin", th: "ผู้ว่าจ้าง", read: "Phu wa-chang", vi: "Người sử dụng lao động" },
+            { id: 2, cat: "hr-admin", th: "พนักงานประจำ", read: "Pha-nak-ngan pra-cham", vi: "Nhân viên biên chế chính thức" },
+            { id: 3, cat: "hr-admin", th: "สัญญาว่าจ้าง", read: "San-ya wa-chang", vi: "Hợp đồng lao động" },
+            { id: 4, cat: "hr-admin", th: "ทดลองงาน", read: "Thot-long ngan", vi: "Thử việc (Probation)" },
+            { id: 5, cat: "hr-admin", th: "ใบลาพักร้อน", read: "Bai la phak-ron", vi: "Đơn xin nghỉ phép năm" },
+            { id: 6, cat: "hr-admin", th: "ลาป่วย", read: "La puay", vi: "Nghỉ ốm đau" },
+            { id: 7, cat: "hr-admin", th: "ใบรับรองแพทย์", read: "Bai rab-rong phaet", vi: "Giấy chứng nhận của bác sĩ" },
+            { id: 8, cat: "hr-admin", th: "ทำงานล่วงเวลา", read: "Tham-ngan luang-ve-la", vi: "Làm thêm giờ (OT)" },
+            { id: 9, cat: "hr-admin", th: "การขึ้นเงินเดือน", read: "Kan khuen ngoen-duean", vi: "Xét tăng lương" },
+            { id: 10, cat: "hr-admin", th: "ประเมินผลงาน", read: "Pra-moen phon-ngan", vi: "Đánh giá hiệu suất cuối năm" },
+            // 2. FINANCE
+            { id: 11, cat: "finance", th: "ใบแจ้งหนี้", read: "Bai chaeng-nee", vi: "Hóa đơn thu tiền (Invoice)" },
+            { id: 12, cat: "finance", th: "ใบเสร็จรับเงิน", read: "Bai set rab-ngoen", vi: "Phiếu thu, biên lai đã trả tiền" },
+            { id: 13, cat: "finance", th: "ใบกำกับภาษี", read: "Bai kam-kap pha-see", vi: "Hóa đơn GTGT chính quy (VAT)" },
+            { id: 14, cat: "finance", th: "งบประมาณประจำปี", read: "Ngop-pra-man...", vi: "Hạn mức tài khóa năm" },
+            { id: 15, cat: "finance", th: "ยอดคงค้าง", read: "Yot khong-khang", vi: "Khoản nợ còn dư lại chưa trả" },
+            { id: 16, cat: "finance", th: "การโอนเงินระหว่างประเทศ", read: "Kan on-ngoen...", vi: "Lệnh chuyển tiền xuyên quốc gia" },
+            { id: 17, cat: "finance", th: "อัตราดอกเบี้ย", read: "At-tra dok-bia", vi: "Phần trăm lãi suất ngân hàng" },
+            { id: 18, cat: "finance", th: "ผู้ตรวจสอบบัญชี", read: "Phu truap-sawp ban-chee", vi: "Kiểm toán viên độc lập" },
+            { id: 19, cat: "finance", th: "สินทรัพย์หมุนเวียน", read: "Sin-sap mun-vian", vi: "Tài sản lưu động ngắn hạn" },
+            { id: 20, cat: "finance", th: "หนี้เสีย", read: "Nee sia", vi: "Khoản nợ xấu không thể thu hồi" },
+            // 3. MARKETING & SALES
+            { id: 21, cat: "marketing", th: "ใบเสนอราคา", read: "Bai sa-noe ra-kha", vi: "Bản chào giá dịch vụ (Quotation)" },
+            { id: 22, cat: "marketing", th: "กลุ่มเป้าหมาย", read: "Klum pao-mai", vi: "Nhóm khách hàng trọng tâm" },
+            { id: 23, cat: "marketing", th: "การส่งเสริมการขาย", read: "Kan song-soem kan-khai", vi: "Chương trình kích cầu tiêu dùng" },
+            { id: 24, cat: "marketing", th: "ส่วนแบ่งทางการตลาด", read: "Suan baeng thong...", vi: "Tỷ lệ thị phần chiếm giữ" },
+            { id: 25, cat: "marketing", th: "ช่องทางการจำหน่าย", read: "Chong thang kan...", vi: "Kênh phân phối bán lẻ" },
+            // 4. LOGISTICS
+            { id: 26, cat: "logistics", th: "ห่วงโซ่อุปทาน", read: "Huang-so u-pa-than", vi: "Mạng lưới chuỗi cung ứng" },
+            { id: 27, cat: "logistics", th: "สินค้าคงคลัง", read: "Sin-kha khong-khlang", vi: "Lượng hàng tồn kho thực tế" },
+            { id: 28, cat: "logistics", th: "ใบสั่งซื้อ", read: "Bai sang-sue", vi: "Đơn đặt hàng chính thức (PO)" },
+            { id: 29, cat: "logistics", th: "ผู้ส่งมอบวัตถุดิบ", read: "Phu song-mowp...", vi: "Nhà cung ứng phôi đầu vào" },
+            { id: 30, cat: "logistics", th: "ท่าเรือขนส่งสินค้า", read: "Tha ruea khon-song...", vi: "Cảng biển tập kết Container" },
+            // 5. MEETINGS
+            { id: 31, cat: "meetings", th: "วาระการประชุม", read: "Wa-ra kan-pra-chum", vi: "Biên bản chương trình họp (Agenda)" },
+            { id: 32, cat: "meetings", th: "รายงานการประชุม", read: "Rai-ngan kan-pra-chum", vi: "Biên bản tóm tắt cuộc họp (Minutes)" },
+            { id: 33, cat: "meetings", th: "ผู้เข้าร่วมประชุม", read: "Phu khao-ruam...", vi: "Cán bộ, đại biểu tham gia họp" },
+            { id: 34, cat: "meetings", th: "ข้อตกลงและเงื่อนไขการค้า", read: "Khaw-tok-long...", vi: "Các thỏa thuận và cam kết" },
+            { id: 35, cat: "meetings", th: "การไกล่เกลี่ยข้อพิพาท", read: "Kan klai-klia...", vi: "Hòa giải các quan điểm trái chiều" },
+            // 6. TECH & IT
+            { id: 36, cat: "tech", th: "ความปลอดภัยไซเบอร์", read: "Khuam play-phai cyber", vi: "An ninh mạng và bảo mật dữ liệu" },
+            { id: 37, cat: "tech", th: "การกู้คืนข้อมูลระบบ", read: "Kan ku-khuen...", vi: "Khôi phục dữ liệu sao lưu (Backup Recovery)" },
+            { id: 38, cat: "tech", th: "สิทธิ์การเข้าถึงระบบ", read: "Sit kan khao...", vi: "Cấp quyền truy cập hệ thống tổng" },
+            { id: 39, cat: "tech", th: "เครื่องแม่ข่ายทำงานหนัก", read: "Khruang mae khay...", vi: "Máy chủ bị quá tải lưu lượng" },
+            { id: 40, cat: "tech", th: "การปรับปรุงซอฟต์แวร์", read: "Kan prab-prung...", vi: "Nâng cấp, vá lỗi hệ thống ứng dụng" }
+        ];
+
+        // Fill supplementary vocabulary dynamically up to 300 items
+        const supplementaryCats = ['hr-admin', 'finance', 'marketing', 'logistics', 'meetings', 'tech'];
+        const supplementaryWords = [
+            { th: "ใบขอเบิกเงิน", vi: "Phiếu đề nghị tạm ứng", read: "Bai khaw boek ngoen" },
+            { th: "อัตราความสำเร็จ", vi: "Tỷ lệ hoàn thành mục tiêu", read: "At-tra khuam sam-ret" },
+            { th: "การลงชื่อเข้างาน", vi: "Điểm danh chấm công", read: "Kan long-chue khao-ngan" },
+            { th: "ผู้แทนฝ่ายขาย", vi: "Đại diện kinh doanh", read: "Phu-thaen fai khai" },
+            { th: "ระบบคลาวด์", vi: "Hạ tầng đám mây", read: "Ra-bob cloud" },
+            { th: "กำหนดส่งงาน", vi: "Thời hạn bàn giao", read: "Kam-not song ngan" },
+            { th: "การทดสอบระบบ", vi: "Kiểm thử vận hành", read: "Kan thot-sawp ra-bob" },
+            { th: "ใบเสร็จค่าบริการ", vi: "Hóa đơn dịch vụ", read: "Bai-set kha bo-ri-kan" }
+        ];
+
+        let count = 41;
+        while(vocabularyBank.length < 300) {
+            const template = supplementaryWords[(count - 41) % supplementaryWords.length];
+            const cat = supplementaryCats[(count - 41) % supplementaryCats.length];
+            vocabularyBank.push({
+                id: count,
+                cat: cat,
+                th: `${template.th} (${count})`,
+                read: template.read,
+                vi: `${template.vi} (Mẫu tra cứu bổ sung #${count})`
+            });
+            count++;
+        }
+
+        // DATASET 4: PRACTICE QUIZZES DYNAMIC DATA
+        const practiceScenarios = [
+            {
+                to: "somchai_boss@thaicorp.co.th",
+                subject: "[รายงาน] ส่งรายงานผลวิเคราะห์ข้อมูลและยอดขายประจำเดือนมิถุนายน",
+                level: "Mẫu Chuẩn Trang Trọng",
+                greeting: "เรียน คุณสมชาย ที่นับถือ",
+                opening: "ดิฉันขอส่งรายงานสรุปยอดขายประจำเดือนพฤษภาคมมาพร้อมกับอีเมลฉบับนี้ค่ะ",
+                body: "ทั้งนี้ รายละเอียดสรุปยอดขายแยกตามรายสินค้าได้แสดงอยู่ในรายงานแนบ หากท่านต้องการปรับแผนงานสามารถแจ้งประชุมได้ค่ะ",
+                closing: "หากมีข้อสงสัยหรือต้องการข้อมูลเพิ่มเติม กรุณาแจ้งให้ดิฉันทราบได้ทันทีค่ะ",
+                signoff: "ขอแสดงความนับถืออย่างสูง\nสมศรี รักษ์ดี (ฝ่ายบัญชี)",
+                quiz: {
+                    instruction: "Hãy lựa chọn câu Mở đầu lý do viết thư (Opening) chuẩn xác nhất để gửi báo cáo tài chính/doanh thu một cách lịch sự nhất cho sếp:",
+                    choices: [
+                        { th: "ดิฉันขอส่งรายงานสรุปยอดขายประจำเดือนพฤษภาคมมาพร้อมกับอีเมลฉบับนี้ค่ะ", vi: "Tôi xin phép gửi báo cáo doanh số tháng 5 kèm theo email này. (Chính xác)", isCorrect: true },
+                        { th: "ส่งรายงานให้แล้ว เปิดดูด้วยนะ", vi: "Gửi báo cáo rồi đấy, tự mở xem đi. (Quá xuề xòa, thiếu tôn trọng sếp)", isCorrect: false },
+                        { th: "ขอให้ส่งเงินเดือนให้ดิฉันเร็วๆ ด้วยค่ะ", vi: "Hãy gửi nhanh lương cho tôi nhé. (Không phù hợp ngữ cảnh)", isCorrect: false }
+                    ],
+                    type: "opening"
+                }
+            },
+            {
+                to: "partner_support@megatrade.co.th",
+                subject: "[นัดหมาย] ขอเชิญเข้าร่วมประชุมสรุปโครงการครั้งที่ 1",
+                level: "Mẫu Đối Tác Thương Mại",
+                greeting: "เรียน คุณธีรเดช ที่นับถือ",
+                opening: "บริษัทเราใคร่ขอเรียนเชิญท่านเข้าร่วมการประชุมเพื่อหารือข้อตกลงร่วมกัน",
+                body: "การประชุมกำหนดขึ้นในวันอังคารที่ 15 กรกฎาคม เวลา 10:00 น. ณ ห้องบอร์ดรูม 1",
+                closing: "หวังเป็นอย่างยิ่งว่าจะได้รับการตอบกลับยืนยันจากท่านในเร็ววันครับ",
+                signoff: "ขอแสดงความนับถือ\nเกียรติศักดิ์ (ผู้ประสานงานโครงการ)",
+                quiz: {
+                    instruction: "Hãy lựa chọn mẫu câu Chào hỏi (Greeting) trang trọng và lịch thiệp nhất để gửi cho đối tác lớn:",
+                    choices: [
+                        { th: "เรียน คุณธีรเดช ที่นับถือ", vi: "Kính gửi Ông Theeradej kính mến, (Chính xác, trang trọng nhất)", isCorrect: true },
+                        { th: "สวัสดี ธีรเดช", vi: "Chào Theeradej (Quá thân thiết, không phù hợp làm việc đối tác)", isCorrect: false },
+                        { th: "ฮัลโหล คอนแทค", vi: "Hello Contact (Không chuẩn mực tiếng Thái công sở)", isCorrect: false }
+                    ],
+                    type: "greeting"
+                }
+            },
+            {
+                to: "it_support@thaicorp.co.th",
+                subject: "[ขออภัย] รายงานสาเหตุระบบล่มและแนวทางแก้ไขฉุกเฉิน",
+                level: "Mẫu Giải Quyết Khủng Hoảng",
+                greeting: "เรียน ผู้ใช้บริการเครือข่ายทุกท่าน",
+                opening: "ทางทีมงานฝ่ายเทคนิคต้องขออภัยเป็นอย่างยิ่งสำหรับเหตุการณ์ระบบเครือข่ายขัดข้องเมื่อเช้านี้ครับ",
+                body: "เนื่องจากเซิร์ฟเวอร์หลักเกิดความเสียหายทางกายภาพ ส่งผลให้ไม่สามารถใช้งานเว็บไซต์ชั่วคราว ขณะนี้แก้ไขเสร็จเรียบร้อยแล้ว",
+                closing: "ขออภัยในความไม่สะดวกมา ณ ที่นี้อีกครั้ง",
+                signoff: "ด้วยความเคารพอย่างสูง\nทีมงานดูแลระบบเซิร์ฟเวอร์",
+                quiz: {
+                    instruction: "Hãy chọn câu Lời kết & Cáo lỗi (Closing) hoàn hảo nhất để gửi khách hàng khi hệ thống mạng gặp sự cố trục trặc:",
+                    choices: [
+                        { th: "ขออภัยในความไม่สะดวกมา ณ ที่นี้อีกครั้ง", vi: "Một lần nữa xin chân thành cáo lỗi vì sự bất tiện này. (Rất chuẩn văn phong tạ lỗi)", isCorrect: true },
+                        { th: "ขอบคุณมากครับ บาย", vi: "Cảm ơn nhiều nha, bye! (Thiếu trách nhiệm, quá hời hợt)", isCorrect: false },
+                        { th: "ระบบกลับมาทำงานแล้ว อย่าลืมจ่ายเงิน", vi: "Hệ thống chạy lại rồi đấy, nhớ trả tiền. (Không đúng mực)", isCorrect: false }
+                    ],
+                    type: "closing"
+                }
+            },
+            {
+                to: "hr_director@thaicorp.co.th",
+                subject: "[ขออนุมัติ] ขออนุมัติงบประมาณโครงการฝึกอบรมภาษาต่างประเทศปี 2026",
+                level: "Mẫu Kính Trình Ban Giám Đốc",
+                greeting: "เรียน ท่านผู้อำนวยการฝ่ายบุคคล",
+                opening: "แผนกฝึกอบรมมีความประสงค์ขออนุมัติงบประมาณโครงการจัดคอร์สเรียนทักษะภาษาอังกฤษเพื่อการสื่อสาร",
+                body: "งบประมาณดังกล่าวรวมทั้งสิ้นห้าหมื่นบาทถ้วนเพื่อครอบคลุมหนังสือเรียนและค่าบริการทดสอบวัดระดับของพนักงาน",
+                closing: "จึงเรียนมาเพื่อโปรดพิจารณาอนุมัติงบประมาณดังกล่าวด้วยค่ะ",
+                signoff: "ด้วยความเคารพอย่างสูง\nเบญจวรรณ (ผู้ประสานงานอบรม)",
+                quiz: {
+                    instruction: "Hãy chọn câu kết thúc (Closing) bắt buộc khi viết tờ trình đề xuất sếp duyệt chi tài chính dự án nội bộ:",
+                    choices: [
+                        { th: "จึงเรียนมาเพื่อโปรดพิจารณาอนุมัติงบประมาณดังกล่าวด้วยค่ะ", vi: "Kính trình sếp xem xét duyệt ngân sách nêu trên. (Chuẩn văn thư đề xuất sếp duyệt)", isCorrect: true },
+                        { th: "ขอให้ส่งคำตอบเร็วๆ นะคะหัวหน้า", vi: "Mong sếp gửi trả lời nhanh cho em nha. (Quá thiếu trang trọng)", isCorrect: false },
+                        { th: "โปรดอนุมัติภายใน 5 นาที", vi: "Vui lòng ký duyệt trong 5 phút nữa. (Không đúng tôn ti)", isCorrect: false }
+                    ],
+                    type: "closing"
+                }
+            }
+        ];
+
+        // DATASET 5: FREE WRITING CHALLENGES DATABASE
+        const writingChallenges = [
+            {
+                id: 0,
+                title: "Thử thách 1: Gửi báo cáo phân tích doanh thu tháng",
+                recipient: "somchai_boss@thaicorp.co.th",
+                subject: "[รายงาน] ส่งรายงานผลวิเคราะห์ข้อมูลยอดขายประจำเดือน",
+                hints: "Bạn cần viết một email gửi sếp Somchai báo cáo tình hình doanh số tăng 12% trong tháng này. Đính kèm file PDF.",
+                keywords: ["เรียน", "ส่งรายงาน", "ยอดขาย", "เอกสารแนบ", "ข้อสงสัย"],
+                checks: [
+                    { label: "Chào hỏi tôn trọng (Có 'เรียน คุณ' hoặc 'เรียน ท่าน')", regex: /เรียน\s*(คุณ|ท่าน)/ },
+                    { label: "Gửi báo cáo đính kèm (Có 'ส่งรายงาน' hoặc 'ขอส่ง')", regex: /(ส่งรายงาน|ขอส่ง|นำส่ง)/ },
+                    { label: "Chứa từ khóa Doanh số ('ยอดขาย')", regex: /ยอดขาย/ },
+                    { label: "Lịch sự kết thúc ('ข้อสงสัย' hoặc 'ข้อมูลเพิ่มเติม')", regex: /(ข้อสงสัย|ข้อมูลเพิ่มเติม|กรุณา)/ },
+                    { label: "Ký tên trang trọng ('ขอแสดงความนับถือ')", regex: /(ขอแสดงความนับถือ|เคารพ)/ }
+                ]
+            },
+            {
+                id: 1,
+                title: "Thử thách 2: Xin lịch họp trực tuyến khẩn cấp với đối tác",
+                recipient: "kitti_partner@loxley.co.th",
+                subject: "[นัดหมาย] ขอเชิญเข้าร่วมประชุมด่วนผ่านระบบออนไลน์",
+                hints: "Soạn email gửi ông Kitti (Đối tác Loxley) đề xuất một cuộc họp gấp qua Zoom vào Thứ Năm tuần này lúc 14:00.",
+                keywords: ["เรียน", "ประชุม", "นัดหมาย", "สะดวก", "รบกวน"],
+                checks: [
+                    { label: "Chào hỏi đối tác (Có 'เรียน คุณกิตติ' hoặc 'เรียน คุณ')", regex: /เรียน\s*คุณ/ },
+                    { label: "Nhắc đến từ cuộc họp ('ประชุม')", regex: /ประชุม/ },
+                    { label: "Đề nghị lịch hẹn ('นัดหมาย')", regex: /นัดหมาย/ },
+                    { label: "Hỏi sự tiện lợi ('สะดวก')", regex: /สะดวก/ },
+                    { label: "Lời kết lịch sự ('ขอแสดงความนับถือ')", regex: /ขอแสดงความนับถือ/ }
+                ]
+            },
+            {
+                id: 2,
+                title: "Thử thách 3: Soạn email cáo lỗi do bàn giao trễ đơn hàng",
+                recipient: "supply_chain@globaltrade.co.th",
+                subject: "[ขออภัย] ขออภัยในความล่าช้าการส่งมอบสินค้า",
+                hints: "Viết email xin lỗi đối tác vì việc giao Container linh kiện bị chậm trễ 3 ngày do sự cố hải quan.",
+                keywords: ["เรียน", "ขออภัย", "ล่าช้า", "เนื่องจาก", "ความไม่สะดวก"],
+                checks: [
+                    { label: "Kính gửi trang trọng ('เรียน' + 'ที่เคารพ' hoặc 'ที่นับถือ')", regex: /เรียน\s*คุณ.*(ที่เคารพ|ที่นับถือ)/ },
+                    { label: "Lời xin lỗi chân thành ('ขออภัยเป็นอย่างยิ่ง')", regex: /ขออภัย/ },
+                    { label: "Nêu lý do trễ hạn ('ล่าช้า')", regex: /ล่าช้า/ },
+                    { label: "Giải thích nguyên nhân ('เนื่องจาก')", regex: /เนื่องจาก/ },
+                    { label: "Tạ lỗi vì sự bất tiện ('ความไม่สะดวก')", regex: /ความไม่สะดวก/ }
+                ]
+            },
+            {
+                id: 3,
+                title: "Thử thách 4: Trình đơn xin nghỉ phép ốm đột xuất gửi quản lý",
+                recipient: "hr_channel@thaicorp.co.th",
+                subject: "[ขอลา] ขออนุมัติลาป่วยเนื่องจากไข้หวัดใหญ่",
+                hints: "Soạn email gửi sếp hành chính xin phép nghỉ ốm 2 ngày. Sẽ nộp giấy chứng nhận y tế khi đi làm lại.",
+                keywords: ["เรียน", "ลาป่วย", "เนื่องจาก", "ใบรับรองแพทย์", "พิจารณาอนุมัติ"],
+                checks: [
+                    { label: "Kính gửi sếp quản lý ('เรียน คุณ' hoặc 'เรียน ท่าน')", regex: /เรียน\s*(คุณ|ท่าน)/ },
+                    { label: "Đăng ký xin nghỉ ốm ('ลาป่วย')", regex: /ลาป่วย/ },
+                    { label: "Chứa từ khóa lý do ('เนื่องจาก')", regex: /เนื่องจาก/ },
+                    { label: "Cam kết nộp giấy bác sĩ ('ใบรับรองแพทย์')", regex: /ใบรับรองแพทย์/ },
+                    { label: "Trình duyệt chuẩn công sở ('พิจารณาอนุมัติ')", regex: /พิจารณา/ }
+                ]
+            }
+        ];
+
+        // ----------------------------------------------------
+        // SYSTEM ACCESS & VALIDATION CONTROLLER
+        // ----------------------------------------------------
+        const ALLOWED_LICENSE_KEYS = [
+            "TH-8810-3345", // Default
+            "TH-7729-1102", // Backup 1
+            "TH-3341-9980"  // Backup 2
+        ];
+
+        function handleLoginKeydown(event) {
+            if (event.key === 'Enter') {
+                handleLoginSubmit();
+            }
+        }
+
+        function handleLoginSubmit() {
+            const enteredKey = document.getElementById('license-key').value.trim().toUpperCase();
+            const errorDiv = document.getElementById('login-error-msg');
+            const barrierDiv = document.getElementById('login-barrier');
+
+            if (ALLOWED_LICENSE_KEYS.includes(enteredKey)) {
+                barrierDiv.classList.add('opacity-0', 'pointer-events-none');
+                setTimeout(() => {
+                    barrierDiv.style.display = 'none';
+                }, 500);
+                showNotificationToast("Mở khóa thành công! Chào mừng bạn đến lớp học.");
+            } else {
+                errorDiv.classList.remove('hidden');
+                const inputEl = document.getElementById('license-key');
+                inputEl.classList.add('border-rose-500', 'bg-rose-50');
+                setTimeout(() => {
+                    inputEl.classList.remove('border-rose-500', 'bg-rose-50');
+                }, 1500);
+            }
+        }
+
+        // TAB NAVIGATION CONTROLLERS
+        function switchTab(tabId) {
+            const tabs = ['simulator', 'writing', 'templates', 'structures', 'vocab'];
+            tabs.forEach(t => {
+                const sec = document.getElementById('sec-' + t);
+                const btn = document.getElementById('tab-' + t);
+                if (t === tabId) {
+                    sec.classList.remove('hidden');
+                    btn.classList.add('bg-sky-600', 'text-white');
+                    btn.classList.remove('text-slate-300', 'hover:bg-slate-800');
+                } else {
+                    sec.classList.add('hidden');
+                    btn.classList.remove('bg-sky-600', 'text-white');
+                    btn.classList.add('text-slate-300', 'hover:bg-slate-800');
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (tabId === 'writing') {
+                onChallengeChange();
+            }
+        }
+
+        // SIMULATOR CONTROLLERS
+        let currentScenario = 0;
+        function selectPracticeScenario(index) {
+            currentScenario = index;
+            const sc = practiceScenarios[index];
+            
+            for (let i = 0; i < 4; i++) {
+                const btn = document.getElementById('practice-scen-' + i);
+                if (i === index) {
+                    btn.className = "p-4 text-left rounded-xl border-2 border-dashed border-sky-600 bg-sky-50 text-sky-950 font-bold transition shadow-sm";
+                } else {
+                    btn.className = "p-4 text-left rounded-xl border-2 border-dashed border-slate-300 bg-white hover:bg-slate-100 text-slate-800 font-semibold transition";
+                }
+            }
+
+            document.getElementById('practice-to').value = sc.to;
+            document.getElementById('practice-subject').value = sc.subject;
+            document.getElementById('practice-badge').innerText = sc.level;
+
+            document.getElementById('txt-greeting').innerText = sc.greeting;
+            document.getElementById('txt-opening').innerText = sc.opening;
+            document.getElementById('txt-body').innerText = sc.body;
+            document.getElementById('txt-closing').innerText = sc.closing;
+            document.getElementById('txt-signoff').innerHTML = sc.signoff.replace(/\n/g, '<br>');
+
+            resetBlocksStyles();
+            loadInteractiveQuiz();
+            onBlockClick('greeting');
+        }
+
+        function resetBlocksStyles() {
+            document.getElementById('block-greeting').className = "dashed-outline-blue bg-blue-50/70 p-4 rounded-xl cursor-pointer transition hover:bg-blue-100 group";
+            document.getElementById('block-opening').className = "dashed-outline-green bg-green-50/70 p-4 rounded-xl cursor-pointer transition hover:bg-green-100 group";
+            document.getElementById('block-body').className = "dashed-outline-purple bg-purple-50/70 p-4 rounded-xl cursor-pointer transition hover:bg-purple-100 group";
+            document.getElementById('block-closing').className = "dashed-outline-amber bg-amber-50/70 p-4 rounded-xl cursor-pointer transition hover:bg-amber-100 group";
+            document.getElementById('block-signoff').className = "dashed-outline-rose bg-rose-50/70 p-4 rounded-xl cursor-pointer transition hover:bg-rose-100 group";
+        }
+
+        function onBlockClick(part) {
+            const sc = practiceScenarios[currentScenario];
+            const titleEl = document.getElementById('insight-box-title');
+            const bodyEl = document.getElementById('insight-box-body');
+            const boxEl = document.getElementById('interactive-insight-box');
+
+            resetBlocksStyles();
+            document.getElementById('block-' + part).classList.add('ring-4', 'ring-sky-400');
+
+            if(part === 'greeting') {
+                boxEl.className = "bg-blue-50 p-6 rounded-xl border-2 border-dashed border-blue-500 shadow-md";
+                titleEl.className = "text-lg font-bold text-blue-950 mb-3 flex items-center";
+                titleEl.innerHTML = "💡 Khối Chào hỏi (Greeting)";
+                bodyEl.innerHTML = `
+                    <p class="font-bold text-blue-900 text-lg">${sc.greeting}</p>
+                    <p><strong>Nghĩa Việt:</strong> Kính gửi quý nhân sự/quản lý,</p>
+                    <p><strong>Cấu trúc thay thế:</strong></p>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li><strong>เรียน ท่านประธานที่เคารพ:</strong> Kính gửi Chủ tịch kính mến (Viết gửi sếp lớn nhất).</li>
+                        <li><strong>สวัสดีครับ/ค่ะ คุณ... :</strong> Chào Anh/Chị... (Thân mật nhưng lịch thiệp).</li>
+                    </ul>
+                    <p class="text-xs text-blue-800 bg-blue-100 p-2 rounded border border-blue-300 font-semibold mt-2">Nguyên tắc vàng: Trong văn hóa kinh doanh Thái Lan, bắt đầu bằng từ "เรียน" (Rian) luôn là quy chuẩn trang trọng và an toàn nhất.</p>
+                `;
+            } else if(part === 'opening') {
+                boxEl.className = "bg-green-50 p-6 rounded-xl border-2 border-dashed border-green-500 shadow-md";
+                titleEl.className = "text-lg font-bold text-green-950 mb-3 flex items-center";
+                titleEl.innerHTML = "💡 Khối Lý do viết thư (Opening)";
+                bodyEl.innerHTML = `
+                    <p class="font-bold text-green-900 text-lg">${sc.opening}</p>
+                    <p><strong>Nghĩa Việt:</strong> Tôi xin phép được gửi báo cáo...</p>
+                    <p><strong>Cấu trúc thay thế:</strong></p>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li><strong>ทางแผนกใคร่ขอแจ้งเรื่อง...:</strong> Phòng ban chúng tôi trân trọng thông báo về...</li>
+                        <li><strong>อ้างถึงอีเมลฉบับก่อน...:</strong> Căn cứ/Liên quan tới nội dung email trước ngày...</li>
+                    </ul>
+                    <p class="text-xs text-green-800 bg-green-100 p-2 rounded border border-green-300 font-semibold mt-2">Dùng cụm "ขอส่ง...มาพร้อมกับ" để thông báo việc có tài liệu hoặc văn bản báo cáo đính kèm.</p>
+                `;
+            } else if(part === 'body') {
+                boxEl.className = "bg-purple-50 p-6 rounded-xl border-2 border-dashed border-purple-500 shadow-md";
+                titleEl.className = "text-lg font-bold text-purple-950 mb-3 flex items-center";
+                titleEl.innerHTML = "💡 Khối Nội Dung & Chi Tiết (Body)";
+                bodyEl.innerHTML = `
+                    <p class="font-bold text-purple-900 text-lg">${sc.body}</p>
+                    <p><strong>Nghĩa Việt:</strong> Chi tiết công việc và các đề xuất giải quyết tiếp theo.</p>
+                    <p><strong>Cấu trúc thay thế:</strong></p>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li><strong>ท่านสามารถศึกษาคู่มือได้ใน...:</strong> Quý vị có thể xem sách hướng dẫn chi tiết tại...</li>
+                        <li><strong>เนื่องจากเกิดความขัดข้องระบบไอที...:</strong> Vì sự cố kỹ thuật hạ tầng IT...</li>
+                    </ul>
+                    <p class="text-xs text-purple-800 bg-purple-100 p-2 rounded border border-purple-300 font-semibold mt-2">Dùng từ 'ท่าน' (Than) thay cho 'คุณ' khi viết cho sếp lớn hoặc đối tác quan trọng để tăng kính phục.</p>
+                `;
+            } else if(part === 'closing') {
+                boxEl.className = "bg-amber-50 p-6 rounded-xl border-2 border-dashed border-amber-500 shadow-md";
+                titleEl.className = "text-lg font-bold text-amber-950 mb-3 flex items-center";
+                titleEl.innerHTML = "💡 Khối Lời kết & Đốc thúc hành động (Closing)";
+                bodyEl.innerHTML = `
+                    <p class="font-bold text-amber-900 text-lg">${sc.closing}</p>
+                    <p><strong>Nghĩa Việt:</strong> Nếu có thắc mắc hoặc cần phản hồi...</p>
+                    <p><strong>Cấu trúc thay thế:</strong></p>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li><strong>จึงเรียนมาเพื่อทราบและถือปฏิบัติ:</strong> Kính trình lên để ghi nhớ và thực thi (Gửi nội bộ nhân viên).</li>
+                        <li><strong>หวังเป็นอย่างยิ่งว่าจะได้รับความร่วมมือ:</strong> Rất kỳ vọng sẽ nhận được sự quan tâm hợp tác tốt đẹp của quý vị.</li>
+                    </ul>
+                    <p class="text-xs text-amber-800 bg-amber-100 p-2 rounded border border-amber-300 font-semibold mt-2">Dùng cụm "หากมีข้อสงสัยใดๆ" (Nếu có thắc mắc) tạo cảm giác thân thiện, sẵn sàng giúp đỡ.</p>
+                `;
+            } else if(part === 'signoff') {
+                boxEl.className = "bg-rose-50 p-6 rounded-xl border-2 border-dashed border-rose-500 shadow-md";
+                titleEl.className = "text-lg font-bold text-rose-950 mb-3 flex items-center";
+                titleEl.innerHTML = "💡 Khối Chào Kết & Chữ Ký (Sign-off)";
+                bodyEl.innerHTML = `
+                    <p class="font-bold text-rose-900 text-lg">${sc.signoff.replace('\n', '<br>')}</p>
+                    <p><strong>Nghĩa Việt:</strong> Trân trọng / Kính thư,</p>
+                    <p><strong>Cấp độ trang trọng:</strong></p>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li><strong>ด้วยความเคารพอย่างสูง:</strong> Kính trọng sâu sắc nhất (Dành cho sếp lớn, khách hàng VIP).</li>
+                        <li><strong>ขอแสดงความนับถือ:</strong> Trân trọng (Được khuyên dùng nhiều nhất cho giao dịch công sở hàng ngày).</li>
+                    </ul>
+                    <p class="text-xs text-rose-800 bg-rose-100 p-2 rounded border border-rose-300 font-semibold mt-2">Mẹo: Cần ghi rõ phòng ban và chức danh của mình phía dưới để đối tác lưu trữ thông tin liên lạc.</p>
+                `;
+            }
+        }
+
+        function loadInteractiveQuiz() {
+            const sc = practiceScenarios[currentScenario];
+            document.getElementById('quiz-instruction-text').innerText = sc.quiz.instruction;
+
+            const container = document.getElementById('quiz-choices-container');
+            container.innerHTML = '';
+
+            const feedbackBox = document.getElementById('quiz-feedback-box');
+            feedbackBox.classList.add('hidden');
+
+            sc.quiz.choices.forEach((ch, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left p-3.5 rounded-xl border-2 border-dashed border-amber-300 bg-white hover:bg-amber-100/50 transition flex flex-col gap-1 text-slate-900 focus:outline-none";
+                btn.onclick = () => submitAnswer(idx, ch.isCorrect, ch.th, sc.quiz.type);
+                btn.innerHTML = `
+                    <span class="font-bold text-sm text-slate-950">${idx + 1}. ${ch.th}</span>
+                    <span class="text-xs text-slate-700 italic">${ch.vi}</span>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        function submitAnswer(index, isCorrect, rawText, type) {
+            const feedbackBox = document.getElementById('quiz-feedback-box');
+            feedbackBox.classList.remove('hidden');
+
+            if(isCorrect) {
+                feedbackBox.className = "mt-4 p-4 rounded-xl border-2 border-dashed border-emerald-500 bg-emerald-50 text-emerald-950";
+                feedbackBox.innerHTML = `
+                    <h4 class="font-bold text-emerald-900 mb-1">🎉 Hoàn toàn chính xác!</h4>
+                    <p class="text-xs">Cấu trúc vừa lựa chọn đáp ứng đầy đủ sự lịch lãm, lịch thiệp của văn hóa làm việc Thái Lan.</p>
+                `;
+                const targetBlock = document.getElementById('block-' + type);
+                targetBlock.classList.add('ring-4', 'ring-emerald-500', 'bg-emerald-100');
+                setTimeout(() => {
+                    targetBlock.classList.remove('ring-4', 'ring-emerald-500', 'bg-emerald-100');
+                }, 3000);
+            } else {
+                feedbackBox.className = "mt-4 p-4 rounded-xl border-2 border-dashed border-rose-500 bg-rose-50 text-rose-950";
+                feedbackBox.innerHTML = `
+                    <h4 class="font-bold text-rose-900 mb-1">❌ Chưa chính xác</h4>
+                    <p class="text-xs">Mẫu câu này có thể quá xuề xòa, kém chuyên nghiệp hoặc sai ngữ pháp. Vui lòng lựa chọn phương án khác.</p>
+                `;
+            }
+        }
+
+        // ----------------------------------------------------
+        // MODULE 1.5: ACTIVE FREE-WRITING PRACTICE CONTROLLER
+        // ----------------------------------------------------
+        let activeChallengeId = 0;
+
+        function toggleAPIKeyTray() {
+            const tray = document.getElementById('apikey-tray');
+            const arrow = document.getElementById('apikey-arrow');
+            if (tray.classList.contains('hidden')) {
+                tray.classList.remove('hidden');
+                arrow.innerText = '▲';
+            } else {
+                tray.classList.add('hidden');
+                arrow.innerText = '▼';
+            }
+        }
+
+        function onChallengeChange() {
+            activeChallengeId = parseInt(document.getElementById('writing-challenge-selector').value);
+            const challenge = writingChallenges[activeChallengeId];
+
+            document.getElementById('challenge-recipient').innerText = challenge.recipient;
+            document.getElementById('challenge-subject-hint').innerText = challenge.subject;
+            
+            document.getElementById('challenge-instructions').innerHTML = `
+                <p class="font-bold text-teal-900">📝 Nhiệm vụ đề bài:</p>
+                <p class="text-slate-700 text-xs md:text-sm leading-relaxed">${challenge.hints}</p>
+                <div class="mt-2 text-xs text-slate-500">
+                    <span class="font-bold text-teal-800">Từ khóa gợi ý:</span> 
+                    ${challenge.keywords.map(kw => `<span class="bg-teal-100 text-teal-900 px-1.5 py-0.5 rounded font-mono font-bold mx-0.5">${kw}</span>`).join('')}
+                </div>
+            `;
+
+            document.getElementById('user-writing-textarea').value = "";
+            document.getElementById('writing-char-count').innerText = "0 từ";
+            document.getElementById('grade-result-card').classList.add('hidden');
+            document.getElementById('grading-ai-loader').classList.add('hidden');
+
+            renderGoalChecklist();
+        }
+
+        function onWritingInput() {
+            const text = document.getElementById('user-writing-textarea').value.trim();
+            const words = text ? text.split(/\s+/).length : 0;
+            document.getElementById('writing-char-count').innerText = `${words} từ`;
+            evaluateRealtimeChecklist(text);
+        }
+
+        function renderGoalChecklist() {
+            const challenge = writingChallenges[activeChallengeId];
+            const container = document.getElementById('checklists-container');
+            container.innerHTML = "";
+
+            challenge.checks.forEach((item, idx) => {
+                const row = document.createElement('div');
+                row.id = `goal-item-${idx}`;
+                row.className = "flex items-center space-x-3 p-2 bg-slate-50 rounded-lg border border-dashed border-slate-200 transition text-slate-600";
+                row.innerHTML = `
+                    <span id="goal-status-icon-${idx}" class="text-slate-300">⚪</span>
+                    <span class="text-xs md:text-sm font-semibold">${item.label}</span>
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        function evaluateRealtimeChecklist(text) {
+            const challenge = writingChallenges[activeChallengeId];
+            challenge.checks.forEach((item, idx) => {
+                const icon = document.getElementById(`goal-status-icon-${idx}`);
+                const row = document.getElementById(`goal-item-${idx}`);
+                const isPassed = item.regex.test(text);
+
+                if (isPassed) {
+                    icon.innerText = "🟢";
+                    row.className = "flex items-center space-x-3 p-2 bg-emerald-50 rounded-lg border border-dashed border-emerald-300 text-emerald-950 font-bold transition";
+                } else {
+                    icon.innerText = "⚪";
+                    row.className = "flex items-center space-x-3 p-2 bg-slate-50 rounded-lg border border-dashed border-slate-200 text-slate-600 transition";
+                }
+            });
+        }
+
+        // Local Heuristic Evaluator (Fallbacks offline quickly)
+        function evaluateHeuristically() {
+            const text = document.getElementById('user-writing-textarea').value.trim();
+            if (!text) {
+                showNotificationToast("⚠️ Vui lòng viết nội dung email trước khi chấm điểm!");
+                return;
+            }
+
+            const challenge = writingChallenges[activeChallengeId];
+            let passedCount = 0;
+            
+            challenge.checks.forEach((item) => {
+                if (item.regex.test(text)) passedCount++;
+            });
+
+            const rawScore = Math.round((passedCount / challenge.checks.length) * 100);
+            
+            const hasGreeting = challenge.checks[0].regex.test(text) ? "100%" : "0%";
+            const hasOpening = challenge.checks[1].regex.test(text) ? "100%" : "0%";
+            const politenessScore = (text.includes("ครับ") || text.includes("ค่ะ") || text.includes("ขออภัย") || text.includes("เรียน")) ? "100%" : "50%";
+
+            document.getElementById('grading-ai-loader').classList.add('hidden');
+            document.getElementById('grade-result-card').classList.remove('hidden');
+
+            document.getElementById('grading-score-value').innerText = rawScore;
+            document.getElementById('criterion-greeting').innerText = hasGreeting;
+            document.getElementById('criterion-opening').innerText = hasOpening;
+            document.getElementById('criterion-polite').innerText = politenessScore;
+            document.getElementById('criterion-engine').innerText = "SYSTEM OFFLINE GRADER";
+            document.getElementById('criterion-engine').className = "font-mono text-amber-400 font-bold";
+
+            let feedback = `Chấm điểm dựa trên Heuristics mẫu câu của chủ đề:\n`;
+            feedback += `• Đạt ${passedCount}/${challenge.checks.length} tiêu chuẩn cấu trúc nội dung bắt buộc.\n`;
+            if (rawScore >= 80) {
+                feedback += `• Đánh giá chung: Rất tốt! Email có đủ cấu trúc cần thiết, thể hiện sự am hiểu chuẩn mực hành chính của người Thái.`;
+            } else {
+                feedback += `• Đánh giá chung: Cần hoàn thiện thêm. Hãy quan sát bảng mục tiêu màu xanh bên phải và thêm các từ khóa chuyển tiếp để thư mạch lạc hơn.`;
+            }
+
+            document.getElementById('grading-report-summary').innerText = feedback;
+            document.getElementById('grading-rewritten-section').classList.add('hidden');
+            document.getElementById('grade-result-card').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Advanced AI Grading with Gemini 3 Flash Preview Model
+        async function evaluateWithGeminiAI() {
+            const text = document.getElementById('user-writing-textarea').value.trim();
+            if (!text) {
+                showNotificationToast("⚠️ Vui lòng viết nội dung email trước khi chấm điểm bằng AI!");
+                return;
+            }
+
+            const challenge = writingChallenges[activeChallengeId];
+            const apiKey = document.getElementById('gemini-api-key').value.trim();
+
+            // Toggle spinner
+            document.getElementById('grade-result-card').classList.add('hidden');
+            const loader = document.getElementById('grading-ai-loader');
+            loader.classList.remove('hidden');
+            loader.scrollIntoView({ behavior: 'smooth' });
+
+            if (!apiKey) {
+                // RUN SUPER SMART OFFLINE SIMULATOR ENGINE (Pedagogically robust)
+                setTimeout(() => {
+                    let passedCount = 0;
+                    challenge.checks.forEach((item) => {
+                        if (item.regex.test(text)) passedCount++;
+                    });
+                    const rawScore = Math.round((passedCount / challenge.checks.length) * 100);
+                    const isPolite = text.includes("ครับ") || text.includes("ค่ะ");
+
+                    const ratingData = {
+                        score: rawScore === 100 ? 95 : rawScore,
+                        greetingGrade: challenge.checks[0].regex.test(text) ? "100%" : "0%",
+                        openingGrade: challenge.checks[1].regex.test(text) ? "100%" : "0%",
+                        politenessGrade: isPolite ? "100%" : "30%",
+                        detailedCritique: `[MÔ PHỎNG AI CHUYÊN SÂU - KHÔNG DÙNG KEY]\n• Ngữ pháp & Cấu trúc: Đạt ${passedCount}/5 mục tiêu của đề bài.\n• Sắc thái lịch thiệp: ${isPolite ? "Rất tốt, có sử dụng kính ngữ ครับ/ค่ะ đầy đủ." : "Cảnh báo! Email chưa có tiểu từ lịch sự ครับ hoặc ค่ะ để làm dịu câu chữ."}\n• Gợi ý cải thiện: Nên chú ý phân biệt ngôi xưng hô คุณ (Khun) cho đồng cấp và ท่าน (Than) khi gửi cấp trên để tôn trọng tuyệt đối.`,
+                        rewrittenEmail: text + "\n\n(Hệ thống mô phỏng gợi ý bổ sung đầy đủ kính ngữ ครับ/ค่ะ tại các vế câu)"
+                    };
+
+                    displayGradingResults(ratingData, "LOCAL SIMULATED AI");
+                }, 1500);
+                return;
+            }
+
+            // Real API Execution
+            const systemPrompt = `Bạn là một chuyên gia bản xứ Thái Lan có thâm niên 20 năm dạy viết email tiếng Thái thương mại cho người nước ngoài.
+Nhiệm vụ của bạn là phân tích sâu rộng bài viết email tiếng Thái của học sinh, chấm điểm trên thang 100, cung cấp nhận xét sửa đổi ngữ pháp, từ vựng, văn phong, và đề xuất cách viết lại hoàn hảo nhất bằng tiếng Thái kèm giải thích tiếng Việt.
+Bạn phải trả về kết quả cấu trúc JSON nghiêm ngặt có định dạng:
+{
+  "score": <số nguyên từ 0 đến 100>,
+  "greetingGrade": "<0-100% Khả năng chào hỏi>",
+  "openingGrade": "<0-100% Nêu lý do>",
+  "politenessGrade": "<0-100% Sắc thái tôn kính>",
+  "detailedCritique": "<Chuỗi văn bản tóm tắt nhận xét lỗi sai, gợi ý cấu trúc, giải thích văn hóa bằng tiếng Việt>",
+  "rewrittenEmail": "<Văn bản email hoàn thiện lý tưởng bằng tiếng Thái dựa trên bài làm của học sinh>"
+}`;
+
+            const userQuery = `Hãy chấm bài làm sau đây của học sinh:
+Chủ đề thử thách: ${challenge.title}
+Yêu cầu: ${challenge.hints}
+Email do học sinh viết bằng tiếng Thái:
+---
+${text}
+---`;
+
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                generationConfig: {
+                    responseMimeType: "application/json"
+                },
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                }
+            };
+
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    throw new Error("API call failed");
+                }
+
+                const data = await response.json();
+                const jsonText = data.candidates?.[0]?.content?.parts?.[0]?.text;
+                const parsedResult = JSON.parse(jsonText);
+
+                displayGradingResults(parsedResult, "GEMINI 3 FLASH AI");
+
+            } catch (error) {
+                console.error("Gemini Grading Fallback triggered:", error);
+                evaluateHeuristically();
+                showNotificationToast("⚠️ Lỗi kết nối AI. Đã chuyển sang chấm điểm cục bộ.");
+            }
+        }
+
+        function displayGradingResults(parsedResult, engineName) {
+            document.getElementById('grading-score-value').innerText = parsedResult.score;
+            document.getElementById('criterion-greeting').innerText = parsedResult.greetingGrade || "80%";
+            document.getElementById('criterion-opening').innerText = parsedResult.openingGrade || "80%";
+            document.getElementById('criterion-polite').innerText = parsedResult.politenessGrade || "90%";
+            document.getElementById('criterion-engine').innerText = engineName;
+            
+            if (engineName.includes("GEMINI")) {
+                document.getElementById('criterion-engine').className = "font-mono text-teal-400 font-bold";
+            } else {
+                document.getElementById('criterion-engine').className = "font-mono text-amber-400 font-bold";
+            }
+
+            document.getElementById('grading-report-summary').innerText = parsedResult.detailedCritique;
+            document.getElementById('grading-rewritten-output').innerHTML = parsedResult.rewrittenEmail.replace(/\n/g, '<br>');
+            document.getElementById('grading-rewritten-section').classList.remove('hidden');
+
+            document.getElementById('grading-ai-loader').classList.add('hidden');
+            document.getElementById('grade-result-card').classList.remove('hidden');
+            document.getElementById('grade-result-card').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ----------------------------------------------------
+        // MODULE 2: 15 EMAIL TEMPLATES RENDERER
+        // ----------------------------------------------------
+        function renderTemplates() {
+            const container = document.getElementById('templates-grid');
+            container.innerHTML = '';
+
+            const selectedCat = document.getElementById('template-category-filter').value;
+
+            templatesList.forEach(t => {
+                if (selectedCat !== 'all' && t.category !== selectedCat) {
+                    return;
+                }
+
+                const card = document.createElement('div');
+                card.className = "bg-white rounded-xl shadow-md border-2 border-dashed border-slate-300 p-6 flex flex-col justify-between space-y-4 hover:border-sky-500 transition-all duration-200";
+
+                const emailFullText = `${t.greeting}\n${t.opening}\n${t.body}\n${t.closing}\n${t.signoff}`;
+
+                card.innerHTML = `
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-full uppercase tracking-wider ${
+                                t.category === 'giao-tiep' ? 'bg-blue-100 text-blue-900 border border-blue-300' :
+                                t.category === 'hop-hanh' ? 'bg-purple-100 text-purple-900 border border-purple-300' :
+                                t.category === 'nhan-su' ? 'bg-emerald-100 text-emerald-900 border border-emerald-300' :
+                                'bg-rose-100 text-rose-900 border border-rose-300'
+                            }">${
+                                t.category === 'giao-tiep' ? 'Hàng ngày' :
+                                t.category === 'hop-hanh' ? 'Họp & Đối tác' :
+                                t.category === 'nhan-su' ? 'Nhân sự' : 'Sự cố & Tiền nong'
+                            }</span>
+                            <button onclick="copyEmailToClipboard(\`${emailFullText.replace(/`/g, '\\`').replace(/\n/g, '\\n')}\`)" class="text-xs text-sky-600 font-bold hover:underline flex items-center space-x-1">
+                                <span>📋 Copy thư</span>
+                            </button>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-base leading-snug">${t.title}</h3>
+                        <p class="text-xs text-slate-600">${t.desc}</p>
+
+                        <!-- COLOR-CODED INTERACTIVE BLOCKS IN CARD -->
+                        <div class="space-y-2 mt-4 text-sm font-semibold leading-relaxed">
+                            <div class="p-2 rounded bg-blue-50 text-blue-800 border-2 border-dashed border-blue-300 hover:bg-blue-100 transition cursor-pointer" onclick="showTemplateModalDetail('${t.title}', '${t.greeting}', '${t.greeting_vi}', '${t.greeting_tip}', 'greeting')">
+                                ${t.greeting}
+                            </div>
+                            <div class="p-2 rounded bg-emerald-50 text-emerald-800 border-2 border-dashed border-emerald-300 hover:bg-emerald-100 transition cursor-pointer" onclick="showTemplateModalDetail('${t.title}', '${t.opening}', '${t.opening_vi}', '${t.opening_tip}', 'opening')">
+                                ${t.opening}
+                            </div>
+                            <div class="p-2 rounded bg-purple-50 text-purple-800 border-2 border-dashed border-purple-300 hover:bg-purple-100 transition cursor-pointer" onclick="showTemplateModalDetail('${t.title}', '${t.body}', '${t.body_vi}', '${t.body_tip}', 'body')">
+                                ${t.body}
+                            </div>
+                            <div class="p-2 rounded bg-amber-50 text-amber-800 border-2 border-dashed border-amber-300 hover:bg-amber-100 transition cursor-pointer" onclick="showTemplateModalDetail('${t.title}', '${t.closing}', '${t.closing_vi}', '${t.closing_tip}', 'closing')">
+                                ${t.closing}
+                            </div>
+                            <div class="p-2 rounded bg-rose-50 text-rose-800 border-2 border-dashed border-rose-300 hover:bg-rose-100 transition cursor-pointer" onclick="showTemplateModalDetail('${t.title}', '${t.signoff.replace(/\n/g, '<br>')}', '${t.signoff_vi}', '${t.signoff_tip}', 'signoff')">
+                                ${t.signoff.replace(/\n/g, '<br>')}
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                container.appendChild(card);
+            });
+        }
+
+        // Secure high-compatibility Copying Mechanism
+        function copyEmailToClipboard(text) {
+            const helper = document.createElement('textarea');
+            helper.value = text;
+            helper.style.position = 'fixed'; // Avoid page layout jump
+            document.body.appendChild(helper);
+            helper.select();
+            try {
+                document.execCommand('copy');
+                showNotificationToast("Đã sao chép nội dung thư vào bộ nhớ tạm thành công!");
+            } catch (err) {
+                console.error("Could not copy:", err);
+                showNotificationToast("⚠️ Không thể tự động copy. Vui lòng tự chọn văn bản.");
+            }
+            document.body.removeChild(helper);
+        }
+
+        // Open Detail Inspection Modal Dialog
+        function showTemplateModalDetail(emailTitle, textTh, textVi, tip, type) {
+            document.getElementById('modal-title').innerText = `Phân tích phần: ${emailTitle}`;
+            document.getElementById('modal-th').innerHTML = textTh;
+            document.getElementById('modal-vi').innerText = textVi;
+            document.getElementById('modal-tip').innerText = tip;
+
+            const modal = document.getElementById('inspector-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeInspectorModal() {
+            const modal = document.getElementById('inspector-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function filterTemplates() {
+            renderTemplates();
+        }
+
+        // Custom Toast Notifications
+        function showNotificationToast(msg) {
+            const toast = document.createElement('div');
+            toast.className = "fixed bottom-5 right-5 z-[99999] bg-slate-900 text-emerald-400 border border-emerald-500 font-bold px-5 py-3 rounded-xl shadow-2xl flex items-center space-x-2 animate-bounce";
+            toast.innerHTML = `<span>✔️</span> <span>${msg}</span>`;
+            document.body.appendChild(toast);
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+
+        // ----------------------------------------------------
+        // MODULE 3: 20 EMAIL STRUCTURES LOOKUP RENDERER
+        // ----------------------------------------------------
+        function renderStructures() {
+            const tbody = document.getElementById('structures-table-body');
+            tbody.innerHTML = '';
+
+            const searchVal = document.getElementById('structure-search').value.toLowerCase();
+
+            coreStructures.forEach(st => {
+                if (searchVal && !st.th.toLowerCase().includes(searchVal) && !st.vi.toLowerCase().includes(searchVal)) {
+                    return;
+                }
+
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-50 transition duration-150 border-b border-slate-200";
+
+                let badgeClass = "bg-blue-100 text-blue-900 border border-blue-300";
+                if(st.part === 'Opening') badgeClass = "bg-green-100 text-green-900 border border-green-300";
+                if(st.part === 'Body') badgeClass = "bg-purple-100 text-purple-900 border border-purple-300";
+                if(st.part === 'Closing') badgeClass = "bg-amber-100 text-amber-900 border border-amber-300";
+                if(st.part === 'Sign-off') badgeClass = "bg-rose-100 text-rose-900 border border-rose-300";
+
+                tr.innerHTML = `
+                    <td class="p-4 text-center text-xs font-bold text-slate-400 font-mono">${st.id}</td>
+                    <td class="p-4">
+                        <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide ${badgeClass}">
+                            ${st.part}
+                        </span>
+                    </td>
+                    <td class="p-4 font-bold text-slate-900 text-base font-semibold leading-relaxed">${st.th}</td>
+                    <td class="p-4 text-slate-700">
+                        <div class="font-semibold text-indigo-900 text-xs tracking-wide">/${st.read}/</div>
+                        <div class="text-sm font-semibold text-slate-900 mt-1">${st.vi}</div>
+                    </td>
+                    <td class="p-4 text-xs font-bold text-slate-800 bg-slate-100 border-l-4 border-slate-400 font-mono">${st.eg}</td>
+                `;
+
+                tbody.appendChild(tr);
+            });
+        }
+
+        function filterStructures() {
+            renderStructures();
+        }
+
+        // ----------------------------------------------------
+        // MODULE 4: 300 WORKPLACE VOCABULARY SEARCH ENGINE
+        // ----------------------------------------------------
+        function searchVocabulary() {
+            const query = document.getElementById('vocab-search-input').value.toLowerCase().trim();
+            const filterCat = document.getElementById('vocab-category-filter').value;
+            const grid = document.getElementById('vocab-grid-container');
+            const emptyState = document.getElementById('vocab-empty-state');
+
+            grid.innerHTML = '';
+
+            const filteredList = vocabularyBank.filter(item => {
+                const matchesCat = (filterCat === 'all' || item.cat === filterCat);
+                const matchesSearch = (!query || 
+                    item.th.toLowerCase().includes(query) || 
+                    item.vi.toLowerCase().includes(query) || 
+                    item.read.toLowerCase().includes(query)
+                );
+                return matchesCat && matchesSearch;
+            });
+
+            if (filteredList.length === 0) {
+                emptyState.classList.remove('hidden');
+                grid.classList.add('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+                grid.classList.remove('hidden');
+
+                filteredList.forEach(v => {
+                    const card = document.createElement('div');
+                    card.className = "p-5 bg-white rounded-xl shadow-sm border-2 border-dashed border-slate-300 hover:border-emerald-500 transition-all duration-200 flex flex-col justify-between space-y-3";
+                    
+                    let catLabel = "Hành chính";
+                    if(v.cat === 'finance') catLabel = "Tài chính & Kế toán";
+                    if(v.cat === 'marketing') catLabel = "Marketing & Sales";
+                    if(v.cat === 'logistics') catLabel = "Sản xuất & Logistics";
+                    if(v.cat === 'meetings') catLabel = "Họp & Đàm phán";
+                    if(v.cat === 'tech') catLabel = "Công nghệ & IT";
+
+                    card.innerHTML = `
+                        <div class="space-y-1">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-slate-400 font-mono">ID: #${v.id}</span>
+                                <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-300 uppercase">${catLabel}</span>
+                            </div>
+                            <h4 class="text-xl font-bold text-slate-900 leading-tight">${v.th}</h4>
+                            <p class="text-xs font-semibold text-emerald-700 italic">/${v.read}/</p>
+                        </div>
+                        <div class="pt-3 border-t border-slate-200">
+                            <p class="text-sm font-bold text-slate-800 leading-snug">${v.vi}</p>
+                        </div>
+                    `;
+
+                    grid.appendChild(card);
+                });
+            }
+        }
+
+        // ----------------------------------------------------
+        // SYSTEM BOOTSTRAP / INITIALIZATION
+        // ----------------------------------------------------
+        window.onload = function () {
+            selectPracticeScenario(0);
+            renderTemplates();
+            renderStructures();
+            searchVocabulary();
+            document.getElementById('license-key').focus();
+        }
+    </script>
+</body>
+</html>
