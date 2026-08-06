@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ĐỒNG HÀNH HỌC TIẾNG THÁI — Thử Thách 21 Buổi Không Bỏ Cuộc</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              navy: '#172554',
+              royal: '#2563EB',
+              indigo: '#4F46E5',
+              sky: '#38BDF8',
+              warmYellow: '#FBBF24',
+              softGreen: '#22C55E',
+            },
+            fontFamily: {
+              sans: ['"Be Vietnam Pro"', 'Inter', 'sans-serif'],
+            },
+            animation: {
+              'float-slow': 'float 6s ease-in-out infinite',
+              'float-delayed': 'float 6s ease-in-out 3s infinite',
+              'pulse-subtle': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            },
+            keyframes: {
+              float: {
+                '0%, 100%': { transform: 'translateY(0px)' },
+                '50%': { transform: 'translateY(-12px)' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    
+    <!-- Google Fonts: Be Vietnam Pro -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- React 18 & Babel Standalone -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <style>
+      body {
+        font-family: 'Be Vietnam Pro', sans-serif;
+        background-color: #F8FAFC;
+        color: #0F172A;
+        overflow-x: hidden;
+      }
+      .glass-card {
+        background: rgba(255, 255, 255, 0.90);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        box-shadow: 0 20px 40px -15px rgba(23, 37, 84, 0.07);
+      }
+      .glass-card-dark {
+        background: rgba(23, 37, 84, 0.94);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+      .gradient-text {
+        background: linear-gradient(135deg, #172554 0%, #2563EB 50%, #4F46E5 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .gradient-bg {
+        background: linear-gradient(135deg, #172554 0%, #1e40af 50%, #312e81 100%);
+      }
+      .bg-blob {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(80px);
+        z-index: 0;
+        pointer-events: none;
+      }
+      .frozen-header {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+      }
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #F1F5F9;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #CBD5E1;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #94A3B8;
+      }
+    </style>
+</head>
+<body class="antialiased selection:bg-royal selection:text-white">
+
+    <div id="root"></div>
+
+    <script type="text/babel">
+      const { useState, useEffect } = React;
+
+      // Icon Wrapper Component for Lucide Icons
+     const Icon = ({ name, className = "w-5 h-5" }) => {
+       const iconMap = {
+         'home': 'fa-solid fa-house',
+         'sparkles': 'fa-solid fa-wand-magic-sparkles',
+         'map-pin': 'fa-solid fa-location-dot',
+         'calendar': 'fa-solid fa-calendar-days',
+         'award': 'fa-solid fa-award',
+         'shield-check': 'fa-solid fa-shield-halved',
+         'edit-3': 'fa-solid fa-pen-to-square',
+         'help-circle': 'fa-solid fa-circle-question',
+         'users': 'fa-solid fa-users',
+         'x': 'fa-solid fa-xmark',
+         'menu': 'fa-solid fa-bars',
+         'volume-2': 'fa-solid fa-volume-high',
+         'mic': 'fa-solid fa-microphone',
+         'check-circle-2': 'fa-solid fa-circle-check',
+         'check-circle': 'fa-solid fa-circle-check',
+         'book-open': 'fa-solid fa-book-open',
+         'camera': 'fa-solid fa-camera',
+         'check': 'fa-solid fa-check',
+         'graduation-cap': 'fa-solid fa-graduation-cap',
+         'briefcase': 'fa-solid fa-briefcase',
+         'facebook': 'fa-brands fa-facebook',
+         'download': 'fa-solid fa-download',
+         'file-text': 'fa-solid fa-file-lines',
+         'calculator': 'fa-solid fa-calculator',
+         'check-square': 'fa-solid fa-square-check',
+         'video': 'fa-solid fa-video',
+         'user-check': 'fa-solid fa-user-check',
+         'play': 'fa-solid fa-play',
+         'credit-card': 'fa-solid fa-credit-card',
+         'chevron-up': 'fa-solid fa-chevron-up',
+         'chevron-down': 'fa-solid fa-chevron-down',
+         'info': 'fa-solid fa-circle-info',
+         'alert-circle': 'fa-solid fa-triangle-exclamation'
+       };
+
+       const faClass = iconMap[name] || 'fa-solid fa-circle-info';
+       return <i className={`${faClass} ${className} inline-flex items-center justify-center`}></i>;
+     };
+
+      // Danh sách các mục menu nổi
+      const navItems = [
+        { id: 'hero', label: 'Tổng quan', icon: 'home' },
+        { id: 'values', label: 'Giá trị', icon: 'sparkles' },
+        { id: 'roadmap', label: 'Lộ trình', icon: 'map-pin' },
+        { id: 'schedule', label: 'Lịch học', icon: 'calendar' },
+        { id: 'mentor', label: 'Mentor', icon: 'award' },
+        { id: 'commitment', label: 'Cam kết', icon: 'shield-check' },
+        { id: 'register', label: 'Đăng ký', icon: 'edit-3' },
+        { id: 'faq', label: 'Hỏi đáp', icon: 'help-circle' }
+      ];
+
+      // Main Application Component
+      function App() {
+        const [completedSessions, setCompletedSessions] = useState(20);
+        const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+        const [activeFaq, setActiveFaq] = useState(null);
+        const [isRegisteredModalOpen, setIsRegisteredModalOpen] = useState(false);
+        const [notificationMsg, setNotificationMsg] = useState('');
+        const [activeSection, setActiveSection] = useState('hero');
+
+        // Tự động nhận diện phần đang xem khi cuộn trang (Scroll-Spy)
+        useEffect(() => {
+          const sections = navItems.map(item => document.getElementById(item.id)).filter(Boolean);
+          const observerOptions = {
+            root: null,
+            rootMargin: '-30% 0px -40% 0px',
+            threshold: 0
+          };
+
+          const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                setActiveSection(entry.target.id);
+              }
+            });
+          }, observerOptions);
+
+          sections.forEach(section => observer.observe(section));
+
+          return () => observer.disconnect();
+        }, []);
+
+        // Registration Form State
+        const [formData, setFormData] = useState({
+          fullName: '',
+          phone: '',
+          email: '',
+          goal: 'Giao tiếp Tiếng Thái phản xạ tự tin',
+          note: ''
+        });
+        const [formErrors, setFormErrors] = useState({});
+
+        // Calculate refund details based on completedSessions slider
+        const getRefundDetails = (sessions) => {
+          if (sessions >= 20) {
+            return {
+              percent: 100,
+              amount: 199000,
+              tier: 'HOÀN TIỀN 100%',
+              badgeBg: 'bg-emerald-100 text-emerald-800 border-emerald-300',
+              cardBorder: 'border-emerald-500 shadow-emerald-500/10',
+              message: 'Chúc mừng! Bạn đạt mốc xuất sắc và nhận lại toàn bộ 100% (199.000 VNĐ).',
+              nextTierTip: 'Bạn đã ở mốc cao nhất!'
+            };
+          } else if (sessions >= 15) {
+            const needed = 20 - sessions;
+            return {
+              percent: 50,
+              amount: 99500,
+              tier: 'HOÀN TIỀN 50%',
+              badgeBg: 'bg-amber-100 text-amber-800 border-amber-300',
+              cardBorder: 'border-amber-400 shadow-amber-500/10',
+              message: `Bạn nhận lại 50% (99.500 VNĐ). Chỉ cần thêm ${needed} buổi nữa để đạt mốc HOÀN 100%!`,
+              nextTierTip: `Cần thêm ${needed} buổi để nhận đủ 199K`
+            };
+          } else {
+            const needed = 15 - sessions;
+            return {
+              percent: 0,
+              amount: 0,
+              tier: 'KHÔNG HOÀN TIỀN',
+              badgeBg: 'bg-slate-100 text-slate-700 border-slate-300',
+              cardBorder: 'border-slate-300',
+              message: `Dưới 15 buổi chưa đủ điều kiện hoàn tiền. Hãy nỗ lực thêm ${needed} buổi nữa để chạm mốc 50%!`,
+              nextTierTip: `Cần thêm ${needed} buổi để chạm mốc 50% hoàn tiền`
+            };
+          }
+        };
+
+        const refundInfo = getRefundDetails(completedSessions);
+
+        const handleInputChange = (e) => {
+          const { name, value } = e.target;
+          setFormData(prev => ({ ...prev, [name]: value }));
+          if (formErrors[name]) {
+            setFormErrors(prev => ({ ...prev, [name]: '' }));
+          }
+        };
+
+        const handleFormSubmit = (e) => {
+          e.preventDefault();
+          const errors = {};
+          if (!formData.fullName.trim()) errors.fullName = 'Vui lòng nhập họ và tên';
+          if (!formData.phone.trim()) {
+            errors.phone = 'Vui lòng nhập số điện thoại / Zalo';
+          } else if (!/^[0-9]{9,11}$/.test(formData.phone.replace(/\s/g, ''))) {
+            errors.phone = 'Số điện thoại không hợp lệ (9-11 chữ số)';
+          }
+          if (!formData.email.trim()) {
+            errors.email = 'Vui lòng nhập email';
+          } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
+            errors.email = 'Email không hợp lệ';
+          }
+
+          if (Object.keys(errors).length > 0) {
+            setFormErrors(errors);
+            return;
+          }
+
+          // Tự động soạn và gửi dữ liệu về email admin.thaidehoc@gmail.com
+          const emailSubject = encodeURIComponent(`[ĐĂNG KÝ 21 BUỔI] ${formData.fullName} - ${formData.phone}`);
+          const emailBody = encodeURIComponent(
+            `THÔNG TIN ĐĂNG KÝ CHƯƠNG TRÌNH ĐỒNG HÀNH HỌC TIẾNG THÁI\n` +
+            `-----------------------------------------------------\n` +
+            `• Họ và tên: ${formData.fullName}\n` +
+            `• Số điện thoại / Zalo: ${formData.phone}\n` +
+            `• Email: ${formData.email}\n` +
+            `• Mục tiêu chính: ${formData.goal}\n` +
+            `• Ghi chú thêm: ${formData.note || 'Không có'}\n\n` +
+            `Thời gian đăng ký: ${new Date().toLocaleString('vi-VN')}`
+          );
+
+          // Kích hoạt gửi email tới admin.thaidehoc@gmail.com
+          window.open(`mailto:admin.thaidehoc@gmail.com?subject=${emailSubject}&body=${emailBody}`, '_blank');
+
+          setIsRegisteredModalOpen(true);
+        };
+
+        const scrollToSection = (id) => {
+          setIsMobileMenuOpen(false);
+          setActiveSection(id);
+          const element = document.getElementById(id);
+          if (element) {
+            const yOffset = -85; 
+            const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
+            window.scrollTo({ top: y, behavior: 'smooth' });
+          }
+        };
+
+        const showToast = (msg) => {
+          setNotificationMsg(msg);
+          setTimeout(() => setNotificationMsg(''), 4000);
+        };
+
+        useEffect(() => {
+          if (window.lucide) {
+            window.lucide.createIcons();
+          }
+        }, []);
+
+        return (
+          <div className="min-h-screen text-slate-800 relative bg-[#F8FAFC] overflow-x-hidden">
+            
+            {/* Background Ambient Glow Effects */}
+            <div className="bg-blob w-96 h-96 bg-blue-300/30 top-10 -left-20 pointer-events-none"></div>
+            <div className="bg-blob w-[500px] h-[500px] bg-indigo-300/20 top-[600px] -right-30 pointer-events-none"></div>
+            <div className="bg-blob w-96 h-96 bg-sky-200/40 top-[2000px] left-10 pointer-events-none"></div>
+
+            {}
+            <header className="frozen-header bg-white/90 backdrop-blur-md border-b border-slate-200/80 transition-all duration-300">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+                
+                {/* Brand Logo - Rebranded */}
+                <div className="flex items-center gap-3 cursor-pointer" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+                  <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-navy via-royal to-indigo flex items-center justify-center text-white font-extrabold text-lg shadow-md shadow-blue-500/20">
+                    THÁI
+                  </div>
+                  <div>
+                    <div className="font-extrabold text-slate-900 leading-tight tracking-tight text-base sm:text-lg">ĐỒNG HÀNH HỌC TIẾNG THÁI</div>
+                    <div className="text-[10px] font-bold text-royal uppercase tracking-wider">THỬ THÁCH 21 BUỔI KHÔNG BỎ CUỘC</div>
+                  </div>
+                </div>
+
+                {/* Desktop Navigation Links */}
+                <nav className="hidden lg:flex items-center gap-6 text-xs font-semibold text-slate-600">
+                  <button onClick={() => scrollToSection('values')} className={`hover:text-royal transition-colors py-1 px-2.5 rounded-lg ${activeSection === 'values' ? 'bg-blue-50 text-royal font-bold' : ''}`}>Giá Trị Nhận Được</button>
+                  <button onClick={() => scrollToSection('roadmap')} className={`hover:text-royal transition-colors py-1 px-2.5 rounded-lg ${activeSection === 'roadmap' ? 'bg-blue-50 text-royal font-bold' : ''}`}>Lộ Trình 5 Bước</button>
+                  <button onClick={() => scrollToSection('schedule')} className={`hover:text-royal transition-colors py-1 px-2.5 rounded-lg ${activeSection === 'schedule' ? 'bg-blue-50 text-royal font-bold' : ''}`}>Lịch Học T2 & T6</button>
+                  <button onClick={() => scrollToSection('mentor')} className={`hover:text-royal transition-colors py-1 px-2.5 rounded-lg ${activeSection === 'mentor' ? 'bg-blue-50 text-royal font-bold' : ''}`}>Người Đồng Hành</button>
+                  <button onClick={() => scrollToSection('commitment')} className={`hover:text-royal transition-colors py-1 px-2.5 rounded-lg ${activeSection === 'commitment' ? 'bg-blue-50 text-royal font-bold' : ''}`}>Cam Kết & Hoàn Tiền</button>
+                  <button onClick={() => scrollToSection('faq')} className={`hover:text-royal transition-colors py-1 px-2.5 rounded-lg ${activeSection === 'faq' ? 'bg-blue-50 text-royal font-bold' : ''}`}>Hỏi Đáp</button>
+                </nav>
+
+                {/* CTA Buttons Desktop */}
+                <div className="hidden lg:flex items-center gap-3">
+                  <a 
+                    href="https://www.facebook.com/groups/thaidehoc" 
+                    target="_blank" 
+                    rel="noreferrer" 
+                    className="px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs transition-all flex items-center gap-1.5"
+                  >
+                    <Icon name="users" className="w-4 h-4 text-royal" />
+                    Group FB
+                  </a>
+                  <button 
+                    onClick={() => scrollToSection('register')} 
+                    className="px-5 py-2.5 rounded-xl bg-royal hover:bg-blue-700 text-white font-semibold text-xs shadow-lg shadow-blue-500/25 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-0.5"
+                  >
+                    ĐĂNG KÝ NGAY
+                  </button>
+                </div>
+
+                {/* Mobile Menu Trigger */}
+                <div className="flex lg:hidden items-center gap-2">
+                  <button 
+                    onClick={() => scrollToSection('register')} 
+                    className="px-3.5 py-2 rounded-xl bg-royal text-white font-semibold text-xs shadow-md shadow-blue-500/20"
+                  >
+                    Đăng ký
+                  </button>
+                  <button 
+                    onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} 
+                    className="p-2 rounded-xl text-slate-700 hover:bg-slate-100 transition-colors"
+                    aria-label="Toggle menu"
+                  >
+                    <Icon name={isMobileMenuOpen ? "x" : "menu"} className="w-6 h-6" />
+                  </button>
+                </div>
+              </div>
+
+              {/* Mobile Menu Drawer */}
+              {isMobileMenuOpen && (
+                <div className="lg:hidden bg-white/95 backdrop-blur-xl border-b border-slate-200 px-4 pt-3 pb-6 space-y-2 animate-in slide-in-from-top duration-200">
+                  <button onClick={() => scrollToSection('values')} className="block w-full text-left py-2 px-3 rounded-lg text-slate-700 font-medium hover:bg-slate-100">Giá Trị Nhận Được</button>
+                  <button onClick={() => scrollToSection('roadmap')} className="block w-full text-left py-2 px-3 rounded-lg text-slate-700 font-medium hover:bg-slate-100">Lộ Trình 5 Giai Đoạn</button>
+                  <button onClick={() => scrollToSection('schedule')} className="block w-full text-left py-2 px-3 rounded-lg text-slate-700 font-medium hover:bg-slate-100">Lịch Học Thứ 2 & Thứ 6</button>
+                  <button onClick={() => scrollToSection('mentor')} className="block w-full text-left py-2 px-3 rounded-lg text-slate-700 font-medium hover:bg-slate-100">Người Đồng Hành</button>
+                  <button onClick={() => scrollToSection('resources')} className="block w-full text-left py-2 px-3 rounded-lg text-slate-700 font-medium hover:bg-slate-100">Tải Tài Liệu Miễn Phí</button>
+                  <button onClick={() => scrollToSection('commitment')} className="block w-full text-left py-2 px-3 rounded-lg text-slate-700 font-medium hover:bg-slate-100">Cam Kết & Hoàn Tiền 100%</button>
+                  <button onClick={() => scrollToSection('faq')} className="block w-full text-left py-2 px-3 rounded-lg text-slate-700 font-medium hover:bg-slate-100">Câu Hỏi Thường Gặp</button>
+                </div>
+              )}
+            </header>
+
+            {}
+            <section id="hero" className="relative pt-8 pb-16 lg:py-20 overflow-hidden">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                  
+                  {/* Left Column Hero Content */}
+                  <div className="lg:col-span-7 space-y-6 text-center lg:text-left z-10">
+                    <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-100/80 border border-blue-200 text-royal font-semibold text-xs tracking-wide uppercase">
+                      <span className="w-2 h-2 rounded-full bg-royal animate-ping"></span>
+                      CHƯƠNG TRÌNH ĐỒNG HÀNH HỌC TIẾNG THÁI
+                    </div>
+
+                    <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-navy tracking-tight leading-[1.15]">
+                      TỰ TIN GIAO TIẾP TIẾNG THÁI.<br />
+                      <span className="gradient-text">21 BUỔI THỰC HÀNH KHÔNG BỎ CUỘC.</span>
+                    </h1>
+
+                    <p className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-normal">
+                      Chương trình đồng hành đặc biệt giúp bạn xây dựng phản xạ nói Tiếng Thái tự nhiên, duy trì thói quen học tập kỷ luật 2 buổi/tuần cùng Mentor 15 năm kinh nghiệm và cộng đồng học viên tích cực.
+                    </p>
+
+                    {/* Quick Value Chips */}
+                    <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2 sm:gap-3 pt-1">
+                      <div className="px-3 py-1.5 rounded-xl bg-white/90 border border-slate-200 shadow-sm text-xs font-semibold text-slate-700 flex items-center gap-1.5">
+                        <Icon name="sparkles" className="text-amber-500 w-4 h-4" /> Phản xạ giao tiếp tự nhiên
+                      </div>
+                      <div className="px-3 py-1.5 rounded-xl bg-white/90 border border-slate-200 shadow-sm text-xs font-semibold text-slate-700 flex items-center gap-1.5">
+                        <Icon name="video" className="text-royal w-4 h-4" /> Sửa lỗi trực tiếp qua video
+                      </div>
+                      <div className="px-3 py-1.5 rounded-xl bg-white/90 border border-slate-200 shadow-sm text-xs font-semibold text-slate-700 flex items-center gap-1.5">
+                        <Icon name="award" className="text-indigo-500 w-4 h-4" /> Mentor 15 năm kinh nghiệm
+                      </div>
+                      <div className="px-3 py-1.5 rounded-xl bg-white/90 border border-slate-200 shadow-sm text-xs font-semibold text-slate-700 flex items-center gap-1.5">
+                        <Icon name="shield-check" className="text-emerald-500 w-4 h-4" /> Hoàn 100% tiền cam kết
+                      </div>
+                    </div>
+
+                    {/* CTA Group */}
+                    <div className="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                      <button 
+                        onClick={() => scrollToSection('values')} 
+                        className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-royal hover:bg-blue-700 text-white font-bold text-base shadow-xl shadow-blue-500/30 hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1 text-center"
+                      >
+                        KHÁM PHÁ GIÁ TRỊ NHẬN ĐƯỢC
+                      </button>
+                      
+                      <button 
+                        onClick={() => scrollToSection('commitment')} 
+                        className="w-full sm:w-auto px-6 py-4 rounded-2xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 font-semibold text-base shadow-sm hover:shadow transition-all text-center flex items-center justify-center gap-2"
+                      >
+                        <Icon name="shield-check" className="text-emerald-600 w-5 h-5" />
+                        XEM CƠ CHẾ CAM KẾT
+                      </button>
+                    </div>
+
+                    {/* Facebook Group Direct Link */}
+                    <div className="pt-1 flex items-center justify-center lg:justify-start gap-2 text-xs text-slate-500">
+                      <Icon name="users" className="w-4 h-4 text-royal" />
+                      <span>Cộng đồng học viên tại <a href="https://www.facebook.com/groups/thaidehoc" target="_blank" rel="noreferrer" className="text-royal font-bold hover:underline">Facebook Group Thái Dễ Học</a></span>
+                    </div>
+                  </div>
+
+                  {/* Right Column Floating Dashboard */}
+                  <div className="lg:col-span-5 relative flex justify-center items-center py-6">
+                    <div className="relative w-full max-w-md">
+                      
+                      <div className="glass-card rounded-[28px] p-6 shadow-2xl relative z-20 border border-white/80">
+                        <div className="flex items-center justify-between mb-4">
+                          <div className="flex items-center gap-3">
+                            <div className="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center text-royal font-bold">
+                              <Icon name="volume-2" className="w-5 h-5" />
+                            </div>
+                            <div>
+                              <h3 className="font-bold text-slate-900 text-sm">Tiến độ nói Tiếng Thái</h3>
+                              <p className="text-xs text-slate-500">Mục tiêu: Tự tin phản xạ</p>
+                            </div>
+                          </div>
+                          <span className="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xs">
+                            Đã làm chủ 18 bài
+                          </span>
+                        </div>
+
+                        {/* Progress bar */}
+                        <div className="space-y-2 mb-6">
+                          <div className="flex justify-between text-xs font-semibold">
+                            <span className="text-slate-600">Bài tập phát âm & nói</span>
+                            <span className="text-royal font-extrabold">18 / 21 Buổi</span>
+                          </div>
+                          <div className="w-full bg-slate-100 h-3 rounded-full overflow-hidden p-0.5">
+                            <div className="bg-gradient-to-r from-royal via-indigo to-emerald-500 h-full rounded-full w-[85.7%] transition-all duration-1000"></div>
+                          </div>
+                        </div>
+
+                        {/* Submission card */}
+                        <div className="p-3 bg-slate-50/80 rounded-2xl border border-slate-100 flex items-center justify-between">
+                          <div className="flex items-center gap-3">
+                            <div className="w-9 h-9 rounded-full bg-royal text-white font-bold text-xs flex items-center justify-center">
+                              TD
+                            </div>
+                            <div>
+                              <p className="text-xs font-bold text-slate-800">Video thực hành nói Buổi 18</p>
+                              <p className="text-[11px] text-slate-500 flex items-center gap-1">
+                                <Icon name="video" className="w-3 h-3 text-royal" /> Đã được Mentor nhận xét
+                              </p>
+                            </div>
+                          </div>
+                          <span className="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-1 rounded-lg border border-emerald-100">
+                            Phản xạ tốt
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* Floating Cards */}
+                      <div className="absolute -top-6 -left-6 z-30 glass-card rounded-2xl p-3 shadow-lg flex items-center gap-3 border border-white animate-float-slow pointer-events-none">
+                        <div className="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center">
+                          <Icon name="book-open" className="w-5 h-5" />
+                        </div>
+                        <div>
+                          <p className="text-[11px] font-extrabold text-indigo-900 uppercase">THỨ HAI</p>
+                          <p className="text-xs font-bold text-slate-700">Mẫu câu & Từ vựng mới</p>
+                        </div>
+                      </div>
+
+                      <div className="absolute top-1/2 -right-6 z-30 glass-card rounded-2xl p-3 shadow-lg flex items-center gap-3 border border-white animate-float-delayed pointer-events-none">
+                        <div className="w-9 h-9 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center">
+                          <Icon name="camera" className="w-5 h-5" />
+                        </div>
+                        <div>
+                          <p className="text-[11px] font-extrabold text-amber-800 uppercase">THỨ SÁU</p>
+                          <p className="text-xs font-bold text-slate-700">Ghi hình nói Tiếng Thái</p>
+                        </div>
+                      </div>
+
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </section>
+
+            {}
+            <section id="values" className="py-20 bg-white relative">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
+                  <span className="px-3.5 py-1.5 rounded-full bg-blue-100 text-royal font-bold uppercase text-xs tracking-wider">
+                    GIÁ TRỊ CỐT LÕI BẠN NHẬN ĐƯỢC
+                  </span>
+                  <h2 className="text-3xl sm:text-4xl font-extrabold text-navy tracking-tight">
+                    Học Tiếng Thái Không Còn Là Hành Trình Độc Hành
+                  </h2>
+                  <p className="text-slate-600 text-base">
+                    Tham gia chương trình đồng hành, bạn không chỉ nhận bài học mà còn nhận được toàn bộ hệ thống hỗ trợ để chắc chắn tiến bộ.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                  
+                  <div className="p-8 rounded-3xl bg-slate-50 border border-slate-200/80 hover:border-royal/40 hover:shadow-xl hover:bg-white transition-all duration-300 group">
+                    <div className="w-14 h-14 rounded-2xl bg-blue-100 text-royal flex items-center justify-center mb-6 font-bold group-hover:scale-110 transition-transform">
+                      <Icon name="mic" className="w-7 h-7" />
+                    </div>
+                    <h3 className="font-bold text-slate-900 text-xl mb-3">1. Phản Xạ Nói Tự Nhiên</h3>
+                    <p className="text-sm text-slate-600 leading-relaxed">
+                      Luyện tập quay video nói Tiếng Thái mỗi tuần giúp bạn vượt qua nỗi sợ ngại nói, hình thành phản xạ bật âm tự nhiên mà không cần nhẩm dịch trong đầu.
+                    </p>
+                  </div>
+
+                  <div className="p-8 rounded-3xl bg-slate-50 border border-slate-200/80 hover:border-royal/40 hover:shadow-xl hover:bg-white transition-all duration-300 group">
+                    <div className="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-6 font-bold group-hover:scale-110 transition-transform">
+                      <Icon name="check-circle-2" className="w-7 h-7" />
+                    </div>
+                    <h3 className="font-bold text-slate-900 text-xl mb-3">2. Mentor Sửa Lỗi Chi Tiết</h3>
+                    <p className="text-sm text-slate-600 leading-relaxed">
+                      Mọi bài nộp video của bạn đều được mentor nhận xét trực tiếp về phát âm, thanh điệu và ngữ điệu.
+                    </p>
+                  </div>
+
+                  <div className="p-8 rounded-3xl bg-slate-50 border border-slate-200/80 hover:border-royal/40 hover:shadow-xl hover:bg-white transition-all duration-300 group">
+                    <div className="w-14 h-14 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center mb-6 font-bold group-hover:scale-110 transition-transform">
+                      <Icon name="calendar" className="w-7 h-7" />
+                    </div>
+                    <h3 className="font-bold text-slate-900 text-xl mb-3">3. Nhịp Học Rõ Ràng T2 & T6</h3>
+                    <p className="text-sm text-slate-600 leading-relaxed">
+                      Lịch học cố định Thứ 2 nhận kiến thức, hàng ngày luyện nhỏ, Thứ 6 thực hành nộp bài chính. Thiết kế vừa sức cho người bận rộn đi làm hoặc học sinh, sinh viên.
+                    </p>
+                  </div>
+
+                  <div className="p-8 rounded-3xl bg-slate-50 border border-slate-200/80 hover:border-royal/40 hover:shadow-xl hover:bg-white transition-all duration-300 group">
+                    <div className="w-14 h-14 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mb-6 font-bold group-hover:scale-110 transition-transform">
+                      <Icon name="book-open" className="w-7 h-7" />
+                    </div>
+                    <h3 className="font-bold text-slate-900 text-xl mb-3">4. Bộ Kịch Bản Giao Tiếp Thực Tế</h3>
+                    <p className="text-sm text-slate-600 leading-relaxed">
+                      Cung cấp sẵn bộ từ vựng mẫu, mẫu câu ứng dụng thực tế trong công việc FDI, du lịch, mua sắm và giao tiếp hàng ngày với người Thái.
+                    </p>
+                  </div>
+
+                  <div className="p-8 rounded-3xl bg-slate-50 border border-slate-200/80 hover:border-royal/40 hover:shadow-xl hover:bg-white transition-all duration-300 group">
+                    <div className="w-14 h-14 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center mb-6 font-bold group-hover:scale-110 transition-transform">
+                      <Icon name="users" className="w-7 h-7" />
+                    </div>
+                    <h3 className="font-bold text-slate-900 text-xl mb-3">5. Môi Trường Đồng Đội Tích Cực</h3>
+                    <p className="text-sm text-slate-600 leading-relaxed">
+                      Học cùng nhóm bạn có chung mục tiêu trong Facebook Group kín. Cùng nhau theo dõi tiến độ, khích lệ và tạo động lực học tập mỗi tuần.
+                    </p>
+                  </div>
+
+                  <div className="p-8 rounded-3xl bg-slate-50 border border-slate-200/80 hover:border-royal/40 hover:shadow-xl hover:bg-white transition-all duration-300 group">
+                    <div className="w-14 h-14 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center mb-6 font-bold group-hover:scale-110 transition-transform">
+                      <Icon name="award" className="w-7 h-7" />
+                    </div>
+                    <h3 className="font-bold text-slate-900 text-xl mb-3">6.  Bằng Chứng Tiến Bộ Cụ Thể</h3>
+                    <p className="text-sm text-slate-600 leading-relaxed">
+                      Sau 21 buổi, bạn sở hữu một bộ sưu tập 21 video nói Tiếng Thái của chính mình, nhìn thấy sự lột tả rõ rệt từ buổi 1 đến buổi 21.
+                    </p>
+                  </div>
+
+                </div>
+
+                {/* Solution Highlight Banner */}
+                <div className="mt-12 p-8 rounded-3xl gradient-bg text-white relative overflow-hidden shadow-2xl">
+                  <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div className="space-y-2 text-center md:text-left">
+                      <div className="inline-block text-warmYellow font-extrabold uppercase text-xs tracking-widest">TẠI SAO PHƯƠNG PHÁP NÀY HIỆU QUẢ?</div>
+                      <h3 className="text-xl sm:text-2xl font-bold">
+                        ĐỒNG HÀNH HỌC TIẾNG THÁI biến tài liệu lý thuyết thành bài tập thực hành ghi hình có feedback.
+                      </h3>
+                    </div>
+                    <button 
+                      onClick={() => scrollToSection('roadmap')} 
+                      className="px-6 py-3.5 rounded-2xl bg-white text-navy hover:bg-slate-100 font-bold text-sm whitespace-nowrap shadow-md transition-all shrink-0"
+                    >
+                      Xem Lộ Trình 5 Giai Đoạn →
+                    </button>
+                  </div>
+                </div>
+
+              </div>
+            </section>
+
+            {}
+            <section id="roadmap" className="py-20 bg-slate-50/70 relative">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
+                  <span className="text-royal font-bold uppercase text-xs tracking-wider">LỘ TRÌNH CHI TIẾT</span>
+                  <h2 className="text-3xl font-extrabold text-navy">
+                    5 Giai Đoạn Chinh Phục Tiếng Thái Trong 21 Buổi
+                  </h2>
+                  <p className="text-slate-600 text-sm">
+                    Lộ trình được nghiên cứu dựa trên tâm lý học viên Việt Nam học Tiếng Thái, đi từ dễ đến nâng cao.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  
+                  <div className="p-6 rounded-3xl bg-white border border-slate-200 space-y-3 hover:shadow-xl transition-all">
+                    <div className="flex justify-between items-center">
+                      <span className="text-xs font-extrabold text-royal uppercase tracking-wider">GIAI ĐOẠN 1</span>
+                      <span className="px-2.5 py-1 rounded-full bg-royal text-white text-xs font-bold">Buổi 1 – 3</span>
+                    </div>
+                    <h3 className="font-extrabold text-slate-900 text-lg">Khởi Động & Chuẩn Âm</h3>
+                    <ul className="text-xs text-slate-600 space-y-2 pt-2">
+                      <li>• Chào hỏi, tự giới thiệu bản thân chuẩn ngữ điệu</li>
+                      <li>• Làm quen với 5 thanh điệu Tiếng Thái</li>
+                      <li>• Thiết lập thói quen ghi hình 1 phút</li>
+                      <li>• Nhận tài liệu mẫu kịch bản giao tiếp cơ bản</li>
+                    </ul>
+                  </div>
+
+                  <div className="p-6 rounded-3xl bg-white border border-slate-200 space-y-3 hover:shadow-xl transition-all">
+                    <div className="flex justify-between items-center">
+                      <span className="text-xs font-extrabold text-indigo-600 uppercase tracking-wider">GIAI ĐOẠN 2</span>
+                      <span className="px-2.5 py-1 rounded-full bg-indigo-600 text-white text-xs font-bold">Buổi 4 – 8</span>
+                    </div>
+                    <h3 className="font-extrabold text-slate-900 text-lg">Xây Nền Giao Tiếp</h3>
+                    <ul className="text-xs text-slate-600 space-y-2 pt-2">
+                      <li>• Mẫu câu giao tiếp theo giáo trình</li>
+                      <li>• Mở rộng từ vựng đời sống thường ngày</li>
+                      <li>• Rèn luyện nhịp học cố định Thứ 2 & Thứ 6</li>
+                      <li>• Mentor chỉnh sửa phát âm phụ âm/nguyên âm/thanh điệu</li>
+                    </ul>
+                  </div>
+
+                  <div className="p-6 rounded-3xl bg-white border border-slate-200 space-y-3 hover:shadow-xl transition-all">
+                    <div className="flex justify-between items-center">
+                      <span className="text-xs font-extrabold text-sky-600 uppercase tracking-wider">GIAI ĐOẠN 3</span>
+                      <span className="px-2.5 py-1 rounded-full bg-sky-500 text-white text-xs font-bold">Buổi 9 – 13</span>
+                    </div>
+                    <h3 className="font-extrabold text-slate-900 text-lg">Tăng Phản Xạ Nói</h3>
+                    <ul className="text-xs text-slate-600 space-y-2 pt-2">
+                      <li>• Bớt nhìn kịch bản, tự diễn đạt suy nghĩ</li>
+                      <li>• Tình huống giao tiếp công việc & môi trường FDI</li>
+                      <li>• Đánh giá tiến độ giữa kỳ với Mentor</li>
+                      <li>• Luyện kỹ năng nghe đáp phản xạ nhanh</li>
+                    </ul>
+                  </div>
+
+                  <div className="p-6 rounded-3xl bg-white border border-slate-200 space-y-3 hover:shadow-xl transition-all">
+                    <div className="flex justify-between items-center">
+                      <span className="text-xs font-extrabold text-amber-700 uppercase tracking-wider">GIAI ĐOẠN 4</span>
+                      <span className="px-2.5 py-1 rounded-full bg-amber-500 text-white text-xs font-bold">Buổi 14 – 18</span>
+                    </div>
+                    <h3 className="font-extrabold text-slate-900 text-lg">Ứng Dụng Thực Tế</h3>
+                    <ul className="text-xs text-slate-600 space-y-2 pt-2">
+                      <li>• Xử lý tình huống hội thoại dài 2-3 phút</li>
+                      <li>• Sử dụng từ nối & câu biểu cảm như người bản xứ</li>
+                      <li>• Nhận phản hồi chuyên sâu cá nhân hóa</li>
+                      <li>• Hoàn thiện phong thái nói tự tin</li>
+                    </ul>
+                  </div>
+
+                  <div className="p-6 rounded-3xl bg-white border border-slate-200 space-y-3 hover:shadow-xl transition-all lg:col-span-2">
+                    <div className="flex justify-between items-center">
+                      <span className="text-xs font-extrabold text-emerald-700 uppercase tracking-wider">GIAI ĐOẠN 5</span>
+                      <span className="px-2.5 py-1 rounded-full bg-emerald-600 text-white text-xs font-bold">Buổi 19 – 21</span>
+                    </div>
+                    <h3 className="font-extrabold text-slate-900 text-lg">Về Đích & Tổng Kết Tiến Bộ</h3>
+                    <ul className="text-xs text-slate-600 space-y-2 pt-2 grid grid-cols-1 sm:grid-cols-2 gap-x-4">
+                      <li>• Thử thách nói Tiếng Thái tổng hợp cuối kỳ</li>
+                      <li>• Nhìn lại hành trình lột xác qua 21 video</li>
+                      <li>• Nhận lại 100% tiền cam kết (khi đạt 20-21 buổi)</li>
+                      <li>• Tuyên dương học viên xuất sắc </li>
+                    </ul>
+                  </div>
+
+                </div>
+
+              </div>
+            </section>
+
+            {}
+            <section id="schedule" className="py-20 bg-white relative">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
+                  <span className="text-royal font-bold uppercase text-xs tracking-wider">LỊCH HỌC KỶ LUẬT</span>
+                  <h2 className="text-3xl font-extrabold text-navy">
+                    Nhịp Học 2 Buổi Mỗi Tuần
+                  </h2>
+                  <p className="text-slate-600 text-sm">
+                    Không gây áp lực quá tải hàng ngày. Hai cột mốc rõ ràng giúp bạn vừa làm tốt công việc vừa tiến bộ Tiếng Thái đều đặn.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 relative">
+                  
+                  {/* Monday Block */}
+                  <div className="glass-card rounded-[32px] p-8 border border-slate-200 shadow-xl hover:shadow-2xl transition-all relative overflow-hidden">
+                    <div className="flex items-center justify-between mb-6">
+                      <span className="px-4 py-1.5 rounded-full bg-indigo-100 text-indigo-700 font-extrabold text-xs tracking-wide">
+                        THỨ HAI
+                      </span>
+                      <Icon name="book-open" className="w-8 h-8 text-indigo-600" />
+                    </div>
+
+                    <h3 className="text-xl font-extrabold text-slate-900 mb-4">
+                      HỌC TỪ VỰNG & MẪU CÂU MỚI
+                    </h3>
+
+                    <ul className="space-y-3 text-slate-600 text-sm">
+                      <li className="flex items-start gap-3">
+                        <Icon name="check-circle-2" className="w-5 h-5 text-indigo-500 shrink-0 mt-0.5" />
+                        <span>Học theo tài liệu Tiếng Thái của Chula</span>
+                      </li>
+                      <li className="flex items-start gap-3">
+                        <Icon name="check-circle-2" className="w-5 h-5 text-indigo-500 shrink-0 mt-0.5" />
+                        <span>Mentor hướng dẫn phát âm & ngữ điệu.</span>
+                      </li>
+                      <li className="flex items-start gap-3">
+                        <Icon name="check-circle-2" className="w-5 h-5 text-indigo-500 shrink-0 mt-0.5" />
+                        <span>Nhận chủ đề bài tập nói cần ghi hình cho Thứ 6.</span>
+                      </li>
+                    </ul>
+                  </div>
+
+                  {/* Friday Block */}
+                  <div className="glass-card rounded-[32px] p-8 border border-slate-200 shadow-xl hover:shadow-2xl transition-all relative overflow-hidden">
+                    <div className="flex items-center justify-between mb-6">
+                      <span className="px-4 py-1.5 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-xs tracking-wide">
+                        THỨ SÁU
+                      </span>
+                      <Icon name="video" className="w-8 h-8 text-emerald-600" />
+                    </div>
+
+                    <h3 className="text-xl font-extrabold text-slate-900 mb-4">
+                      THỰC HÀNH NÓI & NHẬN REVIEWS
+                    </h3>
+
+                    <ul className="space-y-3 text-slate-600 text-sm">
+                      <li className="flex items-start gap-3">
+                        <Icon name="check-circle-2" className="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" />
+                        <span>Ghi hình video 1-5 phút thực hành nói Tiếng Thái.</span>
+                      </li>
+                      <li className="flex items-start gap-3">
+                        <Icon name="check-circle-2" className="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" />
+                        <span>Đăng bài vào Facebook Group học viên để Mentor sửa bài.</span>
+                      </li>
+                      <li className="flex items-start gap-3">
+                        <Icon name="check-circle-2" className="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" />
+                        <span>Nhận phản hồi chi tiết và tính điểm hoàn thành 1 buổi.</span>
+                      </li>
+                    </ul>
+                  </div>
+
+                </div>
+
+              </div>
+            </section>
+
+            {}
+            <section id="mentor" className="py-20 bg-slate-50/60 relative">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                {/* Mentor Card Container */}
+                <div className="glass-card rounded-[36px] p-8 sm:p-12 border border-slate-200/80 shadow-xl mb-16 relative overflow-hidden">
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    
+                    {/* Mentor Visual */}
+                    <div className="lg:col-span-5 text-center relative">
+                      <div className="relative inline-block">
+                        <div className="w-56 h-56 sm:w-64 sm:h-64 rounded-3xl bg-gradient-to-tr from-navy via-royal to-indigo p-1.5 shadow-2xl mx-auto">
+                          <img 
+                            src="https://congtonsach.github.io/thai-learning-web/congcv.jpg" 
+                            alt="Founder Thái Dễ Học" 
+                            className="w-full h-full object-cover rounded-[22px]"
+                          />
+                        </div>
+                        <div className="absolute -bottom-4 -right-2 sm:right-2 bg-white px-4 py-2.5 rounded-2xl shadow-xl border border-slate-100 flex items-center gap-2">
+                          <div className="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-black text-xs">
+                            15+
+                          </div>
+                          <div className="text-left">
+                            <div className="text-[11px] font-extrabold text-slate-900 leading-tight">15 NĂM</div>
+                            <div className="text-[10px] font-semibold text-slate-500">Chuyên môn Tiếng Thái</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Mentor Details */}
+                    <div className="lg:col-span-7 space-y-5">
+                      <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-100 text-royal font-bold text-xs uppercase tracking-wider">
+                        <Icon name="award" className="w-4 h-4" /> NGƯỜI TRỰC TIẾP ĐỒNG HÀNH
+                      </div>
+
+                      <h2 className="text-3xl font-extrabold text-navy tracking-tight">
+                        Founder Cộng Đồng "Thái Dễ Học"
+                      </h2>
+
+                      <p className="text-sm text-slate-600 leading-relaxed">
+                        Bạn sẽ được dẫn dắt trực tiếp bởi người sáng lập cộng đồng <strong>Thái Dễ Học</strong> — người đã đồng hành cùng hàng trăm học viên Việt Nam chinh phục Tiếng Thái giao tiếp.
+                      </p>
+
+                      <div className="space-y-3 pt-1">
+                        <div className="flex items-start gap-3 text-xs sm:text-sm text-slate-700">
+                          <div className="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5 font-bold">
+                            <Icon name="check" className="w-4 h-4" />
+                          </div>
+                          <span><strong>15 năm kinh nghiệm</strong> nghiên cứu, ứng dụng Tiếng Thái trong thực tế.</span>
+                        </div>
+
+                        <div className="flex items-start gap-3 text-xs sm:text-sm text-slate-700">
+                          <div className="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5 font-bold">
+                            <Icon name="graduation-cap" className="w-4 h-4" />
+                          </div>
+                          <span><strong>Cựu sinh viên Đại học Srinakharinwirot (SWU)</strong> — một trong số những trường đại học uy tín hàng đầu tại Thái Lan.</span>
+                        </div>
+
+                        <div className="flex items-start gap-3 text-xs sm:text-sm text-slate-700">
+                          <div className="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5 font-bold">
+                            <Icon name="briefcase" className="w-4 h-4" />
+                          </div>
+                          <span><strong>13 năm làm việc trực tiếp</strong> với chuyên gia Thái Lan tại tập đoàn FDI lớn.</span>
+                        </div>
+                      </div>
+
+                      {/* Links */}
+                      <div className="pt-4 flex flex-wrap items-center gap-4">
+                        <a 
+                          href="https://www.facebook.com/chuvancong" 
+                          target="_blank" 
+                          rel="noreferrer"
+                          className="px-6 py-3 rounded-2xl bg-[#1877F2] hover:bg-blue-700 text-white font-bold text-xs shadow-md hover:shadow-lg transition-all flex items-center gap-2"
+                        >
+                          <Icon name="facebook" className="w-4 h-4" />
+                          Facebook Cá Nhân Founder
+                        </a>
+
+                        <a 
+                          href="https://www.facebook.com/groups/thaidehocm" 
+                          target="_blank" 
+                          rel="noreferrer"
+                          className="px-5 py-3 rounded-2xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-800 font-semibold text-xs transition-colors flex items-center gap-2"
+                        >
+                          <Icon name="users" className="w-4 h-4 text-royal" />
+                          Tham gia Group Thái Dễ Học
+                        </a>
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+
+                {/* Free Resource Download Banner */}
+                <div id="resources" className="p-8 rounded-[32px] bg-gradient-to-r from-navy via-indigo to-royal text-white shadow-2xl relative overflow-hidden">
+                  <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-6">
+                    <div className="space-y-2 text-center lg:text-left max-w-2xl">
+                      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-400/20 text-sky-300 font-bold text-xs uppercase tracking-wider">
+                        <Icon name="download" className="w-3.5 h-3.5" /> TÀI LIỆU HỌC MIỄN PHÍ
+                      </div>
+                      <h3 className="text-2xl font-extrabold">Tải tài liệu học</h3>
+                      <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                        Tải ngay bộ tài liệu học hoàn toàn miễn phí 
+                      </p>
+                    </div>
+
+                    <a 
+  href="https://thailandfoundation.unit.academy/wp-content/uploads/2024/04/CTF_Vietnamese_final-c.pdf"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="px-8 py-4 rounded-2xl bg-warmYellow hover:bg-yellow-400 text-slate-950 font-black text-sm shadow-xl transition-all shrink-0 flex items-center justify-center gap-2 transform hover:-translate-y-0.5 cursor-pointer no-underline inline-flex"
+>
+  <Icon name="file-text" className="w-5 h-5" />
+  TẢI TÀI LIỆU TIẾNG THÁI (PDF)
+</a>
+                  </div>
+                </div>
+
+              </div>
+            </section>
+
+            {}
+            <section id="commitment" className="py-20 bg-slate-900 text-white relative overflow-hidden">
+              <div className="bg-blob w-[400px] h-[400px] bg-royal/20 top-0 left-1/2 -translate-x-1/2 pointer-events-none"></div>
+
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                
+                <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
+                  <span className="px-4 py-1.5 rounded-full bg-emerald-500/20 text-emerald-300 font-extrabold text-xs tracking-wider uppercase border border-emerald-500/30">
+                    CƠ CHẾ KỶ LUẬT CAM KẾT
+                  </span>
+                  <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                     Cam Kết Kỷ Luật Học Tập chỉ với 199K 
+                  </h2>
+                  <p className="text-slate-300 text-base leading-relaxed">
+                    Đây không phải là học phí bán khóa học. Đây là khoản tiền cọc để giúp bạn cam kết với bản thân, có động lực chiến thắng sự lười biếng. Hoàn thành 20-21 buổi, tiền sẽ hoàn lại 100% về tài khoản của bạn!
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+                  
+                  {/* Card 1: 100% Refund */}
+                  <div className="glass-card-dark rounded-[32px] p-8 relative border-2 border-emerald-500/80 shadow-2xl transform hover:-translate-y-1 transition-all duration-300 order-first md:order-none">
+                    <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-emerald-500 text-slate-950 font-black text-xs tracking-wider uppercase shadow-lg">
+                      MỤC TIÊU XUẤT SẮC
+                    </div>
+
+                    <div className="text-center space-y-4 pt-2">
+                      <span className="inline-block px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xs">
+                        HOÀN TIỀN 100%
+                      </span>
+                      <h3 className="text-2xl font-black text-white">Hoàn Thành 20 – 21 Buổi</h3>
+                      
+                      <div className="py-4">
+                        <div className="text-xs text-slate-400 uppercase font-semibold">Số tiền nhận lại</div>
+                        <div className="text-4xl font-black text-emerald-400 tracking-tight mt-1">199.000 VNĐ</div>
+                      </div>
+
+                      <div className="p-4 rounded-2xl bg-white/5 text-xs text-slate-300 text-left space-y-2">
+                        <div className="flex items-center gap-2 font-semibold text-emerald-400">
+                          <Icon name="check-circle" className="w-4 h-4" /> Nhận lại 100% khoản cam kết
+                        </div>
+                        <p>Xác nhận bạn đã rèn luyện kỷ luật thành công và tự tin giao tiếp Tiếng Thái.</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Card 2: 50% Refund */}
+                  <div className="glass-card-dark rounded-[32px] p-8 border border-white/10 hover:border-amber-400/50 transition-all duration-300">
+                    <div className="text-center space-y-4">
+                      <span className="inline-block px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 font-bold text-xs">
+                        HOÀN TIỀN 50%
+                      </span>
+                      <h3 className="text-xl font-bold text-white">Hoàn Thành 15 – 19 Buổi</h3>
+                      
+                      <div className="py-4">
+                        <div className="text-xs text-slate-400 uppercase font-semibold">Số tiền nhận lại</div>
+                        <div className="text-3xl font-extrabold text-amber-300 tracking-tight mt-1">99.500 VNĐ</div>
+                      </div>
+
+                      <div className="p-4 rounded-2xl bg-white/5 text-xs text-slate-300 text-left space-y-2">
+                        <div className="flex items-center gap-2 font-semibold text-amber-300">
+                          <Icon name="check-circle" className="w-4 h-4" /> Nhận lại 50% tiền cam kết
+                        </div>
+                        <p>Duy trì được hơn 70% chặng đường học tập. Vẫn nhận lại hỗ trợ tài chính.</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Card 3: 0% Refund */}
+                  <div className="glass-card-dark rounded-[32px] p-8 border border-white/10 opacity-90 hover:opacity-100 transition-all duration-300">
+                    <div className="text-center space-y-4">
+                      <span className="inline-block px-3 py-1 rounded-full bg-slate-700 text-slate-300 font-bold text-xs">
+                        KHÔNG HOÀN TIỀN
+                      </span>
+                      <h3 className="text-xl font-bold text-slate-300">Hoàn Thành Dưới 15 Buổi</h3>
+                      
+                      <div className="py-4">
+                        <div className="text-xs text-slate-400 uppercase font-semibold">Số tiền nhận lại</div>
+                        <div className="text-3xl font-extrabold text-slate-400 tracking-tight mt-1">0 VNĐ</div>
+                      </div>
+
+                      <div className="p-4 rounded-2xl bg-white/5 text-xs text-slate-400 text-left space-y-2">
+                        <div className="flex items-center gap-2 font-semibold text-slate-300">
+                          <Icon name="alert-circle" className="w-4 h-4 text-slate-400" /> Quỹ khen thưởng đồng đội
+                        </div>
+                        <p>Chuyển vào quỹ trao giải thưởng cho các học viên đạt thành tích xuất sắc nhất.</p>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+
+                {/* Interactive Refund Calculator Tool */}
+                <div className="max-w-3xl mx-auto glass-card-dark rounded-[32px] p-8 border border-white/15 shadow-2xl">
+                  <div className="text-center mb-6">
+                    <h3 className="text-xl font-extrabold text-white flex items-center justify-center gap-2">
+                      <Icon name="calculator" className="w-5 h-5 text-royal" />
+                      Công Cụ Tính Toán Tiền Hoàn Trực Tiếp
+                    </h3>
+                    <p className="text-xs text-slate-400 mt-1">Kéo thanh bên dưới để thử chọn số buổi bạn hoàn thành:</p>
+                  </div>
+
+                  <div className="space-y-6">
+                    <div className="flex justify-between items-center text-sm font-bold">
+                      <span className="text-slate-300">Số buổi hoàn thành bài tập:</span>
+                      <span className="text-2xl font-black text-sky-400 bg-sky-950/80 px-4 py-1.5 rounded-xl border border-sky-500/30">
+                        {completedSessions} / 21 Buổi
+                      </span>
+                    </div>
+
+                    <input 
+                      type="range" 
+                      min="0" 
+                      max="21" 
+                      value={completedSessions} 
+                      onChange={(e) => setCompletedSessions(parseInt(e.target.value))}
+                      className="w-full h-3 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-royal"
+                    />
+
+                    <div className="flex justify-between text-xs text-slate-400 font-semibold px-1">
+                      <span>0 buổi</span>
+                      <span>15 buổi (Mốc 50%)</span>
+                      <span>20 buổi (Mốc 100%)</span>
+                      <span>21 buổi</span>
+                    </div>
+
+                    <div className={`p-5 rounded-2xl border transition-all duration-300 bg-white/5 ${refundInfo.cardBorder}`}>
+                      <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div>
+                          <span className={`inline-block px-3 py-1 rounded-full text-xs font-bold border ${refundInfo.badgeBg}`}>
+                            {refundInfo.tier}
+                          </span>
+                          <p className="text-sm font-semibold text-slate-200 mt-2">
+                            {refundInfo.message}
+                          </p>
+                        </div>
+                        <div className="text-center sm:text-right shrink-0">
+                          <span className="text-xs text-slate-400 block">Tiền hoàn về tài khoản</span>
+                          <span className="text-2xl font-black text-emerald-400">
+                            {refundInfo.amount.toLocaleString('vi-VN')} VNĐ
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </section>
+
+            {}
+            <section className="py-20 bg-white relative">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
+                  <span className="text-royal font-bold uppercase text-xs tracking-wider">TIÊU CHUẨN NỘP BÀI</span>
+                  <h2 className="text-3xl font-extrabold text-navy">
+                    Thế Nào Là 1 Buổi Thực Hành Hợp Lệ?
+                  </h2>
+                  <p className="text-slate-600 text-sm">
+                    Để đảm bảo hiệu quả học thật nói thật, bài nộp video của bạn cần đáp ứng các tiêu chuẩn đơn giản sau:
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                  
+                  {/* Left Column Checklist */}
+                  <div className="lg:col-span-6 space-y-4">
+                    <div className="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                      <div className="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 font-bold">
+                        <Icon name="check-square" className="w-5 h-5" />
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-slate-900 text-sm">Nộp đúng hạn Thứ Sáu hàng tuần</h4>
+                        <p className="text-xs text-slate-600 mt-0.5">Bài tập được giao từ Thứ Hai, hạn chót đăng bài là 23:59 Thứ Sáu.</p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                      <div className="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 font-bold">
+                        <Icon name="video" className="w-5 h-5" />
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-slate-900 text-sm">Video phát âm rõ ràng từ 1-5 phút</h4>
+                        <p className="text-xs text-slate-600 mt-0.5">Quay rõ mặt/âm thanh đọc các mẫu câu Tiếng Thái theo yêu cầu của buổi học.</p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                      <div className="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 font-bold">
+                        <Icon name="user-check" className="w-5 h-5" />
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-slate-900 text-sm">Thực hành thật & Không ghép video AI</h4>
+                        <p className="text-xs text-slate-600 mt-0.5">Tự mình luyện nói để hình thành phản xạ giọng thật của chính bạn.</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Right Column Simulated Facebook Post */}
+                  <div className="lg:col-span-6">
+                    <div className="bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden max-w-md mx-auto">
+                      
+                      <div className="p-4 bg-slate-50 border-b border-slate-100 flex items-center justify-between">
+                        <div className="flex items-center gap-3">
+                          <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-600 text-white font-extrabold flex items-center justify-center text-sm shadow">
+                            TH
+                          </div>
+                          <div>
+                            <div className="font-bold text-slate-900 text-sm">Trần Hoàng Nam</div>
+                            <div className="text-[11px] text-slate-500">Đã đăng trong <strong className="text-slate-700">Cộng Đồng Thái Dễ Học</strong></div>
+                          </div>
+                        </div>
+                        <span className="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-[11px]">
+                          ✓ ĐÃ ĐẠT
+                        </span>
+                      </div>
+
+                      <div className="p-4 space-y-3 text-xs text-slate-700">
+                        <p className="font-bold text-royal text-sm">[BUỔI 03] – THỰC HÀNH NÓI TIẾNG THÁI GIAO TIẾP</p>
+                        <p>Chào thầy và cả nhà, đây là video nói Tiếng Thái buổi 3 của mình. Thanh điệu đã chuẩn hơn tuần trước rồi ạ!</p>
+                        
+                        <div className="relative rounded-2xl overflow-hidden bg-slate-900 aspect-video flex items-center justify-center group cursor-pointer border border-slate-200">
+                          <div className="w-12 h-12 rounded-full bg-white/90 text-royal flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                            <Icon name="play" className="w-6 h-6 ml-0.5" />
+                          </div>
+                          <div className="absolute bottom-3 left-3 bg-slate-950/70 backdrop-blur-md px-2.5 py-1 rounded-lg text-white font-mono text-[10px]">
+                            02:15 • Video Nói Tiếng Thái
+                          </div>
+                        </div>
+
+                        <div className="p-3 bg-blue-50/70 rounded-2xl border border-blue-100 space-y-1">
+                          <div className="flex items-center justify-between">
+                            <span className="font-bold text-navy text-[11px] flex items-center gap-1">
+                              <Icon name="check-circle" className="w-3.5 h-3.5 text-royal" /> Mentor Thái Dễ Học
+                            </span>
+                            <span className="text-[10px] text-slate-400">Vừa xong</span>
+                          </div>
+                          <p className="text-[11px] text-slate-600">
+                            "Phát âm thanh 2 và thanh 4 rất tròn vị Nam nhé! Ngữ điệu tự nhiên hơn nhiều. Đã ghi nhận 1 buổi hợp lệ."
+                          </p>
+                        </div>
+                      </div>
+
+                    </div>
+                  </div>
+
+                </div>
+
+              </div>
+            </section>
+
+            {}
+            <section id="register" className="py-20 bg-slate-50 relative">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div className="glass-card rounded-[36px] p-8 sm:p-12 border border-slate-200/80 shadow-2xl">
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                    
+                    {/* Left Column Information */}
+                    <div className="lg:col-span-5 space-y-6">
+                      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs">
+                        <Icon name="sparkles" className="w-3.5 h-3.5" /> Đăng ký đợt đồng hành này
+                      </div>
+
+                      <h2 className="text-3xl font-extrabold text-navy tracking-tight">
+                        Sẵn Sàng Cùng THỬ THÁCH HỌC TIẾNG THÁI?
+                      </h2>
+
+                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Chỉ mất 2 phút đăng ký để giữ vị trí trong nhóm học đợt này. Khoản tiền cam kết 199K sẽ được đối soát hoàn tiền đầy đủ dựa trên số buổi nộp bài của bạn.
+                      </p>
+
+                      {/* VPBank Info Box */}
+                      <div className="p-5 rounded-2xl bg-slate-900 text-white space-y-3 shadow-md border border-slate-800">
+                        <div className="flex items-center justify-between border-b border-slate-800 pb-2">
+                          <span className="text-xs font-extrabold text-sky-400 flex items-center gap-1.5">
+                            <Icon name="credit-card" className="w-4 h-4" /> THÔNG TIN CHUYỂN KHOẢN VPBANK
+                          </span>
+                          <span className="text-[10px] bg-sky-950 text-sky-300 px-2 py-0.5 rounded font-mono">CHÍNH THỨC</span>
+                        </div>
+
+                        <div className="space-y-1.5 text-xs">
+                          <div className="flex justify-between">
+                            <span className="text-slate-400">Ngân hàng:</span>
+                            <span className="font-bold text-white">VPBank (Ngân hàng Thịnh Vượng)</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-slate-400">Số tài khoản:</span>
+                            <span className="font-mono font-bold text-warmYellow text-sm">65866686</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-slate-400">Chủ tài khoản:</span>
+                            <span className="font-bold text-white">CHU VAN CONG</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-slate-400">Cam kết:</span>
+                            <span className="font-bold text-emerald-400">199.000 VND</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-4 rounded-2xl bg-white border border-slate-200 space-y-1">
+                        <div className="text-xs text-slate-500">Quyền lợi cam kết:</div>
+                        <div className="text-2xl font-black text-royal">199.000 VNĐ</div>
+                        <div className="text-[11px] text-emerald-600 font-bold">✓ Nhận lại 100% khi hoàn thành 20-21 buổi</div>
+                      </div>
+                    </div>
+
+                    {/* Right Column Form */}
+                    <div className="lg:col-span-7">
+                      <form onSubmit={handleFormSubmit} className="space-y-4 bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm">
+                        
+                        <div>
+                          <label className="block text-xs font-bold text-slate-700 uppercase mb-1">Họ và tên *</label>
+                          <input 
+                            type="text" 
+                            name="fullName"
+                            value={formData.fullName}
+                            onChange={handleInputChange}
+                            placeholder="Ví dụ: Nguyễn Văn An"
+                            className={`w-full px-4 py-3 rounded-xl border text-sm outline-none transition-all ${formErrors.fullName ? 'border-red-500 bg-red-50/30' : 'border-slate-200 focus:border-royal focus:ring-2 focus:ring-royal/20'}`}
+                          />
+                          {formErrors.fullName && <p className="text-xs text-red-500 mt-1">{formErrors.fullName}</p>}
+                        </div>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                          <div>
+                            <label className="block text-xs font-bold text-slate-700 uppercase mb-1">Số điện thoại / Zalo *</label>
+                            <input 
+                              type="text" 
+                              name="phone"
+                              value={formData.phone}
+                              onChange={handleInputChange}
+                              placeholder="0912 345 678"
+                              className={`w-full px-4 py-3 rounded-xl border text-sm outline-none transition-all ${formErrors.phone ? 'border-red-500 bg-red-50/30' : 'border-slate-200 focus:border-royal focus:ring-2 focus:ring-royal/20'}`}
+                            />
+                            {formErrors.phone && <p className="text-xs text-red-500 mt-1">{formErrors.phone}</p>}
+                          </div>
+
+                          <div>
+                            <label className="block text-xs font-bold text-slate-700 uppercase mb-1">Email *</label>
+                            <input 
+                              type="email" 
+                              name="email"
+                              value={formData.email}
+                              onChange={handleInputChange}
+                              placeholder="admin.thaidehocn@gmail.com"
+                              className={`w-full px-4 py-3 rounded-xl border text-sm outline-none transition-all ${formErrors.email ? 'border-red-500 bg-red-50/30' : 'border-slate-200 focus:border-royal focus:ring-2 focus:ring-royal/20'}`}
+                            />
+                            {formErrors.email && <p className="text-xs text-red-500 mt-1">{formErrors.email}</p>}
+                          </div>
+                        </div>
+
+                        <div>
+                          <label className="block text-xs font-bold text-slate-700 uppercase mb-1">Mục tiêu học Tiếng Thái chính</label>
+                          <select 
+                            name="goal"
+                            value={formData.goal}
+                            onChange={handleInputChange}
+                            className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm outline-none focus:border-royal focus:ring-2 focus:ring-royal/20 bg-white"
+                          >
+                            <option value="Giao tiếp Tiếng Thái phản xạ tự tin">Giao tiếp Tiếng Thái phản xạ tự tin</option>
+                            <option value="Phục vụ công việc doanh nghiệp FDI Thái Lan">Phục vụ công việc doanh nghiệp FDI Thái Lan</option>
+                            <option value="Du lịch, du học và định cư Thái Lan">Du lịch, mua sắm và giao tiếp bản xứ</option>
+                            <option value="Rèn thói quen tự học kỷ luật">Rèn thói quen tự học kỷ luật 21 buổi</option>
+                          </select>
+                        </div>
+
+                        <div>
+                          <label className="block text-xs font-bold text-slate-700 uppercase mb-1">Ghi chú cho Mentor (nếu có)</label>
+                          <textarea 
+                            name="note"
+                            rows="3"
+                            value={formData.note}
+                            onChange={handleInputChange}
+                            placeholder="Chia sẻ ngắn về trình độ hiện tại hoặc mong muốn của bạn..."
+                            className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm outline-none focus:border-royal focus:ring-2 focus:ring-royal/20 resize-none"
+                          ></textarea>
+                        </div>
+
+                        {}
+                        <button 
+                          type="submit"
+                          className="w-full py-4 rounded-2xl bg-royal hover:bg-blue-700 text-white font-extrabold text-base shadow-xl shadow-blue-500/25 transition-all transform hover:-translate-y-0.5 active:translate-y-0"
+                        >
+                          XÁC NHẬN ĐĂNG KÝ
+                        </button>
+
+                        <p className="text-center text-[11px] text-slate-500">
+                          🔒 Thông tin đăng ký được tự động chuyển đến admin.thaidehoc@gmail.com & bảo mật tuyệt đối.
+                        </p>
+                      </form>
+                    </div>
+
+                  </div>
+                </div>
+
+              </div>
+            </section>
+
+            {}
+            <section id="faq" className="py-20 bg-white relative">
+              <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div className="text-center mb-16 space-y-3">
+                  <span className="text-royal font-bold uppercase text-xs tracking-wider">GIẢI ĐÁP THẮC MẮC</span>
+                  <h2 className="text-3xl font-extrabold text-navy">
+                    Câu Hỏi Thường Gặp
+                  </h2>
+                </div>
+
+                <div className="space-y-4">
+                  {[
+                    {
+                      q: "Chương trình ĐỒNG HÀNH HỌC TIẾNG THÁI này dành cho ai?",
+                      a: "Chương trình phù hợp cho người bắt đầu học Tiếng Thái hoặc người đã biết sơ qua nhưng chưa tự tin nói phản xạ. Lịch học 2 buổi/tuần rất nhẹ nhàng cho sinh viên hoặc người đi làm bận rộn."
+                    },
+                    {
+                      q: "Tại sao lại phải nộp tiền cọc cam kết?",
+                      a: "Tiền cọc cam kết để thể hiện trách nhiệm học tập. Khi bạn thực hành nộp bài từ 20 buổi trở lên (trong tổng số 21 buổi), ban tổ chức sẽ chuyển trả lại đủ 199.000 VNĐ vào tài khoản ngân hàng của bạn."
+                    },
+                    {
+                      q: "Tôi chưa từng nói Tiếng Thái bao giờ có theo kịp không?",
+                      a: "Tài liệu được biên soạn cực kỳ dễ hiểu từ số 0. Mentor sẽ hỗ trợ bạn từng bước để giúp bạn tiến bộ."
+                    },
+                    {
+                      q: "Nếu tôi bận đột xuất vào Thứ Sáu thì sao?",
+                      a: "Bài tập được giao từ Thứ Hai và hạn chót nộp bài là 23:59 Thứ Sáu. Bạn có trọn vẹn 4 ngày để chủ động chọn 2-3 phút rảnh rỗi ghi hình video nộp bài."
+                    },
+                    {
+                      q: "Tôi không muốn nhận lại tiền có được không?",
+                      a: "Được. Đây sẽ là hạt giống bạn gieo cho cộng đồng để giúp được nhiều người được học hơn."
+                    }
+                  ].map((item, idx) => (
+                    <div 
+                      key={idx} 
+                      className="border border-slate-200 rounded-2xl overflow-hidden transition-all"
+                    >
+                      <button 
+                        onClick={() => setActiveFaq(activeFaq === idx ? null : idx)}
+                        className="w-full p-5 text-left font-bold text-slate-900 text-sm sm:text-base flex justify-between items-center bg-slate-50/50 hover:bg-slate-100/80 transition-colors"
+                      >
+                        <span>{item.q}</span>
+                        <Icon name={activeFaq === idx ? "chevron-up" : "chevron-down"} className="w-5 h-5 text-royal shrink-0" />
+                      </button>
+
+                      {activeFaq === idx && (
+                        <div className="p-5 text-xs sm:text-sm text-slate-600 bg-white border-t border-slate-100 leading-relaxed">
+                          {item.a}
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+
+              </div>
+            </section>
+
+            {}
+            <footer className="bg-slate-950 text-slate-400 py-12 border-t border-slate-900 text-xs">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+                
+                <div className="flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-xl bg-royal text-white font-extrabold flex items-center justify-center text-sm">
+                    THÁI
+                  </div>
+                  <div>
+                    <div className="font-extrabold text-white text-sm">ĐỒNG HÀNH HỌC TIẾNG THÁI</div>
+                    <div className="text-[10px] text-slate-500">Cộng đồng Thái Dễ Học © 2026</div>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-center gap-6 text-slate-400 font-medium">
+                  <a href="https://www.facebook.com/groups/thaidehoc" target="_blank" rel="noreferrer" className="hover:text-white transition-colors">Facebook Group</a>
+                  <a href="https://www.facebook.com/chuvancong" target="_blank" rel="noreferrer" className="hover:text-white transition-colors">Founder Thái Dễ Học</a>
+                  <button onClick={() => scrollToSection('commitment')} className="hover:text-white transition-colors">Chính sách hoàn tiền</button>
+                  <button onClick={() => scrollToSection('register')} className="hover:text-white transition-colors">Đăng ký tham gia</button>
+                </div>
+
+              </div>
+            </footer>
+
+            {/* Notification Toast */}
+            {notificationMsg && (
+              <div className="fixed bottom-6 right-6 z-50 bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-2xl border border-slate-800 text-xs font-semibold flex items-center gap-3 animate-in fade-in duration-300">
+                <Icon name="info" className="w-4 h-4 text-warmYellow" />
+                <span>{notificationMsg}</span>
+              </div>
+            )}
+
+            {}
+            {/* Floating Navigation Dock */}
+            <div className="fixed bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-40 max-w-[95vw] sm:max-w-max">
+              <nav className="bg-slate-950/90 backdrop-blur-xl border border-slate-800 p-1.5 sm:p-2 rounded-full shadow-2xl flex items-center gap-1 overflow-x-auto scrollbar-none max-w-full">
+                {navItems.map((item) => {
+                  const isActive = activeSection === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      onClick={() => scrollToSection(item.id)}
+                      className={`flex items-center gap-2 px-3 py-2 rounded-full text-xs font-bold transition-all duration-300 whitespace-nowrap shrink-0 ${
+                        isActive
+                          ? 'bg-royal text-white shadow-lg shadow-blue-500/30 scale-105'
+                          : 'text-slate-400 hover:text-white hover:bg-white/10'
+                      }`}
+                      title={item.label}
+                    >
+                      <Icon name={item.icon} className={`w-4 h-4 ${isActive ? 'text-white' : 'text-slate-400'}`} />
+                      <span className={`${isActive ? 'inline' : 'hidden md:inline'}`}>{item.label}</span>
+                    </button>
+                  );
+                })}
+              </nav>
+            </div>
+
+            {/* Registration Modal with VPBank Details */}
+            {isRegisteredModalOpen && (
+              <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-in fade-in duration-200">
+                <div className="bg-white rounded-3xl p-8 max-w-md w-full shadow-2xl space-y-5 text-center relative border border-slate-100">
+                  <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto text-2xl font-bold">
+                    <Icon name="check-circle-2" className="w-10 h-10" />
+                  </div>
+
+                  <div className="space-y-2">
+                    <h3 className="text-2xl font-extrabold text-navy">XÁC NHẬN ĐĂNG KÝ!</h3>
+                    <p className="text-xs text-slate-600">
+                      Chào mừng <strong>{formData.fullName}</strong> đã gia nhập chương trình <strong>ĐỒNG HÀNH HỌC TIẾNG THÁI</strong>!
+                    </p>
+                  </div>
+
+                  <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-left space-y-2 text-xs text-slate-700">
+                    <div className="font-bold text-slate-900 border-b border-slate-200 pb-2 flex justify-between items-center">
+                      <span>Thông tin chuyển khoản VPBank:</span>
+                      <span className="text-royal font-mono text-[11px]">VPBank</span>
+                    </div>
+                    <p>• Khoản cam kết: <strong className="text-royal">199.000 VNĐ</strong></p>
+                    <p>• Ngân hàng: <strong className="text-slate-900">VPBank (Ngân hàng TMCP Việt Nam Thịnh Vượng)</strong></p>
+                    <p>• Số tài khoản: <strong className="text-slate-900 font-mono text-sm">658666886</strong></p>
+                    <p>• Tên chủ tài khoản: <strong className="text-slate-900">CHU VAN CONG</strong></p>
+                    <p>• Nội dung chuyển khoản: <strong className="text-emerald-700 font-mono bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">CAMKET K1 {formData.phone}</strong></p>
+                  </div>
+
+                  <div className="space-y-2">
+                    <a 
+                      href="https://www.facebook.com/groups/thaidehoc" 
+                      target="_blank" 
+                      rel="noreferrer"
+                      className="w-full py-3 rounded-xl bg-blue-50 text-royal font-bold text-xs border border-blue-200 hover:bg-blue-100 transition-colors flex items-center justify-center gap-2"
+                    >
+                      <Icon name="users" className="w-4 h-4" /> Tham gia Group Facebook
+                    </a>
+
+                    <button 
+                      onClick={() => setIsRegisteredModalOpen(false)}
+                      className="w-full py-3 rounded-xl bg-royal text-white font-bold text-sm shadow-md hover:bg-blue-700 transition-colors"
+                    >
+                      ĐÃ HIỂU, TÔI CAM KẾT HÀNH ĐỘNG NGAY
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+
+          </div>
+        );
+      }
+
+      const root = ReactDOM.createRoot(document.getElementById('root'));
+      root.render(<App />);
+    </script>
+</body>
+</html>
