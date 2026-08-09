@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Học Tiếng Thái A1 - Giới Thiệu Bản Thân Tự Nhiên</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://googleapis.com" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        .font-thai {
+            font-family: 'Sarabun', sans-serif;
+        }
+        .bg-duo-green { background-color: #58cc02; }
+        .text-duo-green { color: #58cc02; }
+        .border-duo-green { border-color: #58cc02; }
+        .hover\:bg-duo-green-dark:hover { background-color: #46a302; }
+        
+        .bg-duo-blue { background-color: #1cb0f6; }
+        .text-duo-blue { color: #1cb0f6; }
+        
+        .speaking-active {
+            animation: pulse-ring 1.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+            border-color: #f59e0b !important;
+            background-color: #fef3c7 !important;
+        }
+        
+        @keyframes pulse-ring {
+            0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(245, 158, 11, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        
+        /* Smooth tab transition */
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation Header -->
+    <header class="sticky top-0 z-50 bg-white border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo & Title -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center text-white font-bold text-xl shadow-md">
+                        🇹🇭
+                    </div>
+                    <div>
+                        <h1 class="font-bold text-lg text-slate-800 leading-tight">Thái Dễ Học</h1>
+                        <p class="text-xs text-emerald-600 font-medium">Luyện Nói Chủ Đề 01: Giới Thiệu Bản Thân (A1)</p>
+                    </div>
+                </div>
+
+                <!-- Voice & Settings Toolbar -->
+                <div class="flex items-center gap-3">
+                    <!-- Gender Switcher -->
+                    <div class="bg-slate-100 p-1 rounded-xl flex items-center text-xs font-semibold">
+                        <button id="btn-male" onclick="setGender('male')" class="px-3 py-1.5 rounded-lg bg-white text-emerald-600 shadow-sm transition-all flex items-center gap-1">
+                            <i class="fa-solid fa-mars"></i> Nam (ครับ)
+                        </button>
+                        <button id="btn-female" onclick="setGender('female')" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition-all flex items-center gap-1">
+                            <i class="fa-solid fa-venus"></i> Nữ (ค่ะ)
+                        </button>
+                    </div>
+
+                    <!-- Speed Toggle -->
+                    <button id="btn-speed" onclick="toggleSpeed()" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl transition-all flex items-center gap-1.5" title="Tốc độ đọc tiếng Thái">
+                        <i class="fa-solid fa-gauge-high text-emerald-500"></i>
+                        <span id="speed-label">1.0x</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Navigation Tabs -->
+    <nav class="bg-white border-b border-slate-200 overflow-x-auto">
+        <div class="max-w-7xl mx-auto px-4 flex gap-1 sm:gap-2">
+            <button onclick="switchTab('overview')" class="tab-btn px-4 py-3 text-sm font-semibold border-b-2 border-emerald-500 text-emerald-600 whitespace-nowrap flex items-center gap-2" id="tab-overview">
+                <i class="fa-solid fa-compass"></i> Tổng Quan
+            </button>
+            <button onclick="switchTab('generator')" class="tab-btn px-4 py-3 text-sm font-semibold border-b-2 border-transparent text-slate-600 hover:text-emerald-600 whitespace-nowrap flex items-center gap-2" id="tab-generator">
+                <i class="fa-solid fa-wand-magic-sparkles text-amber-500"></i> Tạo Bài Nói Của Bạn
+            </button>
+            <button onclick="switchTab('vocab')" class="tab-btn px-4 py-3 text-sm font-semibold border-b-2 border-transparent text-slate-600 hover:text-emerald-600 whitespace-nowrap flex items-center gap-2" id="tab-vocab">
+                <i class="fa-solid fa-book-open"></i> Từ Vựng Bắt Buộc
+            </button>
+            <button onclick="switchTab('grammar')" class="tab-btn px-4 py-3 text-sm font-semibold border-b-2 border-transparent text-slate-600 hover:text-emerald-600 whitespace-nowrap flex items-center gap-2" id="tab-grammar">
+                <i class="fa-solid fa-layer-group"></i> Ngữ Pháp (7 Cấu Trúc)
+            </button>
+            <button onclick="switchTab('dialogue')" class="tab-btn px-4 py-3 text-sm font-semibold border-b-2 border-transparent text-slate-600 hover:text-emerald-600 whitespace-nowrap flex items-center gap-2" id="tab-dialogue">
+                <i class="fa-solid fa-comments"></i> Hội Thoại Mẫu
+            </button>
+            <button onclick="switchTab('reflex')" class="tab-btn px-4 py-3 text-sm font-semibold border-b-2 border-transparent text-slate-600 hover:text-emerald-600 whitespace-nowrap flex items-center gap-2" id="tab-reflex">
+                <i class="fa-solid fa-bolt text-yellow-500"></i> Câu Hỏi & Phản Xạ
+            </button>
+            <button onclick="switchTab('quiz')" class="tab-btn px-4 py-3 text-sm font-semibold border-b-2 border-transparent text-slate-600 hover:text-emerald-600 whitespace-nowrap flex items-center gap-2" id="tab-quiz">
+                <i class="fa-solid fa-pen-to-square"></i> Luyện Tập & Quizzes
+            </button>
+        </div>
+    </nav>
+
+    <!-- App Content Wrapper -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8">
+
+        <!-- SECTION 1: OVERVIEW & CORE OUTPUT -->
+        <div id="content-overview" class="tab-content active space-y-6">
+            <!-- Hero Banner -->
+            <div class="bg-gradient-to-r from-emerald-500 via-teal-600 to-cyan-600 rounded-3xl p-6 sm:p-8 text-white shadow-lg relative overflow-hidden">
+                <div class="absolute -right-10 -bottom-10 opacity-20 text-9xl font-thai font-bold">
+                    สวัสดี
+                </div>
+                <div class="relative z-10 max-w-2xl">
+                    <span class="inline-block px-3 py-1 bg-white/20 backdrop-blur-md rounded-full text-xs font-semibold mb-3">
+                        🎯 Trình Độ A1 • 45 - 60 Phút
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mb-3">Chủ Đề 01: Giới Thiệu Bản Thân Tự Nhiên</h2>
+                    <p class="text-emerald-50 text-sm sm:text-base mb-6">
+                        Mục tiêu: Làm chủ đoạn giới thiệu bản thân 5-8 câu tiếng Thái đơn giản, tự nhiên và trôi chảy. Bấm vào bất kỳ icon loa nào để nghe phát âm giọng chuẩn!
+                    </p>
+                    <div class="flex flex-wrap gap-3">
+                        <button onclick="switchTab('generator')" class="px-5 py-2.5 bg-white text-emerald-700 font-bold rounded-2xl shadow-md hover:bg-emerald-50 transition-all flex items-center gap-2 text-sm">
+                            <i class="fa-solid fa-sparkles text-amber-500"></i> Thực Hành Tạo Đoạn Giới Thiệu
+                        </button>
+                        <button onclick="speakParagraph('sample-intro-text')" class="px-5 py-2.5 bg-emerald-700/60 hover:bg-emerald-700 backdrop-blur-md text-white font-bold rounded-2xl border border-white/20 transition-all flex items-center gap-2 text-sm">
+                            <i class="fa-solid fa-volume-high"></i> Nghe Mẫu Tới Lần Đầu
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Objectives Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold text-xl shrink-0">
+                        1
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-800 text-sm mb-1">Mục Tiêu Bài Học</h3>
+                        <p class="text-xs text-slate-600">Nói tên, quốc tịch, nơi sống, nghề nghiệp, sở thích & lý do học tiếng Thái trong 15 phút luyện tập.</p>
+                    </div>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center font-bold text-xl shrink-0">
+                        2
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-800 text-sm mb-1">Thứ Tự Ưu Tiên</h3>
+                        <p class="text-xs text-slate-600 font-semibold text-emerald-600">NÓI ĐƯỢC ➔ NÓI ĐỦ Ý ➔ NÓI TỰ NHIÊN ➔ NÓI CHÍNH XÁC</p>
+                    </div>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center font-bold text-xl shrink-0">
+                        3
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-800 text-sm mb-1">Nguyên Tắc Sửa Lỗi</h3>
+                        <p class="text-xs text-slate-600">Không sửa liên tục. Mỗi lượt sửa tối đa 1 lỗi từ vựng, 1 lỗi cấu trúc và 1 điểm tự nhiên.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sample Output Section -->
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-6">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full">Sản phẩm đầu ra bắt buộc</span>
+                        <h3 class="text-xl font-bold text-slate-800 mt-1">Đoạn Văn Mẫu Giới Thiệu Bản Thân</h3>
+                    </div>
+                    <button onclick="speakParagraph('sample-intro-text')" class="px-4 py-2 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl font-semibold shadow transition-all flex items-center gap-2 text-sm">
+                        <i class="fa-solid fa-play"></i> Phát Toàn Bài
+                    </button>
+                </div>
+
+                <div id="sample-intro-text" class="space-y-4">
+                    <!-- Line 1 -->
+                    <div class="p-3 sm:p-4 rounded-xl hover:bg-slate-50 transition-all border border-transparent hover:border-slate-200 flex items-center justify-between group">
+                        <div>
+                            <p class="font-thai text-xl sm:text-2xl text-slate-800 font-medium line-thai">สวัสดีครับ ผมชื่อนามครับ</p>
+                            <p class="text-xs text-slate-500 mt-1">Xin chào, tôi tên là Nam.</p>
+                        </div>
+                        <button onclick="speakThai(this.getAttribute('data-text'))" data-text="สวัสดีครับ ผมชื่อนามครับ" class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 hover:bg-emerald-500 hover:text-white transition-all flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-volume-high"></i>
+                        </button>
+                    </div>
+
+                    <!-- Line 2 -->
+                    <div class="p-3 sm:p-4 rounded-xl hover:bg-slate-50 transition-all border border-transparent hover:border-slate-200 flex items-center justify-between group">
+                        <div>
+                            <p class="font-thai text-xl sm:text-2xl text-slate-800 font-medium line-thai">ผมเป็นคนเวียดนามครับ</p>
+                            <p class="text-xs text-slate-500 mt-1">Tôi là người Việt Nam.</p>
+                        </div>
+                        <button onclick="speakThai(this.getAttribute('data-text'))" data-text="ผมเป็นคนเวียดนามครับ" class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 hover:bg-emerald-500 hover:text-white transition-all flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-volume-high"></i>
+                        </button>
+                    </div>
+
+                    <!-- Line 3 -->
+                    <div class="p-3 sm:p-4 rounded-xl hover:bg-slate-50 transition-all border border-transparent hover:border-slate-200 flex items-center justify-between group">
+                        <div>
+                            <p class="font-thai text-xl sm:text-2xl text-slate-800 font-medium line-thai">ตอนนี้ผมอยู่ที่เวียดนาม</p>
+                            <p class="text-xs text-slate-500 mt-1">Hiện tại tôi đang ở Việt Nam.</p>
+                        </div>
+                        <button onclick="speakThai(this.getAttribute('data-text'))" data-text="ตอนนี้ผมอยู่ที่เวียดนาม" class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 hover:bg-emerald-500 hover:text-white transition-all flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-volume-high"></i>
+                        </button>
+                    </div>
+
+                    <!-- Line 4 -->
+                    <div class="p-3 sm:p-4 rounded-xl hover:bg-slate-50 transition-all border border-transparent hover:border-slate-200 flex items-center justify-between group">
+                        <div>
+                            <p class="font-thai text-xl sm:text-2xl text-slate-800 font-medium line-thai">ผมทำงานด้านทรัพยากรบุคคลครับ</p>
+                            <p class="text-xs text-slate-500 mt-1">Tôi làm trong lĩnh vực nhân sự (HR).</p>
+                        </div>
+                        <button onclick="speakThai(this.getAttribute('data-text'))" data-text="ผมทำงานด้านทรัพยากรบุคคลครับ" class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 hover:bg-emerald-500 hover:text-white transition-all flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-volume-high"></i>
+                        </button>
+                    </div>
+
+                    <!-- Line 5 -->
+                    <div class="p-3 sm:p-4 rounded-xl hover:bg-slate-50 transition-all border border-transparent hover:border-slate-200 flex items-center justify-between group">
+                        <div>
+                            <p class="font-thai text-xl sm:text-2xl text-slate-800 font-medium line-thai">เวลาว่างผมชอบอ่านหนังสือและเรียนภาษาไทย</p>
+                            <p class="text-xs text-slate-500 mt-1">Lúc rảnh tôi thích đọc sách và học tiếng Thái.</p>
+                        </div>
+                        <button onclick="speakThai(this.getAttribute('data-text'))" data-text="เวลาว่างผมชอบอ่านหนังสือและเรียนภาษาไทย" class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 hover:bg-emerald-500 hover:text-white transition-all flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-volume-high"></i>
+                        </button>
+                    </div>
+
+                    <!-- Line 6 -->
+                    <div class="p-3 sm:p-4 rounded-xl hover:bg-slate-50 transition-all border border-transparent hover:border-slate-200 flex items-center justify-between group">
+                        <div>
+                            <p class="font-thai text-xl sm:text-2xl text-slate-800 font-medium line-thai">ผมเรียนภาษาไทยเพราะอยากคุยกับคนไทยได้คล่องขึ้น</p>
+                            <p class="text-xs text-slate-500 mt-1">Tôi học tiếng Thái vì muốn nói chuyện với người Thái trôi chảy hơn.</p>
+                        </div>
+                        <button onclick="speakThai(this.getAttribute('data-text'))" data-text="ผมเรียนภาษาไทยเพราะอยากคุยกับคนไทยได้คล่องขึ้น" class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 hover:bg-emerald-500 hover:text-white transition-all flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-volume-high"></i>
+                        </button>
+                    </div>
+
+                    <!-- Line 7 -->
+                    <div class="p-3 sm:p-4 rounded-xl hover:bg-slate-50 transition-all border border-transparent hover:border-slate-200 flex items-center justify-between group">
+                        <div>
+                            <p class="font-thai text-xl sm:text-2xl text-slate-800 font-medium line-thai">ยินดีที่ได้รู้จักครับ</p>
+                            <p class="text-xs text-slate-500 mt-1">Rất vui được làm quen với bạn.</p>
+                        </div>
+                        <button onclick="speakThai(this.getAttribute('data-text'))" data-text="ยินดีที่ได้รู้จักครับ" class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 hover:bg-emerald-500 hover:text-white transition-all flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-volume-high"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 2: INTRO GENERATOR -->
+        <div id="content-generator" class="tab-content space-y-6">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                <div class="max-w-2xl mb-6">
+                    <h2 class="text-2xl font-bold text-slate-800">Công Cụ Tạo Bài Giới Thiệu Cá Nhân</h2>
+                    <p class="text-sm text-slate-600 mt-1">Điền thông tin thực tế của bạn bên dưới để tạo đoạn văn nói tiếng Thái chuẩn xác kèm phát âm tự động!</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Tên của bạn</label>
+                        <input type="text" id="gen-name" value="Nam" placeholder="Ví dụ: Nam, Lan, Minh..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-sm">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Nơi ở hiện tại</label>
+                        <input type="text" id="gen-city" value="ฮานอย" placeholder="ฮานอย (Hà Nội), กรุงเทพฯ (Bangkok)..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-sm">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Lĩnh vực công việc</label>
+                        <select id="gen-job" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-sm">
+                            <option value="ทรัพยากรบุคคล">Nhân sự (ทรัพยากรบุคคล)</option>
+                            <option value="การตลาด">Marketing (การตลาด)</option>
+                            <option value="การเงิน">Tài chính (การเงิน)</option>
+                            <option value="บัญชี">Kế toán (บัญชี)</option>
+                            <option value="การขาย">Bán hàng (การขาย)</option>
+                            <option value="การศึกษา">Giáo dục (การศึกษา)</option>
+                            <option value="เทคโนโลยีสารสนเทศ">Công nghệ thông tin (เทคโนโลยีสารสนเทศ)</option>
+                            <option value="บริหาร">Quản lý (บริหาร)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Sở thích lúc rảnh</label>
+                        <select id="gen-hobby" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-sm">
+                            <option value="อ่านหนังสือ">Đọc sách (อ่านหนังสือ)</option>
+                            <option value="ดูหนัง">Xem phim (ดูหนัง)</option>
+                            <option value="ฟังเพลง">Nghe nhạc (ฟังเพลง)</option>
+                            <option value="เล่นกีฬา">Tập thể thao (เล่นกีฬา)</option>
+                            <option value="ท่องเที่ยว">Du lịch (ท่องเที่ยว)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="flex gap-3">
+                    <button onclick="generateCustomIntro()" class="px-6 py-3 bg-emerald-500 hover:bg-emerald-600 text-white font-bold rounded-xl shadow-md transition-all text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Tạo Bài Nói Của Tôi
+                    </button>
+                </div>
+
+                <!-- Custom Intro Output Display -->
+                <div class="mt-8 pt-6 border-t border-slate-200">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-bold text-lg text-slate-800">Bài Nói Hoàn Chỉnh Của Bạn:</h3>
+                        <div class="flex gap-2">
+                            <button onclick="speakParagraph('custom-intro-box')" class="px-4 py-2 bg-emerald-100 text-emerald-700 hover:bg-emerald-200 font-semibold rounded-xl text-xs transition-all flex items-center gap-1.5">
+                                <i class="fa-solid fa-volume-high"></i> Phát Âm Toàn Bài
+                            </button>
+                            <button onclick="copyToClipboard('custom-intro-box')" class="px-4 py-2 bg-slate-100 text-slate-700 hover:bg-slate-200 font-semibold rounded-xl text-xs transition-all flex items-center gap-1.5">
+                                <i class="fa-solid fa-copy"></i> Sao Chép Text
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="custom-intro-box" class="bg-amber-50/60 border border-amber-200/80 rounded-2xl p-6 font-thai text-xl text-slate-800 leading-relaxed space-y-2">
+                        <!-- Dynamically generated script will be placed here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 3: VOCABULARY GROUPS -->
+        <div id="content-vocab" class="tab-content space-y-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-800">Từ Vựng Bắt Buộc (27 Từ)</h2>
+                    <p class="text-sm text-slate-600">Phân chia theo 5 nhóm chủ đề quan trọng cho buổi học đầu tiên</p>
+                </div>
+                <div class="relative w-64 hidden sm:block">
+                    <input type="text" id="vocab-search" onkeyup="filterVocab()" placeholder="Tìm từ vựng..." class="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-slate-400 text-xs"></i>
+                </div>
+            </div>
+
+            <!-- Group 1: Chào hỏi & Làm quen -->
+            <div class="vocab-group bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                <h3 class="font-bold text-emerald-600 text-base mb-4 flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center text-xs">1</span>
+                    Nhóm 1: Chào Hỏi & Làm Quen
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="vocab-card p-3 rounded-xl bg-slate-50 hover:bg-emerald-50/50 border border-slate-200/60 transition-all flex items-center justify-between">
+                        <div>
+                            <span class="font-thai text-lg font-semibold text-slate-800">สวัสดีครับ / สวัสดีค่ะ</span>
+                            <p class="text-xs text-slate-500">Xin chào</p>
+                        </div>
+                        <button onclick="speakThai('สวัสดีครับ')" class="w-8 h-8 rounded-lg bg-white text-emerald-600 border border-slate-200 hover:bg-emerald-500 hover:text-white transition-all flex items-center justify-center">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                    </div>
+
+                    <div class="vocab-card p-3 rounded-xl bg-slate-50 hover:bg-emerald-50/50 border border-slate-200/60 transition-all flex items-center justify-between">
+                        <div>
+                            <span class="font-thai text-lg font-semibold text-slate-800">ชื่อ</span>
+                            <p class="text-xs text-slate-500">Tên</p>
+                        </div>
+                        <button onclick="speakThai('ชื่อ')" class="w-8 h-8 rounded-lg bg-white text-emerald-600 border border-slate-200 hover:bg-emerald-500 hover:text-white transition-all flex items-center justify-center">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                    </div>
+
+                    <div class="vocab-card p-3 rounded-xl bg-slate-50 hover:bg-emerald-50/50 border border-slate-200/60 transition-all flex items-center justify-between">
+                        <div>
+                            <span class="font-thai text-lg font-semibold text-slate-800">ยินดีที่ได้รู้จัก</span>
+                            <p class="text-xs text-slate-500">Rất vui được làm quen</p>
+                        </div>
+                        <button onclick="speakThai('ยินดีที่ได้รู้จัก')" class="w-8 h-8 rounded-lg bg-white text-emerald-600 border border-slate-200 hover:bg-emerald-500 hover:text-white transition-all flex items-center justify-center">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                    </div>
+
+                    <div class="vocab-card p-3 rounded-xl bg-slate-50 hover:bg-emerald-50/50 border border-slate-200/60 transition-all flex items-center justify-between">
+                        <div>
+                            <span class="font-thai text-lg font-semibold text-slate-800">แล้วคุณล่ะ</span>
+                            <p class="text-xs text-slate-500">Còn bạn thì sao? (Cụm duy trì hội thoại)</p>
+                        </div>
+                        <button onclick="speakThai('แล้วคุณล่ะ')" class="w-8 h-8 rounded-lg bg-white text-emerald-600 border border-slate-200 hover:bg-emerald-500 hover:text-white transition-all flex items-center justify-center">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Group 2: Quốc tịch & Nơi ở -->
+            <div class="vocab-group bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                <h3 class="font-bold text-blue-600 text-base mb-4 flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center text-xs">2</span>
+                    Nhóm 2: Quốc Tịch & Nơi Ở
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="vocab-card p-3 rounded-xl bg-slate-50 hover:bg-blue-50/50 border border-slate-200/60 transition-all flex items-center justify-between">
+                        <div>
+                            <span class="font-thai text-lg font-semibold text-slate-800">เป็นคน...</span>
+                            <p class="text-xs text-slate-500">Là người...</p>
+                        </div>
+                        <button onclick="speakThai('เป็นคน')" class="w-8 h-8 rounded-lg bg-white text-blue-600 border border-slate-200 hover:bg-blue-500 hover:text-white transition-all flex items-center justify-center">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                    </div>
+
+                    <div class="vocab-card p-3 rounded-xl bg-slate-50 hover:bg-blue-50/50 border border-slate-200/60 transition-all flex items-center justify-between">
+                        <div>
+                            <span class="font-thai text-lg font-semibold text-slate-800">ประเทศ</span>
+                            <p class="text-xs text-slate-500">Đất nước, quốc gia</p>
+                        </div>
+                        <button onclick="speakThai('ประเทศ')" class="w-8 h-8 rounded-lg bg-white text-blue-600 border border-slate-200 hover:bg-blue-500 hover:text-white transition-all flex items-center justify-center">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                    </div>
+
+                    <div class="vocab-card p-3 rounded-xl bg-slate-50 hover:bg-blue-50/50 border border-slate-200/60 transition-all flex items-center justify-between">
+                        <div>
+                            <span class="font-thai text-lg font-semibold text-slate-800">มาจาก</span>
+                            <p class="text-xs text-slate-500">Đến từ</p>
+                        </div>
+                        <button onclick="speakThai('มาจาก')" class="w-8 h-8 rounded-lg bg-white text-blue-600 border border-slate-200 hover:bg-blue-500 hover:text-white transition-all flex items-center justify-center">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                    </div>
+
+                    <div class="vocab-card p-3 rounded-xl bg-slate-50 hover:bg-blue-50/50 border border-slate-200/60 transition-all flex items-center justify-between">
+                        <div>
+                            <span class="font-thai text-lg font-semibold text-slate-800">อยู่ที่</span>
+                            <p class="text-xs text-slate-500">Ở tại</p>
+                        </div>
+                        <button onclick="speakThai('อยู่ที่')" class="w-8 h-8 rounded-lg bg-white text-blue-600 border border-slate-200 hover:bg-blue-500 hover:text-white transition-all flex items-center justify-center">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                    </div>
+
+                    <div class="vocab-card p-3 rounded-xl bg-slate-50 hover:bg-blue-50/50 border border-slate-200/60 transition-all flex items-center justify-between">
+                        <div>
+                            <span class="font-thai text-lg font-semibold text-slate-800">ตอนนี้</span>
+                            <p class="text-xs text-slate-500">Hiện tại, bây giờ</p>
+                        </div>
+                        <button onclick="speakThai('ตอนนี้')" class="w-8 h-8 rounded-lg bg-white text-blue-600 border border-slate-200 hover:bg-blue-500 hover:text-white transition-all flex items-center justify-center">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Group 3: Công việc -->
+            <div class="vocab-group bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                <h3 class="font-bold text-amber-600 text-base mb-4 flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center text-xs">3</span>
+                    Nhóm 3: Công Việc
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="vocab-card p-3 rounded-xl bg-slate-50 hover:bg-amber-50/50 border border-slate-200/60 transition-all flex items-center justify-between">
+                        <div>
+                            <span class="font-thai text-lg font-semibold text-slate-800">ทำงาน</span>
+                            <p class="text-xs text-slate-500">Làm việc</p>
+                        </div>
+                        <button onclick="speakThai('ทำงาน')" class="w-8 h-8 rounded-lg bg-white text-amber-600 border border-slate-200 hover:bg-amber-500 hover:text-white transition-all flex items-center justify-center">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                    </div>
+
+                    <div class="vocab-card p-3 rounded-xl bg-slate-50 hover:bg-amber-50/50 border border-slate-200/60 transition-all flex items-center justify-between">
+                        <div>
+                            <span class="font-thai text-lg font-semibold text-slate-800">ทำงานด้าน...</span>
+                            <p class="text-xs text-slate-500">Làm trong lĩnh vực...</p>
+                        </div>
+                        <button onclick="speakThai('ทำงานด้าน')" class="w-8 h-8 rounded-lg bg-white text-amber-600 border border-slate-200 hover:bg-amber-500 hover:text-white transition-all flex items-center justify-center">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                    </div>
+
+                    <div class="vocab-card p-3 rounded-xl bg-slate-50 hover:bg-amber-50/50 border border-slate-200/60 transition-all flex items-center justify-between">
+                        <div>
+                            <span class="font-thai text-lg font-semibold text-slate-800">บริษัท</span>
+                            <p class="text-xs text-slate-500">Công ty</p>
+                        </div>
+                        <button onclick="speakThai('บริษัท')" class="w-8 h-8 rounded-lg bg-white text-amber-600 border border-slate-200 hover:bg-amber-500 hover:text-white transition-all flex items-center justify-center">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                    </div>
+
+                    <div class="vocab-card p-3 rounded-xl bg-slate-50 hover:bg-amber-50/50 border border-slate-200/60 transition-all flex items-center justify-between">
+                        <div>
+                            <span class="font-thai text-lg font-semibold text-slate-800">อาชีพ</span>
+                            <p class="text-xs text-slate-500">Nghề nghiệp</p>
+                        </div>
+                        <button onclick="speakThai('อาชีพ')" class="w-8 h-8 rounded-lg bg-white text-amber-600 border border-slate-200 hover:bg-amber-500 hover:text-white transition-all flex items-center justify-center">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Group 4: Sở thích -->
+            <div class="vocab-group bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                <h3 class="font-bold text-purple-600 text-base mb-4 flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-lg bg-purple-100 text-purple-600 flex items-center justify-center text-xs">4</span>
+                    Nhóm 4: Sở Thích
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="vocab-card p-3 rounded-xl bg-slate-50 hover:bg-purple-50/50 border border-slate-200/60 transition-all flex items-center justify-between">
+                        <div>
+                            <span class="font-thai text-lg font-semibold text-slate-800">ชอบ</span>
+                            <p class="text-xs text-slate-500">Thích</p>
+                        </div>
+                        <button onclick="speakThai('ชอบ')" class="w-8 h-8 rounded-lg bg-white text-purple-600 border border-slate-200 hover:bg-purple-500 hover:text-white transition-all flex items-center justify-center">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                    </div>
+
+                    <div class="vocab-card p-3 rounded-xl bg-slate-50 hover:bg-purple-50/50 border border-slate-200/60 transition-all flex items-center justify-between">
+                        <div>
+                            <span class="font-thai text-lg font-semibold text-slate-800">เวลาว่าง</span>
+                            <p class="text-xs text-slate-500">Thời gian rảnh</p>
+                        </div>
+                        <button onclick="speakThai('เวลาว่าง')" class="w-8 h-8 rounded-lg bg-white text-purple-600 border border-slate-200 hover:bg-purple-500 hover:text-white transition-all flex items-center justify-center">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                    </div>
+
+                    <div class="vocab-card p-3 rounded-xl bg-slate-50 hover:bg-purple-50/50 border border-slate-200/60 transition-all flex items-center justify-between">
+                        <div>
+                            <span class="font-thai text-lg font-semibold text-slate-800">อ่านหนังสือ</span>
+                            <p class="text-xs text-slate-500">Đọc sách</p>
+                        </div>
+                        <button onclick="speakThai('อ่านหนังสือ')" class="w-8 h-8 rounded-lg bg-white text-purple-600 border border-slate-200 hover:bg-purple-500 hover:text-white transition-all flex items-center justify-center">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                    </div>
+
+                    <div class="vocab-card p-3 rounded-xl bg-slate-50 hover:bg-purple-50/50 border border-slate-200/60 transition-all flex items-center justify-between">
+                        <div>
+                            <span class="font-thai text-lg font-semibold text-slate-800">ดูหนัง</span>
+                            <p class="text-xs text-slate-500">Xem phim</p>
+                        </div>
+                        <button onclick="speakThai('ดูหนัง')" class="w-8 h-8 rounded-lg bg-white text-purple-600 border border-slate-200 hover:bg-purple-500 hover:text-white transition-all flex items-center justify-center">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                    </div>
+
+                    <div class="vocab-card p-3 rounded-xl bg-slate-50 hover:bg-purple-50/50 border border-slate-200/60 transition-all flex items-center justify-between">
+                        <div>
+                            <span class="font-thai text-lg font-semibold text-slate-800">ฟังเพลง</span>
+                            <p class="text-xs text-slate-500">Nghe nhạc</p>
+                        </div>
+                        <button onclick="speakThai('ฟังเพลง')" class="w-8 h-8 rounded-lg bg-white text-purple-600 border border-slate-200 hover:bg-purple-500 hover:text-white transition-all flex items-center justify-center">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                    </div>
+
+                    <div class="vocab-card p-3 rounded-xl bg-slate-50 hover:bg-purple-50/50 border border-slate-200/60 transition-all flex items-center justify-between">
+                        <div>
+                            <span class="font-thai text-lg font-semibold text-slate-800">เล่นกีฬา</span>
+                            <p class="text-xs text-slate-500">Chơi thể thao</p>
+                        </div>
+                        <button onclick="speakThai('เล่นกีฬา')" class="w-8 h-8 rounded-lg bg-white text-purple-600 border border-slate-200 hover:bg-purple-500 hover:text-white transition-all flex items-center justify-center">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                    </div>
+
+                    <div class="vocab-card p-3 rounded-xl bg-slate-50 hover:bg-purple-50/50 border border-slate-200/60 transition-all flex items-center justify-between">
+                        <div>
+                            <span class="font-thai text-lg font-semibold text-slate-800">ท่องเที่ยว</span>
+                            <p class="text-xs text-slate-500">Du lịch</p>
+                        </div>
+                        <button onclick="speakThai('ท่องเที่ยว')" class="w-8 h-8 rounded-lg bg-white text-purple-600 border border-slate-200 hover:bg-purple-500 hover:text-white transition-all flex items-center justify-center">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Group 5: Mục tiêu học -->
+            <div class="vocab-group bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                <h3 class="font-bold text-rose-600 text-base mb-4 flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center text-xs">5</span>
+                    Nhóm 5: Mục Tiêu Học Tiếng Thái
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="vocab-card p-3 rounded-xl bg-slate-50 hover:bg-rose-50/50 border border-slate-200/60 transition-all flex items-center justify-between">
+                        <div>
+                            <span class="font-thai text-lg font-semibold text-slate-800">เรียนภาษาไทย</span>
+                            <p class="text-xs text-slate-500">Học tiếng Thái</p>
+                        </div>
+                        <button onclick="speakThai('เรียนภาษาไทย')" class="w-8 h-8 rounded-lg bg-white text-rose-600 border border-slate-200 hover:bg-rose-500 hover:text-white transition-all flex items-center justify-center">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                    </div>
+
+                    <div class="vocab-card p-3 rounded-xl bg-slate-50 hover:bg-rose-50/50 border border-slate-200/60 transition-all flex items-center justify-between">
+                        <div>
+                            <span class="font-thai text-lg font-semibold text-slate-800">เพราะ</span>
+                            <p class="text-xs text-slate-500">Bởi vì</p>
+                        </div>
+                        <button onclick="speakThai('เพราะ')" class="w-8 h-8 rounded-lg bg-white text-rose-600 border border-slate-200 hover:bg-rose-500 hover:text-white transition-all flex items-center justify-center">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                    </div>
+
+                    <div class="vocab-card p-3 rounded-xl bg-slate-50 hover:bg-rose-50/50 border border-slate-200/60 transition-all flex items-center justify-between">
+                        <div>
+                            <span class="font-thai text-lg font-semibold text-slate-800">อยาก</span>
+                            <p class="text-xs text-slate-500">Muốn</p>
+                        </div>
+                        <button onclick="speakThai('อยาก')" class="w-8 h-8 rounded-lg bg-white text-rose-600 border border-slate-200 hover:bg-rose-500 hover:text-white transition-all flex items-center justify-center">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                    </div>
+
+                    <div class="vocab-card p-3 rounded-xl bg-slate-50 hover:bg-rose-50/50 border border-slate-200/60 transition-all flex items-center justify-between">
+                        <div>
+                            <span class="font-thai text-lg font-semibold text-slate-800">คุยกับคนไทย</span>
+                            <p class="text-xs text-slate-500">Nói chuyện với người Thái</p>
+                        </div>
+                        <button onclick="speakThai('คุยกับคนไทย')" class="w-8 h-8 rounded-lg bg-white text-rose-600 border border-slate-200 hover:bg-rose-500 hover:text-white transition-all flex items-center justify-center">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                    </div>
+
+                    <div class="vocab-card p-3 rounded-xl bg-slate-50 hover:bg-rose-50/50 border border-slate-200/60 transition-all flex items-center justify-between">
+                        <div>
+                            <span class="font-thai text-lg font-semibold text-slate-800">คล่องขึ้น</span>
+                            <p class="text-xs text-slate-500">Trôi chảy hơn</p>
+                        </div>
+                        <button onclick="speakThai('คล่องขึ้น')" class="w-8 h-8 rounded-lg bg-white text-rose-600 border border-slate-200 hover:bg-rose-500 hover:text-white transition-all flex items-center justify-center">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 4: MANDATORY GRAMMAR -->
+        <div id="content-grammar" class="tab-content space-y-6">
+            <div>
+                <h2 class="text-2xl font-bold text-slate-800">Ngữ Pháp Bắt Buộc (7 Cấu Trúc Core)</h2>
+                <p class="text-sm text-slate-600">Nắm vững các mẫu câu cốt lõi cùng ghi chú sử dụng tự nhiên của người bản xứ</p>
+            </div>
+
+            <!-- Grammar Cards Container -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                <!-- Struct 1 -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="px-2.5 py-1 bg-emerald-100 text-emerald-700 text-xs font-bold rounded-lg">Cấu trúc 1</span>
+                            <h3 class="font-bold text-slate-800">Đại từ + ชื่อ + Tên</h3>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded-xl text-xs font-mono text-slate-700 mb-3 border border-slate-200">
+                            Công thức: ผม/ฉัน + ชื่อ + [Tên]
+                        </div>
+                        <div class="space-y-2 mb-4">
+                            <div class="flex items-center justify-between p-2 rounded-lg bg-emerald-50/50">
+                                <p class="font-thai text-base text-slate-800">ผมชื่อนามครับ</p>
+                                <button onclick="speakThai('ผมชื่อนามครับ')" class="text-emerald-600 hover:text-emerald-700"><i class="fa-solid fa-volume-high"></i></button>
+                            </div>
+                            <p class="text-xs text-slate-500">Tôi tên là Nam.</p>
+                        </div>
+                    </div>
+                    <div class="text-xs bg-amber-50 p-3 rounded-xl border border-amber-200/80 text-amber-800">
+                        <i class="fa-solid fa-triangle-exclamation text-amber-500 mr-1"></i>
+                        <strong>Lỗi cần tránh:</strong> Không nên dùng "ผมมีชื่อว่า..." vì câu này quá trang trọng, không tự nhiên trong giao tiếp hàng ngày.
+                    </div>
+                </div>
+
+                <!-- Struct 2 -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="px-2.5 py-1 bg-blue-100 text-blue-700 text-xs font-bold rounded-lg">Cấu trúc 2</span>
+                            <h3 class="font-bold text-slate-800">เป็นคน + Quốc gia/Địa phương</h3>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded-xl text-xs font-mono text-slate-700 mb-3 border border-slate-200">
+                            Công thức: Chủ ngữ + เป็นคน + [Địa danh]
+                        </div>
+                        <div class="space-y-2 mb-4">
+                            <div class="flex items-center justify-between p-2 rounded-lg bg-blue-50/50">
+                                <p class="font-thai text-base text-slate-800">ผมเป็นคนเวียดนามครับ</p>
+                                <button onclick="speakThai('ผมเป็นคนเวียดนามครับ')" class="text-blue-600 hover:text-blue-700"><i class="fa-solid fa-volume-high"></i></button>
+                            </div>
+                            <p class="text-xs text-slate-500">Tôi là người Việt Nam.</p>
+                        </div>
+                    </div>
+                    <div class="text-xs bg-slate-100 p-3 rounded-xl text-slate-600">
+                        💡 <strong>Phân biệt:</strong> <br>
+                        • <em>ผมเป็นคนเวียดนาม</em> (Tôi là người VN - Quốc tịch)<br>
+                        • <em>ผมมาจากเวียดนาม</em> (Tôi đến từ VN - Xuất phát điểm)
+                    </div>
+                </div>
+
+                <!-- Struct 3 -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="px-2.5 py-1 bg-purple-100 text-purple-700 text-xs font-bold rounded-lg">Cấu trúc 3</span>
+                            <h3 class="font-bold text-slate-800">อยู่ที่ + Địa điểm</h3>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded-xl text-xs font-mono text-slate-700 mb-3 border border-slate-200">
+                            Công thức: Chủ ngữ + อยู่ที่ + [Địa điểm]
+                        </div>
+                        <div class="space-y-2 mb-4">
+                            <div class="flex items-center justify-between p-2 rounded-lg bg-purple-50/50">
+                                <p class="font-thai text-base text-slate-800">ตอนนี้ผมอยู่ที่ฮานอยครับ</p>
+                                <button onclick="speakThai('ตอนนี้ผมอยู่ที่ฮานอยครับ')" class="text-purple-600 hover:text-purple-700"><i class="fa-solid fa-volume-high"></i></button>
+                            </div>
+                            <p class="text-xs text-slate-500">Hiện tại tôi đang ở Hà Nội.</p>
+                        </div>
+                    </div>
+                    <div class="text-xs bg-purple-50 p-3 rounded-xl text-purple-800 border border-purple-200">
+                        📌 Trong tiếng Thái không cần dịch từ "đang" một cách máy móc. Cụm <strong>ตอนนี้...อยู่ที่...</strong> đã thể hiện rõ trạng thái hiện tại.
+                    </div>
+                </div>
+
+                <!-- Struct 4 -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="px-2.5 py-1 bg-amber-100 text-amber-700 text-xs font-bold rounded-lg">Cấu trúc 4</span>
+                            <h3 class="font-bold text-slate-800">ทำงานด้าน + Lĩnh vực</h3>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded-xl text-xs font-mono text-slate-700 mb-3 border border-slate-200">
+                            Công thức: Chủ ngữ + ทำงานด้าน + [Lĩnh vực]
+                        </div>
+                        <div class="space-y-2 mb-4">
+                            <div class="flex items-center justify-between p-2 rounded-lg bg-amber-50/50">
+                                <p class="font-thai text-base text-slate-800">ผมทำงานด้านทรัพยากรบุคคลครับ</p>
+                                <button onclick="speakThai('ผมทำงานด้านทรัพยากรบุคคลครับ')" class="text-amber-600 hover:text-amber-700"><i class="fa-solid fa-volume-high"></i></button>
+                            </div>
+                            <p class="text-xs text-slate-500">Tôi làm trong lĩnh vực nhân sự (HR).</p>
+                        </div>
+                    </div>
+                    <div class="text-xs bg-slate-100 p-3 rounded-xl text-slate-600">
+                        <strong>Các lĩnh vực hay gặp:</strong> การตลาด (Marketing), การเงิน (Tài chính), บัญชี (Kế toán), การขาย (Bán hàng), เทคโนโลยีสารสนเทศ (IT)
+                    </div>
+                </div>
+
+                <!-- Struct 5 -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="px-2.5 py-1 bg-rose-100 text-rose-700 text-xs font-bold rounded-lg">Cấu trúc 5</span>
+                            <h3 class="font-bold text-slate-800">ชอบ + Hoạt động</h3>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded-xl text-xs font-mono text-slate-700 mb-3 border border-slate-200">
+                            Công thức: Chủ ngữ + ชอบ + [Động từ/Hoạt động]
+                        </div>
+                        <div class="space-y-2 mb-4">
+                            <div class="flex items-center justify-between p-2 rounded-lg bg-rose-50/50">
+                                <p class="font-thai text-base text-slate-800">ผมชอบอ่านหนังสือ</p>
+                                <button onclick="speakThai('ผมชอบอ่านหนังสือ')" class="text-rose-600 hover:text-rose-700"><i class="fa-solid fa-volume-high"></i></button>
+                            </div>
+                            <p class="text-xs text-slate-500">Tôi thích đọc sách.</p>
+                        </div>
+                    </div>
+                    <div class="text-xs bg-rose-50 p-3 rounded-xl text-rose-800 border border-rose-200">
+                        Không cần thêm "การ" trước động từ trong những câu giao tiếp cơ bản.
+                    </div>
+                </div>
+
+                <!-- Struct 6 & 7 -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="px-2.5 py-1 bg-cyan-100 text-cyan-700 text-xs font-bold rounded-lg">Cấu trúc 6 & 7</span>
+                            <h3 class="font-bold text-slate-800">อยาก + Động từ & เพราะ + Lý do</h3>
+                        </div>
+                        <div class="space-y-3 mb-4">
+                            <div class="p-2 rounded-lg bg-cyan-50/50">
+                                <div class="flex items-center justify-between">
+                                    <p class="font-thai text-base text-slate-800">ผมอยากพูดภาษาไทยให้คล่องขึ้น</p>
+                                    <button onclick="speakThai('ผมอยากพูดภาษาไทยให้คล่องขึ้น')" class="text-cyan-600"><i class="fa-solid fa-volume-high"></i></button>
+                                </div>
+                                <p class="text-xs text-slate-500">Tôi muốn nói tiếng Thái trôi chảy hơn.</p>
+                            </div>
+
+                            <div class="p-2 rounded-lg bg-cyan-50/50">
+                                <div class="flex items-center justify-between">
+                                    <p class="font-thai text-base text-slate-800">ผมเรียนภาษาไทยเพราะชอบวัฒนธรรมไทย</p>
+                                    <button onclick="speakThai('ผมเรียนภาษาไทยเพราะชอบวัฒนธรรมไทย')" class="text-cyan-600"><i class="fa-solid fa-volume-high"></i></button>
+                                </div>
+                                <p class="text-xs text-slate-500">Tôi học tiếng Thái vì thích văn hóa Thái.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-xs bg-slate-100 p-3 rounded-xl text-slate-600">
+                        ❌ Tránh nói: <em>ผมอยากจะสามารถพูด...</em> (Giống dịch máy)<br>
+                        ✅ Nói tự nhiên: <em>ผมอยากพูดภาษาไทยให้คล่องขึ้น</em>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- SECTION 5: SAMPLE DIALOGUE -->
+        <div id="content-dialogue" class="tab-content space-y-6">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-6">
+                    <div>
+                        <span class="text-xs font-bold uppercase text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full">Phần 2: Mô Hình Hội Thoại</span>
+                        <h2 class="text-2xl font-bold text-slate-800 mt-1">Hội Thoại Mẫu Giới Thiệu (A & B)</h2>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="playFullDialogue()" class="px-4 py-2 bg-emerald-500 hover:bg-emerald-600 text-white font-bold rounded-xl text-xs shadow transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-circle-play"></i> Nghe Toàn Bộ Hội Thoại
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dialogue Lines List -->
+                <div id="dialogue-container" class="mt-6 space-y-4">
+
+                    <!-- Line 1: A -->
+                    <div class="dialogue-line p-4 rounded-2xl bg-emerald-50/60 border border-emerald-200/60 flex items-start gap-4">
+                        <div class="w-9 h-9 rounded-full bg-emerald-500 text-white font-bold flex items-center justify-center shrink-0 text-sm shadow">
+                            A
+                        </div>
+                        <div class="flex-1">
+                            <p class="font-thai text-xl text-slate-800 font-medium">สวัสดีครับ ผมชื่อเอกครับ คุณชื่ออะไรครับ</p>
+                            <p class="text-xs text-slate-500 mt-1">Xin chào, tôi tên là Ek. Bạn tên gì?</p>
+                        </div>
+                        <button onclick="speakThai('สวัสดีครับ ผมชื่อเอกครับ คุณชื่ออะไรครับ')" class="w-9 h-9 rounded-xl bg-white text-emerald-600 shadow-sm hover:bg-emerald-500 hover:text-white transition-all flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                    </div>
+
+                    <!-- Line 2: B -->
+                    <div class="dialogue-line p-4 rounded-2xl bg-blue-50/60 border border-blue-200/60 flex items-start gap-4">
+                        <div class="w-9 h-9 rounded-full bg-blue-500 text-white font-bold flex items-center justify-center shrink-0 text-sm shadow">
+                            B
+                        </div>
+                        <div class="flex-1">
+                            <p class="font-thai text-xl text-slate-800 font-medium">สวัสดีครับ ผมชื่อนามครับ</p>
+                            <p class="text-xs text-slate-500 mt-1">Xin chào, tôi tên là Nam.</p>
+                        </div>
+                        <button onclick="speakThai('สวัสดีครับ ผมชื่อนามครับ')" class="w-9 h-9 rounded-xl bg-white text-blue-600 shadow-sm hover:bg-blue-500 hover:text-white transition-all flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                    </div>
+
+                    <!-- Line 3: A -->
+                    <div class="dialogue-line p-4 rounded-2xl bg-emerald-50/60 border border-emerald-200/60 flex items-start gap-4">
+                        <div class="w-9 h-9 rounded-full bg-emerald-500 text-white font-bold flex items-center justify-center shrink-0 text-sm shadow">
+                            A
+                        </div>
+                        <div class="flex-1">
+                            <p class="font-thai text-xl text-slate-800 font-medium">คุณเป็นคนที่ไหนครับ</p>
+                            <p class="text-xs text-slate-500 mt-1">Bạn là người ở đâu?</p>
+                        </div>
+                        <button onclick="speakThai('คุณเป็นคนที่ไหนครับ')" class="w-9 h-9 rounded-xl bg-white text-emerald-600 shadow-sm hover:bg-emerald-500 hover:text-white transition-all flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                    </div>
+
+                    <!-- Line 4: B -->
+                    <div class="dialogue-line p-4 rounded-2xl bg-blue-50/60 border border-blue-200/60 flex items-start gap-4">
+                        <div class="w-9 h-9 rounded-full bg-blue-500 text-white font-bold flex items-center justify-center shrink-0 text-sm shadow">
+                            B
+                        </div>
+                        <div class="flex-1">
+                            <p class="font-thai text-xl text-slate-800 font-medium">ผมเป็นคนเวียดนามครับ</p>
+                            <p class="text-xs text-slate-500 mt-1">Tôi là người Việt Nam.</p>
+                        </div>
+                        <button onclick="speakThai('ผมเป็นคนเวียดนามครับ')" class="w-9 h-9 rounded-xl bg-white text-blue-600 shadow-sm hover:bg-blue-500 hover:text-white transition-all flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                    </div>
+
+                    <!-- Line 5: A -->
+                    <div class="dialogue-line p-4 rounded-2xl bg-emerald-50/60 border border-emerald-200/60 flex items-start gap-4">
+                        <div class="w-9 h-9 rounded-full bg-emerald-500 text-white font-bold flex items-center justify-center shrink-0 text-sm shadow">
+                            A
+                        </div>
+                        <div class="flex-1">
+                            <p class="font-thai text-xl text-slate-800 font-medium">ตอนนี้อยู่ที่ไหนครับ</p>
+                            <p class="text-xs text-slate-500 mt-1">Hiện tại bạn đang ở đâu?</p>
+                        </div>
+                        <button onclick="speakThai('ตอนนี้อยู่ที่ไหนครับ')" class="w-9 h-9 rounded-xl bg-white text-emerald-600 shadow-sm hover:bg-emerald-500 hover:text-white transition-all flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                    </div>
+
+                    <!-- Line 6: B -->
+                    <div class="dialogue-line p-4 rounded-2xl bg-blue-50/60 border border-blue-200/60 flex items-start gap-4">
+                        <div class="w-9 h-9 rounded-full bg-blue-500 text-white font-bold flex items-center justify-center shrink-0 text-sm shadow">
+                            B
+                        </div>
+                        <div class="flex-1">
+                            <p class="font-thai text-xl text-slate-800 font-medium">ตอนนี้ผมอยู่ที่ฮานอยครับ</p>
+                            <p class="text-xs text-slate-500 mt-1">Hiện tại tôi đang ở Hà Nội.</p>
+                        </div>
+                        <button onclick="speakThai('ตอนนี้ผมอยู่ที่ฮานอยครับ')" class="w-9 h-9 rounded-xl bg-white text-blue-600 shadow-sm hover:bg-blue-500 hover:text-white transition-all flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                    </div>
+
+                    <!-- Line 7: A -->
+                    <div class="dialogue-line p-4 rounded-2xl bg-emerald-50/60 border border-emerald-200/60 flex items-start gap-4">
+                        <div class="w-9 h-9 rounded-full bg-emerald-500 text-white font-bold flex items-center justify-center shrink-0 text-sm shadow">
+                            A
+                        </div>
+                        <div class="flex-1">
+                            <p class="font-thai text-xl text-slate-800 font-medium">ทำงานอะไรอยู่ครับ</p>
+                            <p class="text-xs text-slate-500 mt-1">Hiện tại bạn đang làm công việc gì?</p>
+                        </div>
+                        <button onclick="speakThai('ทำงานอะไรอยู่ครับ')" class="w-9 h-9 rounded-xl bg-white text-emerald-600 shadow-sm hover:bg-emerald-500 hover:text-white transition-all flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                    </div>
+
+                    <!-- Line 8: B -->
+                    <div class="dialogue-line p-4 rounded-2xl bg-blue-50/60 border border-blue-200/60 flex items-start gap-4">
+                        <div class="w-9 h-9 rounded-full bg-blue-500 text-white font-bold flex items-center justify-center shrink-0 text-sm shadow">
+                            B
+                        </div>
+                        <div class="flex-1">
+                            <p class="font-thai text-xl text-slate-800 font-medium">ผมทำงานด้านทรัพยากรบุคคลครับ</p>
+                            <p class="text-xs text-slate-500 mt-1">Tôi làm trong lĩnh vực nhân sự.</p>
+                        </div>
+                        <button onclick="speakThai('ผมทำงานด้านทรัพยากรบุคคลครับ')" class="w-9 h-9 rounded-xl bg-white text-blue-600 shadow-sm hover:bg-blue-500 hover:text-white transition-all flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                    </div>
+
+                    <!-- Line 9: A -->
+                    <div class="dialogue-line p-4 rounded-2xl bg-emerald-50/60 border border-emerald-200/60 flex items-start gap-4">
+                        <div class="w-9 h-9 rounded-full bg-emerald-500 text-white font-bold flex items-center justify-center shrink-0 text-sm shadow">
+                            A
+                        </div>
+                        <div class="flex-1">
+                            <p class="font-thai text-xl text-slate-800 font-medium">เวลาว่างชอบทำอะไรครับ</p>
+                            <p class="text-xs text-slate-500 mt-1">Lúc rảnh bạn thích làm gì?</p>
+                        </div>
+                        <button onclick="speakThai('เวลาว่างชอบทำอะไรครับ')" class="w-9 h-9 rounded-xl bg-white text-emerald-600 shadow-sm hover:bg-emerald-500 hover:text-white transition-all flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                    </div>
+
+                    <!-- Line 10: B -->
+                    <div class="dialogue-line p-4 rounded-2xl bg-blue-50/60 border border-blue-200/60 flex items-start gap-4">
+                        <div class="w-9 h-9 rounded-full bg-blue-500 text-white font-bold flex items-center justify-center shrink-0 text-sm shadow">
+                            B
+                        </div>
+                        <div class="flex-1">
+                            <p class="font-thai text-xl text-slate-800 font-medium">ผมชอบอ่านหนังสือ ดูหนัง และเรียนภาษาไทยครับ</p>
+                            <p class="text-xs text-slate-500 mt-1">Tôi thích đọc sách, xem phim và học tiếng Thái.</p>
+                        </div>
+                        <button onclick="speakThai('ผมชอบอ่านหนังสือ ดูหนัง และเรียนภาษาไทยครับ')" class="w-9 h-9 rounded-xl bg-white text-blue-600 shadow-sm hover:bg-blue-500 hover:text-white transition-all flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                    </div>
+
+                    <!-- Line 11: A -->
+                    <div class="dialogue-line p-4 rounded-2xl bg-emerald-50/60 border border-emerald-200/60 flex items-start gap-4">
+                        <div class="w-9 h-9 rounded-full bg-emerald-500 text-white font-bold flex items-center justify-center shrink-0 text-sm shadow">
+                            A
+                        </div>
+                        <div class="flex-1">
+                            <p class="font-thai text-xl text-slate-800 font-medium">ทำไมถึงเรียนภาษาไทยครับ</p>
+                            <p class="text-xs text-slate-500 mt-1">Tại sao bạn học tiếng Thái?</p>
+                        </div>
+                        <button onclick="speakThai('ทำไมถึงเรียนภาษาไทยครับ')" class="w-9 h-9 rounded-xl bg-white text-emerald-600 shadow-sm hover:bg-emerald-500 hover:text-white transition-all flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                    </div>
+
+                    <!-- Line 12: B -->
+                    <div class="dialogue-line p-4 rounded-2xl bg-blue-50/60 border border-blue-200/60 flex items-start gap-4">
+                        <div class="w-9 h-9 rounded-full bg-blue-500 text-white font-bold flex items-center justify-center shrink-0 text-sm shadow">
+                            B
+                        </div>
+                        <div class="flex-1">
+                            <p class="font-thai text-xl text-slate-800 font-medium">เพราะผมอยากคุยกับคนไทยได้คล่องขึ้นครับ</p>
+                            <p class="text-xs text-slate-500 mt-1">Bởi vì tôi muốn nói chuyện với người Thái trôi chảy hơn.</p>
+                        </div>
+                        <button onclick="speakThai('เพราะผมอยากคุยกับคนไทยได้คล่องขึ้นครับ')" class="w-9 h-9 rounded-xl bg-white text-blue-600 shadow-sm hover:bg-blue-500 hover:text-white transition-all flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                    </div>
+
+                    <!-- Line 13: A -->
+                    <div class="dialogue-line p-4 rounded-2xl bg-emerald-50/60 border border-emerald-200/60 flex items-start gap-4">
+                        <div class="w-9 h-9 rounded-full bg-emerald-500 text-white font-bold flex items-center justify-center shrink-0 text-sm shadow">
+                            A
+                        </div>
+                        <div class="flex-1">
+                            <p class="font-thai text-xl text-slate-800 font-medium">อ๋อ ดีเลยครับ ยินดีที่ได้รู้จักนะครับ</p>
+                            <p class="text-xs text-slate-500 mt-1">Ồ tuyệt quá, rất vui được làm quen với bạn nhé.</p>
+                        </div>
+                        <button onclick="speakThai('อ๋อ ดีเลยครับ ยินดีที่ได้รู้จักนะครับ')" class="w-9 h-9 rounded-xl bg-white text-emerald-600 shadow-sm hover:bg-emerald-500 hover:text-white transition-all flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                    </div>
+
+                    <!-- Line 14: B -->
+                    <div class="dialogue-line p-4 rounded-2xl bg-blue-50/60 border border-blue-200/60 flex items-start gap-4">
+                        <div class="w-9 h-9 rounded-full bg-blue-500 text-white font-bold flex items-center justify-center shrink-0 text-sm shadow">
+                            B
+                        </div>
+                        <div class="flex-1">
+                            <p class="font-thai text-xl text-slate-800 font-medium">ยินดีที่ได้รู้จักครับ</p>
+                            <p class="text-xs text-slate-500 mt-1">Rất vui được làm quen.</p>
+                        </div>
+                        <button onclick="speakThai('ยินดีที่ได้รู้จักครับ')" class="w-9 h-9 rounded-xl bg-white text-blue-600 shadow-sm hover:bg-blue-500 hover:text-white transition-all flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 6: QUESTIONS & REFLEXES -->
+        <div id="content-reflex" class="tab-content space-y-6">
+            <div>
+                <h2 class="text-2xl font-bold text-slate-800">8 Câu Hỏi Bắt Buộc Cần Hiểu & Luyện Phản Xạ</h2>
+                <p class="text-sm text-slate-600">Luyện nghe câu hỏi của đối phương và phản xạ trả lời ngược lại bằng cụm "แล้วคุณล่ะ" (Còn bạn thì sao?)</p>
+            </div>
+
+            <!-- Questions Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+                <!-- Q1 -->
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:border-emerald-300 transition-all">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-md">Câu hỏi 1</span>
+                        <button onclick="speakThai('คุณชื่ออะไรครับ')" class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 hover:bg-emerald-500 hover:text-white transition-all flex items-center justify-center">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                    </div>
+                    <p class="font-thai text-xl font-semibold text-slate-800">คุณชื่ออะไรครับ</p>
+                    <p class="text-xs text-slate-500 mt-1">Bạn tên gì?</p>
+                </div>
+
+                <!-- Q2 -->
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:border-emerald-300 transition-all">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-md">Câu hỏi 2</span>
+                        <button onclick="speakThai('คุณเป็นคนประเทศอะไรครับ')" class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 hover:bg-emerald-500 hover:text-white transition-all flex items-center justify-center">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                    </div>
+                    <p class="font-thai text-xl font-semibold text-slate-800">คุณเป็นคนประเทศอะไรครับ</p>
+                    <p class="text-xs text-slate-500 mt-1">Bạn là người nước nào? <span class="text-emerald-600 font-medium">(Tự nhiên: คุณเป็นคนที่ไหนครับ)</span></p>
+                </div>
+
+                <!-- Q3 -->
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:border-emerald-300 transition-all">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-md">Câu hỏi 3</span>
+                        <button onclick="speakThai('คุณมาจากไหนครับ')" class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 hover:bg-emerald-500 hover:text-white transition-all flex items-center justify-center">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                    </div>
+                    <p class="font-thai text-xl font-semibold text-slate-800">คุณมาจากไหนครับ</p>
+                    <p class="text-xs text-slate-500 mt-1">Bạn đến từ đâu?</p>
+                </div>
+
+                <!-- Q4 -->
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:border-emerald-300 transition-all">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-md">Câu hỏi 4</span>
+                        <button onclick="speakThai('ตอนนี้คุณอยู่ที่ไหนครับ')" class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 hover:bg-emerald-500 hover:text-white transition-all flex items-center justify-center">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                    </div>
+                    <p class="font-thai text-xl font-semibold text-slate-800">ตอนนี้คุณอยู่ที่ไหนครับ</p>
+                    <p class="text-xs text-slate-500 mt-1">Hiện tại bạn ở đâu?</p>
+                </div>
+
+                <!-- Q5 -->
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:border-emerald-300 transition-all">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-md">Câu hỏi 5</span>
+                        <button onclick="speakThai('ตอนนี้ทำงานอะไรอยู่ครับ')" class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 hover:bg-emerald-500 hover:text-white transition-all flex items-center justify-center">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                    </div>
+                    <p class="font-thai text-xl font-semibold text-slate-800">ตอนนี้ทำงานอะไรอยู่ครับ</p>
+                    <p class="text-xs text-slate-500 mt-1">Hiện tại bạn đang làm công việc gì?</p>
+                </div>
+
+                <!-- Q6 -->
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:border-emerald-300 transition-all">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-md">Câu hỏi 6</span>
+                        <button onclick="speakThai('เวลาว่างชอบทำอะไรครับ')" class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 hover:bg-emerald-500 hover:text-white transition-all flex items-center justify-center">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                    </div>
+                    <p class="font-thai text-xl font-semibold text-slate-800">เวลาว่างชอบทำอะไรครับ</p>
+                    <p class="text-xs text-slate-500 mt-1">Lúc rảnh bạn thích làm gì?</p>
+                </div>
+
+                <!-- Q7 -->
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:border-emerald-300 transition-all">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-md">Câu hỏi 7</span>
+                        <button onclick="speakThai('ทำไมถึงเรียนภาษาไทยครับ')" class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 hover:bg-emerald-500 hover:text-white transition-all flex items-center justify-center">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                    </div>
+                    <p class="font-thai text-xl font-semibold text-slate-800">ทำไมถึงเรียนภาษาไทยครับ</p>
+                    <p class="text-xs text-slate-500 mt-1">Tại sao bạn học tiếng Thái?</p>
+                </div>
+
+                <!-- Q8 -->
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:border-emerald-300 transition-all">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-md">Câu hỏi 8</span>
+                        <button onclick="speakThai('เรียนภาษาไทยมานานหรือยังครับ')" class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 hover:bg-emerald-500 hover:text-white transition-all flex items-center justify-center">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                    </div>
+                    <p class="font-thai text-xl font-semibold text-slate-800">เรียนภาษาไทยมานานหรือยังครับ</p>
+                    <p class="text-xs text-slate-500 mt-1">Bạn học tiếng Thái lâu chưa? (Trình độ A1 chưa cần trả lời câu dài này)</p>
+                </div>
+
+            </div>
+
+            <!-- Fun Expressions Banner -->
+            <div class="bg-gradient-to-r from-amber-500 to-orange-500 rounded-3xl p-6 text-white shadow-md">
+                <h3 class="font-bold text-lg mb-2 flex items-center gap-2">
+                    <i class="fa-solid fa-face-smile"></i> Cách Nói Vui / Tự Nhiên Khi Mới Học
+                </h3>
+                <div class="space-y-3 bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/20">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="font-thai text-lg font-medium">ภาษาไทยยังไม่ค่อยแข็งแรงครับ แต่พยายามอยู่</p>
+                            <p class="text-xs opacity-90">"Tiếng Thái của tôi vẫn chưa được khỏe (tốt) lắm, nhưng tôi đang cố gắng."</p>
+                        </div>
+                        <button onclick="speakThai('ภาษาไทยยังไม่ค่อยแข็งแรงครับ แต่พยายามอยู่')" class="w-9 h-9 rounded-xl bg-white text-orange-600 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-volume-high"></i>
+                        </button>
+                    </div>
+
+                    <div class="flex items-center justify-between border-t border-white/10 pt-3">
+                        <div>
+                            <p class="font-thai text-lg font-medium">พูดภาษาไทยได้นิดหน่อย แต่ฟังไม่ทันบ่อย ๆ ครับ</p>
+                            <p class="text-xs opacity-90">"Tôi nói được chút tiếng Thái, nhưng thường xuyên nghe không kịp."</p>
+                        </div>
+                        <button onclick="speakThai('พูดภาษาไทยได้นิดหน่อย แต่ฟังไม่ทันบ่อย ๆ ครับ')" class="w-9 h-9 rounded-xl bg-white text-orange-600 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-volume-high"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 7: QUIZZES & EXERCISES -->
+        <div id="content-quiz" class="tab-content space-y-6">
+            <div>
+                <h2 class="text-2xl font-bold text-slate-800">Luyện Tập Interactive (Bài Tập Trên Lớp)</h2>
+                <p class="text-sm text-slate-600">Thực hành điền từ, chọn đáp án đúng và kiểm tra kết quả tức thì</p>
+            </div>
+
+            <!-- Quiz 1: Fill in blanks -->
+            <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
+                <h3 class="font-bold text-slate-800 flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-md bg-emerald-100 text-emerald-600 text-xs flex items-center justify-center">1</span>
+                    Bài 1: Điền Từ Thích Hợp
+                </h3>
+                <p class="text-xs text-slate-500">Từ gợi ý: <span class="font-thai font-semibold text-emerald-600">ชื่อ / เป็นคน / อยู่ที่ / ทำงานด้าน / ชอบ</span></p>
+
+                <div class="space-y-3">
+                    <div class="flex items-center gap-3 text-sm">
+                        <span>1. ผม</span>
+                        <input type="text" id="q1-input" placeholder="..." class="px-3 py-1.5 border rounded-lg w-28 text-center font-thai font-semibold">
+                        <span>นามครับ</span>
+                        <button onclick="checkQ1()" class="px-3 py-1.5 bg-emerald-500 text-white text-xs font-bold rounded-lg hover:bg-emerald-600">Kiểm tra</button>
+                        <span id="q1-res" class="text-xs font-bold"></span>
+                    </div>
+
+                    <div class="flex items-center gap-3 text-sm">
+                        <span>2. ผม</span>
+                        <input type="text" id="q2-input" placeholder="..." class="px-3 py-1.5 border rounded-lg w-28 text-center font-thai font-semibold">
+                        <span>เวียดนามครับ</span>
+                        <button onclick="checkQ2()" class="px-3 py-1.5 bg-emerald-500 text-white text-xs font-bold rounded-lg hover:bg-emerald-600">Kiểm tra</button>
+                        <span id="q2-res" class="text-xs font-bold"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz 2: Select Most Natural Sentence -->
+            <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
+                <h3 class="font-bold text-slate-800 flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-md bg-blue-100 text-blue-600 text-xs flex items-center justify-center">2</span>
+                    Bài 2: Chọn Cách Nói Tự Nhiên Hơn
+                </h3>
+
+                <div class="space-y-4">
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                        <p class="text-xs font-bold text-slate-600 mb-2">Câu 1: Muốn giới thiệu tên "Tôi tên Nam"</p>
+                        <div class="flex gap-4">
+                            <label class="flex items-center gap-2 cursor-pointer text-sm font-thai">
+                                <input type="radio" name="nat1" value="A" class="text-emerald-500"> A. ผมมีชื่อว่านามครับ
+                            </label>
+                            <label class="flex items-center gap-2 cursor-pointer text-sm font-thai">
+                                <input type="radio" name="nat1" value="B" class="text-emerald-500"> B. ผมชื่อนามครับ
+                            </label>
+                        </div>
+                        <button onclick="checkNat1()" class="mt-3 px-3 py-1.5 bg-blue-500 text-white text-xs font-bold rounded-lg hover:bg-blue-600">Kiểm tra</button>
+                        <span id="nat1-res" class="text-xs font-bold ml-2"></span>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                        <p class="text-xs font-bold text-slate-600 mb-2">Câu 2: Muốn nói "Tôi làm lĩnh vực HR"</p>
+                        <div class="flex gap-4">
+                            <label class="flex items-center gap-2 cursor-pointer text-sm font-thai">
+                                <input type="radio" name="nat2" value="A" class="text-emerald-500"> A. ผมทำอาชีพทรัพยากรบุคคล
+                            </label>
+                            <label class="flex items-center gap-2 cursor-pointer text-sm font-thai">
+                                <input type="radio" name="nat2" value="B" class="text-emerald-500"> B. ผมทำงานด้านทรัพยากรบุคคลครับ
+                            </label>
+                        </div>
+                        <button onclick="checkNat2()" class="mt-3 px-3 py-1.5 bg-blue-500 text-white text-xs font-bold rounded-lg hover:bg-blue-600">Kiểm tra</button>
+                        <span id="nat2-res" class="text-xs font-bold ml-2"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-500 space-y-2">
+            <p>100 Chủ đề giao tiếp - <strong>THÁI DỄ HỌC</strong> • Trình độ A1</p>
+            <p>Ứng dụng tích hợp giọng đọc AI tiếng Thái chuẩn cho mọi câu từ trong giáo trình.</p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification for Info -->
+    <div id="toast" class="fixed bottom-6 right-6 bg-slate-900 text-white text-xs font-medium px-4 py-3 rounded-2xl shadow-xl transition-all duration-300 opacity-0 pointer-events-none transform translate-y-4 z-50 flex items-center gap-2">
+        <i class="fa-solid fa-circle-info text-emerald-400"></i>
+        <span id="toast-msg">Thông báo</span>
+    </div>
+
+    <!-- JavaScript Application Engine -->
+    <script>
+        // Global App State
+        let currentGender = 'male'; // 'male' or 'female'
+        let currentSpeed = 1.0;     // Speech rate
+        let isSpeaking = false;
+
+        // On Page Load Initialize
+        window.addEventListener('DOMContentLoaded', () => {
+            generateCustomIntro();
+        });
+
+        // Tab Switching Logic
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(el => {
+                el.classList.remove('border-emerald-500', 'text-emerald-600');
+                el.classList.add('border-transparent', 'text-slate-600');
+            });
+
+            const activeTab = document.getElementById('content-' + tabId);
+            const activeBtn = document.getElementById('tab-' + tabId);
+            if (activeTab) activeTab.classList.add('active');
+            if (activeBtn) {
+                activeBtn.classList.remove('border-transparent', 'text-slate-600');
+                activeBtn.classList.add('border-emerald-500', 'text-emerald-600');
+            }
+        }
+
+        // Gender Toggle Logic
+        function setGender(gender) {
+            currentGender = gender;
+            const maleBtn = document.getElementById('btn-male');
+            const femaleBtn = document.getElementById('btn-female');
+
+            if (gender === 'male') {
+                maleBtn.className = "px-3 py-1.5 rounded-lg bg-white text-emerald-600 shadow-sm transition-all flex items-center gap-1";
+                femaleBtn.className = "px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition-all flex items-center gap-1";
+            } else {
+                femaleBtn.className = "px-3 py-1.5 rounded-lg bg-white text-emerald-600 shadow-sm transition-all flex items-center gap-1";
+                maleBtn.className = "px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition-all flex items-center gap-1";
+            }
+            generateCustomIntro();
+            showToast("Đã đổi xưng hô: " + (gender === 'male' ? "Nam (ครับ / ผม)" : "Nữ (ค่ะ / ฉัน)"));
+        }
+
+        // Speed Toggle Logic
+        function toggleSpeed() {
+            if (currentSpeed === 1.0) currentSpeed = 0.75;
+            else if (currentSpeed === 0.75) currentSpeed = 0.5;
+            else currentSpeed = 1.0;
+
+            document.getElementById('speed-label').innerText = currentSpeed + "x";
+            showToast("Tốc độ đọc tiếng Thái: " + currentSpeed + "x");
+        }
+
+        // Web Speech API Engine (Thai TTS)
+        function speakThai(text) {
+            if (!('speechSynthesis' in window)) {
+                showToast("Trình duyệt không hỗ trợ phát âm tự động.");
+                return;
+            }
+
+            // Cancel active utterances
+            window.speechSynthesis.cancel();
+
+            // Adjust gender particle dynamically if required
+            let adjustedText = text;
+            if (currentGender === 'female') {
+                adjustedText = adjustedText.replace(/ครับ/g, 'ค่ะ').replace(/ผม/g, 'ฉัน');
+            } else {
+                adjustedText = adjustedText.replace(/ค่ะ/g, 'ครับ').replace(/ฉัน/g, 'ผม');
+            }
+
+            const utterance = new SpeechSynthesisUtterance(adjustedText);
+            utterance.lang = 'th-TH';
+            utterance.rate = currentSpeed;
+            utterance.pitch = currentGender === 'female' ? 1.2 : 0.95;
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // Speak Paragraph or Container Line-by-Line
+        function speakParagraph(containerId) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+
+            const textElements = container.querySelectorAll('.line-thai');
+            let fullText = "";
+
+            if (textElements.length > 0) {
+                textElements.forEach(el => fullText += el.innerText + " ");
+            } else {
+                fullText = container.innerText;
+            }
+
+            speakThai(fullText);
+        }
+
+        // Play Full Dialogue with Natural Timing
+        function playFullDialogue() {
+            const lines = document.querySelectorAll('#dialogue-container .font-thai');
+            let index = 0;
+
+            function playNext() {
+                if (index >= lines.length) return;
+                const lineText = lines[index].innerText;
+                speakThai(lineText);
+
+                index++;
+                setTimeout(playNext, 2800); // Wait time between sentences
+            }
+
+            playNext();
+        }
+
+        // Dynamic Intro Paragraph Generator
+        function generateCustomIntro() {
+            const name = document.getElementById('gen-name').value || 'นาม';
+            const city = document.getElementById('gen-city').value || 'ฮานอย';
+            const job = document.getElementById('gen-job').value;
+            const hobby = document.getElementById('gen-hobby').value;
+
+            const pronoun = currentGender === 'female' ? 'ฉัน' : 'ผม';
+            const particle = currentGender === 'female' ? 'ค่ะ' : 'ครับ';
+
+            const scriptHTML = `
+                <p class="line-thai">สวัสดี${particle} ${pronoun}ชื่อ${name}${particle}</p>
+                <p class="line-thai">${pronoun}เป็นคนเวียดนาม${particle}</p>
+                <p class="line-thai">ตอนนี้${pronoun}อยู่ที่${city}${particle}</p>
+                <p class="line-thai">${pronoun}ทำงานด้าน${job}${particle}</p>
+                <p class="line-thai">เวลาว่าง${pronoun}ชอบ${hobby}และเรียนภาษาไทย</p>
+                <p class="line-thai">${pronoun}เรียนภาษาไทยเพราะอยากคุยกับคนไทยได้คล่องขึ้น</p>
+                <p class="line-thai">ยินดีที่ได้รู้จัก${particle}</p>
+            `;
+
+            document.getElementById('custom-intro-box').innerHTML = scriptHTML;
+        }
+
+        // Filter Vocab List by Search Query
+        function filterVocab() {
+            const query = document.getElementById('vocab-search').value.toLowerCase();
+            const cards = document.querySelectorAll('.vocab-card');
+
+            cards.forEach(card => {
+                const text = card.innerText.toLowerCase();
+                if (text.includes(query)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Copy Text Function
+        function copyToClipboard(elementId) {
+            const el = document.getElementById(elementId);
+            if (!el) return;
+            const textToCopy = el.innerText;
+            
+            const tempTextArea = document.createElement('textarea');
+            tempTextArea.value = textToCopy;
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempTextArea);
+
+            showToast("Đã sao chép đoạn văn giới thiệu!");
+        }
+
+        // Quiz Check Handlers
+        function checkQ1() {
+            const val = document.getElementById('q1-input').value.trim();
+            const res = document.getElementById('q1-res');
+            if (val === 'ชื่อ') {
+                res.innerText = "✓ Chính xác!";
+                res.className = "text-xs font-bold text-emerald-600";
+            } else {
+                res.innerText = "✕ Thử lại (Đáp án: ชื่อ)";
+                res.className = "text-xs font-bold text-rose-500";
+            }
+        }
+
+        function checkQ2() {
+            const val = document.getElementById('q2-input').value.trim();
+            const res = document.getElementById('q2-res');
+            if (val === 'เป็นคน') {
+                res.innerText = "✓ Chính xác!";
+                res.className = "text-xs font-bold text-emerald-600";
+            } else {
+                res.innerText = "✕ Thử lại (Đáp án: เป็นคน)";
+                res.className = "text-xs font-bold text-rose-500";
+            }
+        }
+
+        function checkNat1() {
+            const selected = document.querySelector('input[name="nat1"]:checked');
+            const res = document.getElementById('nat1-res');
+            if (selected && selected.value === 'B') {
+                res.innerText = "✓ Đúng! B là cách nói tự nhiên nhất.";
+                res.className = "text-xs font-bold text-emerald-600 ml-2";
+            } else {
+                res.innerText = "✕ Chưa chính xác! B mới là cách nói tự nhiên.";
+                res.className = "text-xs font-bold text-rose-500 ml-2";
+            }
+        }
+
+        function checkNat2() {
+            const selected = document.querySelector('input[name="nat2"]:checked');
+            const res = document.getElementById('nat2-res');
+            if (selected && selected.value === 'B') {
+                res.innerText = "✓ Đúng! B là cách diễn đạt tự nhiên chuẩn.";
+                res.className = "text-xs font-bold text-emerald-600 ml-2";
+            } else {
+                res.innerText = "✕ Chưa chính xác! Đáp án đúng là B.";
+                res.className = "text-xs font-bold text-rose-500 ml-2";
+            }
+        }
+
+        // Helper Toast Notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const msg = document.getElementById('toast-msg');
+            msg.innerText = message;
+            toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
